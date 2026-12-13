@@ -1,0 +1,208 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SmartStock Scanner</title>
+
+  <script src="https://unpkg.com/html5-qrcode@2.3.8/html5-qrcode.min.js"></script>
+
+  <style>
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      padding: 20px;
+      background: #f3f5f8;
+      color: #182230;
+      font-family: Arial, sans-serif;
+    }
+
+    .container {
+      max-width: 480px;
+      margin: 20px auto;
+    }
+
+    .header {
+      background: #142d4e;
+      color: white;
+      padding: 22px;
+      border-radius: 16px;
+      margin-bottom: 18px;
+    }
+
+    h1 { margin: 0 0 7px; font-size: 25px; }
+    .header p { margin: 0; color: #d5e2f0; }
+
+    .card {
+      background: white;
+      padding: 18px;
+      border-radius: 14px;
+      margin-bottom: 16px;
+      box-shadow: 0 3px 12px rgba(0,0,0,.05);
+    }
+
+    button {
+      width: 100%;
+      border: 0;
+      border-radius: 10px;
+      padding: 14px;
+      background: #1769aa;
+      color: white;
+      font-size: 16px;
+      font-weight: bold;
+      cursor: pointer;
+      margin-top: 10px;
+    }
+
+    button.secondary {
+      background: #e8edf3;
+      color: #182230;
+    }
+
+    #reader {
+      width: 100%;
+      overflow: hidden;
+    }
+
+    #status {
+      color: #536273;
+      font-size: 14px;
+      line-height: 1.5;
+      margin-top: 12px;
+    }
+
+    #qrValue {
+      background: #f4f6f8;
+      padding: 14px;
+      border-radius: 9px;
+      overflow-wrap: anywhere;
+      font-size: 16px;
+      font-weight: bold;
+    }
+
+    .hidden { display: none; }
+    .label { font-weight: bold; margin-bottom: 12px; }
+    .footer { text-align: center; color: #788596; font-size: 12px; }
+  </style>
+</head>
+
+<body>
+  <main class="container">
+
+    <header class="header">
+      <h1>SmartStock</h1>
+      <p>Warehouse Inventory Management</p>
+    </header>
+
+    <section class="card">
+      <div class="label">Scan Inventory QR Code</div>
+
+      <div id="reader"></div>
+
+      <button id="startButton" onclick="startScanner()">
+        Start QR Scanner
+      </button>
+
+      <button id="stopButton"
+              class="secondary hidden"
+              onclick="stopScanner()">
+        Stop Scanner
+      </button>
+
+      <div id="status">
+        Press Start QR Scanner and allow camera access.
+      </div>
+    </section>
+
+    <section id="resultCard" class="card hidden">
+      <div class="label">QR Code Detected</div>
+      <div id="qrValue"></div>
+
+      <button class="secondary" onclick="scanAgain()">
+        Scan Another Item
+      </button>
+    </section>
+
+    <div class="footer">SmartStock • Stage 4</div>
+  </main>
+
+  <script>
+    let scanner = null;
+    let scanning = false;
+    let scanLocked = false;
+
+    async function startScanner() {
+      if (scanning) return;
+
+      if (typeof Html5Qrcode === "undefined") {
+        document.getElementById("status").textContent =
+          "Scanner library failed to load. Check your internet connection.";
+        return;
+      }
+
+      try {
+        scanner = new Html5Qrcode("reader");
+
+        document.getElementById("status").textContent =
+          "Requesting camera permission...";
+
+        await scanner.start(
+          { facingMode: "environment" },
+          {
+            fps: 10,
+            qrbox: { width: 240, height: 240 }
+          },
+          async function(decodedText) {
+            if (scanLocked) return;
+            scanLocked = true;
+
+            document.getElementById("qrValue").textContent = decodedText;
+            document.getElementById("resultCard").classList.remove("hidden");
+            document.getElementById("status").textContent =
+              "QR code successfully detected.";
+
+            await stopScanner();
+          },
+          function() {}
+        );
+
+        scanning = true;
+
+        document.getElementById("startButton").classList.add("hidden");
+        document.getElementById("stopButton").classList.remove("hidden");
+
+        document.getElementById("status").textContent =
+          "Camera active. Point it at an inventory QR code.";
+
+      } catch (error) {
+        document.getElementById("status").textContent =
+          "Camera error: " + (error.message || error);
+      }
+    }
+
+    async function stopScanner() {
+      if (!scanner || !scanning) return;
+
+      try {
+        await scanner.stop();
+        scanner.clear();
+      } catch (error) {
+        console.log(error);
+      }
+
+      scanning = false;
+      document.getElementById("startButton").classList.remove("hidden");
+      document.getElementById("stopButton").classList.add("hidden");
+    }
+
+    async function scanAgain() {
+      document.getElementById("resultCard").classList.add("hidden");
+      document.getElementById("qrValue").textContent = "";
+      scanLocked = false;
+      await startScanner();
+    }
+  </script>
+</body>
+</html>
