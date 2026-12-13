@@ -73,13 +73,14 @@
       margin-top: 12px;
     }
 
-    #qrValue {
+    #result {
       background: #f4f6f8;
       padding: 14px;
       border-radius: 9px;
       overflow-wrap: anywhere;
-      font-size: 16px;
-      font-weight: bold;
+      font-size: 14px;
+      line-height: 1.7;
+      white-space: pre-wrap;
     }
 
     .hidden { display: none; }
@@ -89,122 +90,226 @@
 </head>
 
 <body>
-  <main class="container">
+<main class="container">
 
-    <header class="header">
-      <h1>SmartStock</h1>
-      <p>Warehouse Inventory Management</p>
-    </header>
+  <header class="header">
+    <h1>SmartStock</h1>
+    <p>Warehouse Inventory Management</p>
+  </header>
 
-    <section class="card">
-      <div class="label">Scan Inventory QR Code</div>
+  <section class="card">
+    <div class="label">Scan Inventory QR Code</div>
 
-      <div id="reader"></div>
+    <div id="reader"></div>
 
-      <button id="startButton" onclick="startScanner()">
-        Start QR Scanner
-      </button>
+    <button id="startButton" onclick="startScanner()">
+      Start QR Scanner
+    </button>
 
-      <button id="stopButton"
-              class="secondary hidden"
-              onclick="stopScanner()">
-        Stop Scanner
-      </button>
+    <button id="stopButton"
+            class="secondary hidden"
+            onclick="stopScanner()">
+      Stop Scanner
+    </button>
 
-      <div id="status">
-        Press Start QR Scanner and allow camera access.
-      </div>
-    </section>
+    <div id="status">
+      Press Start QR Scanner and allow camera access.
+    </div>
+  </section>
 
-    <section id="resultCard" class="card hidden">
-      <div class="label">QR Code Detected</div>
-      <div id="qrValue"></div>
+  <section id="resultCard" class="card hidden">
+    <div class="label">Inventory Details</div>
+    <div id="result"></div>
 
-      <button class="secondary" onclick="scanAgain()">
-        Scan Another Item
-      </button>
-    </section>
+    <button class="secondary" onclick="scanAgain()">
+      Scan Another Item
+    </button>
+  </section>
 
-    <div class="footer">SmartStock • Stage 4</div>
-  </main>
+  <div class="footer">SmartStock • Stage 4</div>
+</main>
 
-  <script>
-    let scanner = null;
-    const APPS_SCRIPT_URL =
-  "https://script.google.com/macros/s/AKfycbyIPrypfFdCLyB-ggskOs736udc2fmIJr91IeEDTWz3AGB93IhSKeS4FGCw_apKnnLQ/exec";
-    let scanning = false;
-    let scanLocked = false;
+<script>
+  let scanner = null;
+  let scanning = false;
+  let lookupInProgress = false;
 
-    async function startScanner() {
-      if (scanning) return;
+  // Your deployed Google Apps Script Web App URL
+  const APPS_SCRIPT_URL =
+    "https://script.google.com/macros/s/AKfycbyIPrypfFdCLyB-ggskOs736udc2fmIJr91IeEDTWz3AGB93IhSKeS4FGCw_apKnnLQ/exec";
 
-      if (typeof Html5Qrcode === "undefined") {
-        document.getElementById("status").textContent =
-          "Scanner library failed to load. Check your internet connection.";
-        return;
-      }
+  function setStatus(message) {
+    document.getElementById("status").textContent = message;
+  }
 
-      try {
-        scanner = new Html5Qrcode("reader");
+  async function startScanner() {
+    if (scanning) return;
 
-        document.getElementById("status").textContent =
-          "Requesting camera permission...";
+    if (typeof Html5Qrcode === "undefined") {
+      setStatus("Scanner library failed to load.");
+      return;
+    }
 
-        await scanner.start(
-          { facingMode: "environment" },
-          {
-            fps: 10,
-            qrbox: { width: 240, height: 240 }
-          },
-          async function(decodedText) {
-            if (scanLocked) return;
-            scanLocked = true;
+    try {
+      scanner = new Html5Qrcode("reader");
 
-            document.getElementById("qrValue").textContent = decodedText;
-            document.getElementById("resultCard").classList.remove("hidden");
-            document.getElementById("status").textContent =
-              "QR code successfully detected.";
+      setStatus("Requesting camera permission...");
 
-            await stopScanner();
-          },
-          function() {}
-        );
+      await scanner.start(
+        { facingMode: "environment" },
+        {
+          fps: 10,
+          qrbox: { width: 240, height: 240 }
+        },
+        onScanSuccess,
+        function() {}
+      );
 
-        scanning = true;
+      scanning = true;
 
-        document.getElementById("startButton").classList.add("hidden");
-        document.getElementById("stopButton").classList.remove("hidden");
+      document.getElementById("startButton").classList.add("hidden");
+      document.getElementById("stopButton").classList.remove("hidden");
 
-        document.getElementById("status").textContent =
-          "Camera active. Point it at an inventory QR code.";
+      setStatus("Camera active. Point it at an inventory QR code.");
 
-      } catch (error) {
-        document.getElementById("status").textContent =
-          "Camera error: " + (error.message || error);
+    } catch (error) {
+      setStatus("Camera error: " + (error.message || error));
+    }
+  }
+
+  async function stopScanner() {
+    if (!scanner || !scanning) return;
+
+    try {
+      await scanner.stop();
+      scanner.clear();
+    } catch (error) {
+      console.log(error);
+    }
+
+    scanning = false;
+
+    document.getElementById("startButton").classList.remove("hidden");
+    document.getElementById("stopButton").classList.add("hidden");
+  }
+
+  async function onScanSuccess(decodedText) {
+    if (lookupInProgress) return;
+
+    lookupInProgress = true;
+
+    document.getElementById("resultCard").classList.remove("hidden");
+    document.getElementById("result").textContent =
+      "Scanned QR ID: " + decodedText + "\n\nConnecting to inventory database...";
+
+    setStatus("QR detected. Looking up inventory...");
+    await stopScanner();
+
+    lookupInventory(decodedText);
+  }
+
+  function lookupInventory(qrCodeId) {
+    const callbackName =
+      "smartStockCallback_" +
+      Date.now() +
+      "_" +
+      Math.floor(Math.random() * 1000000);
+
+    const script = document.createElement("script");
+    let timeoutId;
+
+    function cleanup() {
+      clearTimeout(timeoutId);
+      delete window[callbackName];
+
+      if (script.parentNode) {
+        script.parentNode.removeChild(script);
       }
     }
 
-    async function stopScanner() {
-      if (!scanner || !scanning) return;
+    window[callbackName] = function(response) {
+      cleanup();
 
-      try {
-        await scanner.stop();
-        scanner.clear();
-      } catch (error) {
-        console.log(error);
+      const result = document.getElementById("result");
+
+      if (response && response.success) {
+        const inv = response.inventory || {};
+        const product = response.product || {};
+        const warehouse = response.warehouse || {};
+        const location = response.location || {};
+
+        result.textContent =
+          "PRODUCT DETAILS\n" +
+          "Brand: " + (product.brand || "Not available") + "\n" +
+          "Model: " + (product.model || "Not available") + "\n" +
+          "Category: " + (product.category || "Not available") + "\n" +
+          "Model Number: " + (product.model_number || "Not available") +
+          "\n\nINVENTORY DETAILS\n" +
+          "Inventory ID: " + (inv.inventory_id || qrCodeId) + "\n" +
+          "Serial Number: " + (inv.serial_number || "Not recorded") + "\n" +
+          "Status: " + (inv.status || "Not available") + "\n" +
+          "Condition: " + (inv.condition || "Not available") +
+          "\n\nWAREHOUSE DETAILS\n" +
+          "Warehouse: " + (warehouse.warehouse_name || "Not assigned") + "\n" +
+          "Warehouse ID: " + (warehouse.warehouse_id || "Not assigned") +
+          "\n\nLOCATION DETAILS\n" +
+          "Rack: " + (location.rack_code || "Not assigned") + "\n" +
+          "Shelf: " + (location.shelf_code || "Not assigned") + "\n" +
+          "Location: " + (location.description || "Not assigned");
+
+        setStatus("Inventory record retrieved successfully.");
+
+      } else {
+        result.textContent =
+          "Lookup failed.\n\n" +
+          ((response && response.message) || "Inventory record not found.");
+
+        setStatus("Could not retrieve inventory details.");
       }
 
-      scanning = false;
-      document.getElementById("startButton").classList.remove("hidden");
-      document.getElementById("stopButton").classList.add("hidden");
-    }
+      lookupInProgress = false;
+    };
 
-    async function scanAgain() {
-      document.getElementById("resultCard").classList.add("hidden");
-      document.getElementById("qrValue").textContent = "";
-      scanLocked = false;
-      await startScanner();
-    }
-  </script>
+    script.onerror = function() {
+      cleanup();
+
+      document.getElementById("result").textContent =
+        "Could not connect to the SmartStock backend.\n\n" +
+        "Check your Apps Script deployment and web app URL.";
+
+      setStatus("Backend connection failed.");
+      lookupInProgress = false;
+    };
+
+    const requestUrl =
+      APPS_SCRIPT_URL +
+      "?action=lookup" +
+      "&qr=" + encodeURIComponent(qrCodeId) +
+      "&callback=" + encodeURIComponent(callbackName);
+
+    script.src = requestUrl;
+
+    timeoutId = setTimeout(function() {
+      cleanup();
+
+      document.getElementById("result").textContent =
+        "Backend request timed out. Please try again.";
+
+      setStatus("Backend request timed out.");
+      lookupInProgress = false;
+    }, 20000);
+
+    document.body.appendChild(script);
+  }
+
+  async function scanAgain() {
+    document.getElementById("resultCard").classList.add("hidden");
+    document.getElementById("result").textContent = "";
+
+    lookupInProgress = false;
+    await startScanner();
+  }
+</script>
+
 </body>
 </html>
