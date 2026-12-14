@@ -1,6 +1,6 @@
 
 const APPS_SCRIPT_URL =
-  "https://script.google.com/macros/s/AKfcybyIPrypfFdCLyB-ggskOs736udc2fmIJr91IeEDTWz3AGB93IhSKeS4FGCw_apKnnLQ/exec";
+  "https://script.google.com/macros/s/AKfycbyIPrypfFdCLyB-ggskOs736udc2fmIJr91IeEDTWz3AGB93IhSKeS4FGCw_apKnnLQ/exec";
 
 const ALLOWED_ORIGIN = "https://shivaa-art.github.io";
 
