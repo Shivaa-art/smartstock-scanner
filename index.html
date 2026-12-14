@@ -19,10 +19,7 @@
       font-family: Arial, sans-serif;
     }
 
-    .container {
-      max-width: 500px;
-      margin: 15px auto;
-    }
+    .container { max-width: 500px; margin: 15px auto; }
 
     .header {
       background: linear-gradient(135deg, #142d4e, #1769aa);
@@ -32,16 +29,8 @@
       margin-bottom: 18px;
     }
 
-    .header h1 {
-      margin: 0 0 7px;
-      font-size: 27px;
-    }
-
-    .header p {
-      margin: 0;
-      color: #d5e2f0;
-      font-size: 14px;
-    }
+    .header h1 { margin: 0 0 7px; font-size: 27px; }
+    .header p { margin: 0; color: #d5e2f0; font-size: 14px; }
 
     .card {
       background: white;
@@ -51,16 +40,15 @@
       box-shadow: 0 3px 14px rgba(0,0,0,.045);
     }
 
-    .section-title {
-      font-size: 16px;
-      font-weight: bold;
-      margin-bottom: 15px;
-    }
+    .section-title { font-size: 16px; font-weight: bold; margin-bottom: 15px; }
 
-    #reader {
+    input {
       width: 100%;
-      overflow: hidden;
-      border-radius: 12px;
+      padding: 14px;
+      margin: 7px 0 12px;
+      border: 1px solid #d5dce5;
+      border-radius: 10px;
+      font-size: 16px;
     }
 
     button {
@@ -76,10 +64,10 @@
       margin-top: 12px;
     }
 
-    button.secondary {
-      background: #e9eef5;
-      color: #182230;
-    }
+    button.secondary { background: #e9eef5; color: #182230; }
+    button:disabled { opacity: .6; cursor: wait; }
+
+    #reader { width: 100%; overflow: hidden; border-radius: 12px; }
 
     #status {
       color: #64748b;
@@ -88,7 +76,16 @@
       margin-top: 13px;
     }
 
-    .hidden { display: none; }
+    .hidden { display: none !important; }
+
+    .employee-info {
+      font-size: 13px;
+      color: #475569;
+      background: #f1f5f9;
+      padding: 11px;
+      border-radius: 10px;
+      margin-bottom: 14px;
+    }
 
     .product-heading {
       display: flex;
@@ -98,11 +95,7 @@
       margin-bottom: 8px;
     }
 
-    .product-name {
-      font-size: 21px;
-      font-weight: bold;
-      line-height: 1.3;
-    }
+    .product-name { font-size: 21px; font-weight: bold; line-height: 1.3; }
 
     .inventory-id {
       color: #64748b;
@@ -120,29 +113,12 @@
       white-space: nowrap;
     }
 
-    .available {
-      background: #dcfce7;
-      color: #166534;
-    }
+    .available { background: #dcfce7; color: #166534; }
+    .sold { background: #fee2e2; color: #991b1b; }
+    .transit { background: #fef3c7; color: #92400e; }
+    .other-status { background: #e2e8f0; color: #334155; }
 
-    .sold {
-      background: #fee2e2;
-      color: #991b1b;
-    }
-
-    .transit {
-      background: #fef3c7;
-      color: #92400e;
-    }
-
-    .other-status {
-      background: #e2e8f0;
-      color: #334155;
-    }
-
-    .detail-section {
-      margin-top: 21px;
-    }
+    .detail-section { margin-top: 21px; }
 
     .detail-heading {
       color: #1769aa;
@@ -162,20 +138,9 @@
       font-size: 13px;
     }
 
-    .detail-row:last-child {
-      border-bottom: none;
-    }
-
-    .detail-label {
-      color: #64748b;
-      flex-shrink: 0;
-    }
-
-    .detail-value {
-      font-weight: 600;
-      text-align: right;
-      overflow-wrap: anywhere;
-    }
+    .detail-row:last-child { border-bottom: none; }
+    .detail-label { color: #64748b; flex-shrink: 0; }
+    .detail-value { font-weight: 600; text-align: right; overflow-wrap: anywhere; }
 
     .footer {
       text-align: center;
@@ -191,16 +156,69 @@
       border-radius: 10px;
       font-size: 13px;
     }
+
+    .success {
+      color: #166534;
+      background: #dcfce7;
+      padding: 13px;
+      border-radius: 10px;
+      font-size: 13px;
+    }
   </style>
 </head>
 
 <body>
-  <main class="container">
+<main class="container">
 
-    <header class="header">
-      <h1>SmartStock</h1>
-      <p>Warehouse Inventory Management</p>
-    </header>
+  <header class="header">
+    <h1>SmartStock</h1>
+    <p>Warehouse Inventory Management</p>
+  </header>
+
+  <!-- EMPLOYEE LOGIN -->
+  <section id="loginCard" class="card">
+    <div class="section-title">Employee Login</div>
+
+    <form id="loginForm">
+      <label for="employeeId">Employee ID</label>
+      <input
+        id="employeeId"
+        type="text"
+        placeholder="Enter your employee ID"
+        autocomplete="username"
+        required
+      >
+
+      <label for="employeePin">Six-digit PIN</label>
+      <input
+        id="employeePin"
+        type="password"
+        placeholder="Enter your PIN"
+        inputmode="numeric"
+        maxlength="6"
+        pattern="[0-9]{6}"
+        autocomplete="current-password"
+        required
+      >
+
+      <button id="loginButton" type="submit">Login</button>
+    </form>
+
+    <div id="loginMessage"></div>
+  </section>
+
+  <!-- AUTHENTICATED SCANNER -->
+  <section id="scannerSection" class="hidden">
+
+    <section class="card">
+      <div class="employee-info">
+        Logged in as: <strong id="employeeName">Employee</strong>
+        <br>
+        Employee ID: <span id="loggedEmployeeId"></span>
+      </div>
+
+      <button class="secondary" onclick="logout()">Logout</button>
+    </section>
 
     <section class="card">
       <div class="section-title">Scan Inventory QR Code</div>
@@ -211,9 +229,7 @@
         Start QR Scanner
       </button>
 
-      <button id="stopButton"
-              class="secondary hidden"
-              onclick="stopScanner()">
+      <button id="stopButton" class="secondary hidden" onclick="stopScanner()">
         Stop Scanner
       </button>
 
@@ -230,278 +246,416 @@
         Scan Another Item
       </button>
     </section>
+  </section>
 
-    <div class="footer">
-      SmartStock • Inventory Management System
-    </div>
+  <div class="footer">SmartStock • Inventory Management System</div>
 
-  </main>
+</main>
 
-  <script>
-    const APPS_SCRIPT_URL =
-      "https://script.google.com/macros/s/AKfycbyIPrypfFdCLyB-ggskOs736udc2fmIJr91IeEDTWz3AGB93IhSKeS4FGCw_apKnnLQ/exec";
+<script>
+  const WORKER_URL =
+    "https://smartstock-api.ramunishivaakiran.workers.dev";
 
-    let scanner = null;
-    let scanning = false;
-    let lookupInProgress = false;
+  const SESSION_KEY = "smartstock_employee_session";
 
-    function setStatus(message) {
-      document.getElementById("status").textContent = message;
+  let scanner = null;
+  let scanning = false;
+  let lookupInProgress = false;
+  let sessionToken = null;
+  let employeeDetails = null;
+
+  function setStatus(message) {
+    document.getElementById("status").textContent = message;
+  }
+
+  function showLoginMessage(message, isError = true) {
+    const element = document.getElementById("loginMessage");
+    element.className = isError ? "error" : "success";
+    element.textContent = message;
+  }
+
+  function escapeHtml(value) {
+    return String(value ?? "").replace(/[&<>"']/g, function(char) {
+      return {
+        "&": "&amp;",
+        "<": "&lt;",
+        ">": "&gt;",
+        '"': "&quot;",
+        "'": "&#039;"
+      }[char];
+    });
+  }
+
+  async function apiRequest(endpoint, payload) {
+    const response = await fetch(WORKER_URL + endpoint, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(payload)
+    });
+
+    const text = await response.text();
+
+    let data;
+    try {
+      data = JSON.parse(text);
+    } catch {
+      throw new Error("The server returned an invalid response.");
     }
 
-    function escapeHtml(value) {
-      return String(value ?? "").replace(/[&<>"']/g, function(char) {
-        return {
-          "&": "&amp;",
-          "<": "&lt;",
-          ">": "&gt;",
-          '"': "&quot;",
-          "'": "&#039;"
-        }[char];
-      });
+    if (!response.ok) {
+      throw new Error(data.message || "API request failed.");
     }
 
-    function detailRow(label, value) {
-      const safeValue = value === null ||
-                        value === undefined ||
-                        value === ""
+    return data;
+  }
+
+  function detailRow(label, value) {
+    const safeValue =
+      value === null || value === undefined || value === ""
         ? "Not assigned"
         : value;
 
-      return `
-        <div class="detail-row">
-          <span class="detail-label">${escapeHtml(label)}</span>
-          <span class="detail-value">${escapeHtml(safeValue)}</span>
-        </div>
-      `;
+    return `
+      <div class="detail-row">
+        <span class="detail-label">${escapeHtml(label)}</span>
+        <span class="detail-value">${escapeHtml(safeValue)}</span>
+      </div>
+    `;
+  }
+
+  function getStatusClass(status) {
+    const value = String(status || "").toUpperCase();
+
+    if (value === "AVAILABLE") return "available";
+    if (value === "SOLD") return "sold";
+
+    if (value === "IN_TRANSIT" || value === "IN TRANSIT") {
+      return "transit";
     }
 
-    function getStatusClass(status) {
-      const value = String(status || "").toUpperCase();
+    return "other-status";
+  }
 
-      if (value === "AVAILABLE") return "available";
-      if (value === "SOLD") return "sold";
+  function displayInventory(data) {
+    const inventory = data.inventory || {};
+    const product = data.product || {};
+    const warehouse = data.warehouse || {};
+    const location = data.location || {};
 
-      if (value === "IN_TRANSIT" || value === "IN TRANSIT") {
-        return "transit";
-      }
+    const status = inventory.status || "UNKNOWN";
 
-      return "other-status";
-    }
+    const productName = [
+      product.brand,
+      product.model
+    ].filter(Boolean).join(" ");
 
-    function displayInventory(data) {
-      const inventory = data.inventory || {};
-      const product = data.product || {};
-      const warehouse = data.warehouse || {};
-      const location = data.location || {};
-
-      const status = inventory.status || "UNKNOWN";
-
-      const productName = [
-        product.brand,
-        product.model
-      ].filter(Boolean).join(" ");
-
-      const title = productName || "Inventory Item";
-
-      const html = `
-        <div class="product-heading">
-          <div>
-            <div class="product-name">
-              ${escapeHtml(title)}
-            </div>
-            <div class="inventory-id">
-              Inventory ID: ${escapeHtml(inventory.inventory_id || "N/A")}
-            </div>
+    const html = `
+      <div class="product-heading">
+        <div>
+          <div class="product-name">
+            ${escapeHtml(productName || "Inventory Item")}
           </div>
-
-          <span class="status-badge ${getStatusClass(status)}">
-            ${escapeHtml(status)}
-          </span>
+          <div class="inventory-id">
+            Inventory ID: ${escapeHtml(inventory.inventory_id || "N/A")}
+          </div>
         </div>
 
-        <div class="detail-section">
-          <div class="detail-heading">Product Information</div>
-          ${detailRow("Brand", product.brand)}
-          ${detailRow("Model", product.model)}
-          ${detailRow("Category", product.category)}
-          ${detailRow("Model Number", product.model_number)}
-          ${detailRow("Description", product.description)}
-        </div>
+        <span class="status-badge ${getStatusClass(status)}">
+          ${escapeHtml(status)}
+        </span>
+      </div>
 
-        <div class="detail-section">
-          <div class="detail-heading">Inventory Information</div>
-          ${detailRow("Inventory ID", inventory.inventory_id)}
-          ${detailRow("Serial Number", inventory.serial_number)}
-          ${detailRow("Status", inventory.status)}
-          ${detailRow("Condition", inventory.condition)}
-        </div>
+      <div class="detail-section">
+        <div class="detail-heading">Product Information</div>
+        ${detailRow("Brand", product.brand)}
+        ${detailRow("Model", product.model)}
+        ${detailRow("Category", product.category)}
+        ${detailRow("Model Number", product.model_number)}
+        ${detailRow("Description", product.description)}
+      </div>
 
-        <div class="detail-section">
-          <div class="detail-heading">Warehouse Information</div>
-          ${detailRow("Warehouse", warehouse.warehouse_name)}
-          ${detailRow("Warehouse ID", warehouse.warehouse_id)}
-        </div>
+      <div class="detail-section">
+        <div class="detail-heading">Inventory Information</div>
+        ${detailRow("Inventory ID", inventory.inventory_id)}
+        ${detailRow("Serial Number", inventory.serial_number)}
+        ${detailRow("Status", inventory.status)}
+        ${detailRow("Condition", inventory.condition)}
+      </div>
 
-        <div class="detail-section">
-          <div class="detail-heading">Storage Location</div>
-          ${detailRow("Rack", location.rack_code)}
-          ${detailRow("Shelf", location.shelf_code)}
-          ${detailRow("Location", location.description)}
-        </div>
-      `;
+      <div class="detail-section">
+        <div class="detail-heading">Warehouse Information</div>
+        ${detailRow("Warehouse", warehouse.warehouse_name)}
+        ${detailRow("Warehouse ID", warehouse.warehouse_id)}
+      </div>
 
-      document.getElementById("result").innerHTML = html;
-      document.getElementById("resultCard").classList.remove("hidden");
+      <div class="detail-section">
+        <div class="detail-heading">Storage Location</div>
+        ${detailRow("Rack", location.rack_code)}
+        ${detailRow("Shelf", location.shelf_code)}
+        ${detailRow("Location", location.description)}
+      </div>
+    `;
+
+    document.getElementById("result").innerHTML = html;
+    document.getElementById("resultCard").classList.remove("hidden");
+  }
+
+  function showAuthenticatedScreen(employee) {
+    employeeDetails = employee || {};
+
+    document.getElementById("loginCard").classList.add("hidden");
+    document.getElementById("scannerSection").classList.remove("hidden");
+
+    document.getElementById("employeeName").textContent =
+      employeeDetails.employee_name ||
+      employeeDetails.name ||
+      "Employee";
+
+    document.getElementById("loggedEmployeeId").textContent =
+      employeeDetails.employee_id || "";
+
+    setStatus("You are logged in. Start the scanner when ready.");
+  }
+
+  function clearSession() {
+    sessionToken = null;
+    employeeDetails = null;
+    sessionStorage.removeItem(SESSION_KEY);
+
+    document.getElementById("scannerSection").classList.add("hidden");
+    document.getElementById("loginCard").classList.remove("hidden");
+    document.getElementById("loginForm").reset();
+  }
+
+  // EMPLOYEE LOGIN
+  document.getElementById("loginForm").addEventListener("submit", async function(event) {
+    event.preventDefault();
+
+    const employeeId =
+      document.getElementById("employeeId").value.trim();
+
+    const pin =
+      document.getElementById("employeePin").value.trim();
+
+    const button = document.getElementById("loginButton");
+
+    if (!/^\d{6}$/.test(pin)) {
+      showLoginMessage("PIN must contain exactly six digits.");
+      return;
     }
 
-    async function startScanner() {
-      if (scanning || lookupInProgress) return;
+    button.disabled = true;
+    button.textContent = "Verifying...";
+    document.getElementById("loginMessage").textContent = "";
 
-      if (typeof Html5Qrcode === "undefined") {
-        setStatus("Scanner library failed to load.");
-        return;
+    try {
+      const data = await apiRequest("/api/login", {
+        employee_id: employeeId,
+        pin: pin
+      });
+
+      if (!data.success) {
+        throw new Error(data.message || "Login failed.");
       }
 
-      try {
-        scanner = new Html5Qrcode("reader");
+      const token = data.token || data.session_token;
 
-        setStatus("Requesting camera permission...");
-
-        await scanner.start(
-          { facingMode: "environment" },
-          {
-            fps: 10,
-            qrbox: { width: 240, height: 240 }
-          },
-          onScanSuccess,
-          function() {}
+      if (!token) {
+        throw new Error(
+          "Login succeeded but the server did not return a session token. Please check the authentication response."
         );
-
-        scanning = true;
-
-        document.getElementById("startButton").classList.add("hidden");
-        document.getElementById("stopButton").classList.remove("hidden");
-
-        setStatus("Camera active. Point it at an inventory QR code.");
-
-      } catch (error) {
-        setStatus("Camera error: " + (error.message || error));
-      }
-    }
-
-    async function stopScanner() {
-      if (!scanner || !scanning) return;
-
-      try {
-        await scanner.stop();
-        scanner.clear();
-      } catch (error) {
-        console.log(error);
       }
 
-      scanning = false;
+      sessionToken = token;
+      employeeDetails = data.employee || {};
 
-      document.getElementById("startButton").classList.remove("hidden");
-      document.getElementById("stopButton").classList.add("hidden");
+      // Store only for the current browser tab.
+      sessionStorage.setItem(SESSION_KEY, sessionToken);
+
+      document.getElementById("loginForm").reset();
+      showAuthenticatedScreen(employeeDetails);
+
+    } catch (error) {
+      showLoginMessage(error.message || "Unable to log in.");
+    } finally {
+      button.disabled = false;
+      button.textContent = "Login";
     }
+  });
 
-    async function onScanSuccess(decodedText) {
-      if (lookupInProgress) return;
+  // RESTORE AND VALIDATE EXISTING SESSION
+  async function restoreSession() {
+    const savedToken = sessionStorage.getItem(SESSION_KEY);
 
-      lookupInProgress = true;
+    if (!savedToken) return;
 
-      setStatus("QR detected. Looking up inventory...");
+    try {
+      const data = await apiRequest("/api/validate", {
+        token: savedToken
+      });
 
+      if (data.success) {
+        sessionToken = savedToken;
+        showAuthenticatedScreen(data.employee || {});
+      } else {
+        clearSession();
+      }
+
+    } catch (error) {
+      clearSession();
+      showLoginMessage("Your session could not be validated. Please log in again.");
+    }
+  }
+
+  // LOGOUT
+  async function logout() {
+    if (scanning) {
       await stopScanner();
-
-      lookupInventory(decodedText);
     }
 
-    function lookupInventory(qrCodeId) {
-      setStatus("Looking up inventory in Google Sheets...");
+    if (sessionToken) {
+      try {
+        await apiRequest("/api/logout", {
+          token: sessionToken
+        });
+      } catch (error) {
+        console.error("Logout request failed.");
+      }
+    }
 
-      const callbackName =
-        "smartStockCallback_" +
-        Date.now() +
-        "_" +
-        Math.floor(Math.random() * 1000000);
+    document.getElementById("resultCard").classList.add("hidden");
+    document.getElementById("result").innerHTML = "";
 
-      const script = document.createElement("script");
+    lookupInProgress = false;
+    clearSession();
 
-      let timeoutId;
+    showLoginMessage("You have been logged out.", false);
+  }
 
-      function cleanup() {
-        clearTimeout(timeoutId);
-        delete window[callbackName];
+  // QR SCANNER
+  async function startScanner() {
+    if (!sessionToken) {
+      clearSession();
+      return;
+    }
 
-        if (script.parentNode) {
-          script.parentNode.removeChild(script);
-        }
+    if (scanning || lookupInProgress) return;
+
+    if (typeof Html5Qrcode === "undefined") {
+      setStatus("Scanner library failed to load.");
+      return;
+    }
+
+    try {
+      scanner = new Html5Qrcode("reader");
+
+      setStatus("Requesting camera permission...");
+
+      await scanner.start(
+        { facingMode: "environment" },
+        {
+          fps: 10,
+          qrbox: { width: 240, height: 240 }
+        },
+        onScanSuccess,
+        function() {}
+      );
+
+      scanning = true;
+
+      document.getElementById("startButton").classList.add("hidden");
+      document.getElementById("stopButton").classList.remove("hidden");
+
+      setStatus("Camera active. Point it at an inventory QR code.");
+
+    } catch (error) {
+      scanning = false;
+      setStatus("Camera error: " + (error.message || error));
+    }
+  }
+
+  async function stopScanner() {
+    if (!scanner || !scanning) return;
+
+    try {
+      await scanner.stop();
+      scanner.clear();
+    } catch (error) {
+      console.log(error);
+    }
+
+    scanning = false;
+
+    document.getElementById("startButton").classList.remove("hidden");
+    document.getElementById("stopButton").classList.add("hidden");
+  }
+
+  async function onScanSuccess(decodedText) {
+    if (lookupInProgress || !sessionToken) return;
+
+    lookupInProgress = true;
+
+    setStatus("QR detected. Looking up inventory...");
+
+    await stopScanner();
+    await lookupInventory(decodedText);
+  }
+
+  // AUTHENTICATED INVENTORY LOOKUP
+  async function lookupInventory(qrCodeId) {
+    try {
+      const data = await apiRequest("/api/lookup", {
+        token: sessionToken,
+        qr: qrCodeId
+      });
+
+      if (data.success) {
+        displayInventory(data);
+        setStatus("Inventory record retrieved successfully.");
+      } else {
+        document.getElementById("result").innerHTML =
+          '<div class="error">' +
+          escapeHtml(data.message || "Inventory not found.") +
+          '</div>';
+
+        document.getElementById("resultCard").classList.remove("hidden");
+        setStatus("Inventory lookup failed.");
       }
 
-      window[callbackName] = function(response) {
-        cleanup();
+    } catch (error) {
+      document.getElementById("result").innerHTML =
+        '<div class="error">' +
+        escapeHtml(error.message || "Backend connection failed.") +
+        '</div>';
 
-        if (response && response.success) {
-          displayInventory(response);
-          setStatus("Inventory record retrieved successfully.");
-        } else {
-          document.getElementById("result").innerHTML =
-            '<div class="error">' +
-            escapeHtml(response?.message || "Inventory not found.") +
-            '</div>';
+      document.getElementById("resultCard").classList.remove("hidden");
 
-          document.getElementById("resultCard").classList.remove("hidden");
-          setStatus("Inventory lookup failed.");
-        }
+      setStatus("Inventory lookup failed.");
 
-        lookupInProgress = false;
-      };
+      if (
+        String(error.message || "").toLowerCase().includes("session") ||
+        String(error.message || "").toLowerCase().includes("unauthorized")
+      ) {
+        clearSession();
+        showLoginMessage("Your session expired. Please log in again.");
+      }
 
-      script.onerror = function() {
-        cleanup();
-
-        document.getElementById("result").innerHTML =
-          '<div class="error">Could not connect to the SmartStock backend.</div>';
-
-        document.getElementById("resultCard").classList.remove("hidden");
-
-        setStatus("Backend connection failed.");
-        lookupInProgress = false;
-      };
-
-      const requestUrl =
-        APPS_SCRIPT_URL +
-        "?action=lookup" +
-        "&qr=" + encodeURIComponent(qrCodeId) +
-        "&callback=" + encodeURIComponent(callbackName);
-
-      script.src = requestUrl;
-
-      timeoutId = setTimeout(function() {
-        cleanup();
-
-        document.getElementById("result").innerHTML =
-          '<div class="error">Backend request timed out. Please try again.</div>';
-
-        document.getElementById("resultCard").classList.remove("hidden");
-
-        setStatus("Backend request timed out.");
-        lookupInProgress = false;
-      }, 20000);
-
-      document.body.appendChild(script);
-    }
-
-    async function clearResult() {
-      document.getElementById("resultCard").classList.add("hidden");
-      document.getElementById("result").innerHTML = "";
-
+    } finally {
       lookupInProgress = false;
-
-      await startScanner();
     }
-  </script>
+  }
+
+  async function clearResult() {
+    document.getElementById("resultCard").classList.add("hidden");
+    document.getElementById("result").innerHTML = "";
+
+    lookupInProgress = false;
+
+    await startScanner();
+  }
+
+  // Start by checking whether a valid session exists.
+  restoreSession();
+</script>
 </body>
 </html>
