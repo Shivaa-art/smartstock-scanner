@@ -27,6 +27,12 @@ function jsonResponse(data, status, origin) {
 export default {
   async fetch(request, env) {
     const origin = request.headers.get("Origin") || "";
+    if (new URL(request.url).pathname === "/api/config-check") {
+  return jsonResponse({
+    workerRunning: true,
+    secretAvailable: Boolean(env.SMARTSTOCK_WORKER_SECRET)
+  }, 200, origin);
+}
 
     if (origin !== ALLOWED_ORIGIN) {
       return new Response("Forbidden origin", { status: 403 });
