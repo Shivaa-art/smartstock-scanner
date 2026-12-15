@@ -725,6 +725,129 @@
     await startScanner();
   }
 
+  // REGISTER NEW INVENTORY
+  document.getElementById("registerForm").addEventListener("submit", async function(event) {
+    event.preventDefault();
+
+    const button = document.getElementById("registerButton");
+    const message = document.getElementById("registerMessage");
+
+    if (!sessionToken) {
+      message.className = "error";
+      message.textContent = "Your session has expired. Please log in again.";
+      clearSession();
+      return;
+    }
+
+    const quantity = Number(document.getElementById("regQuantity").value);
+
+    const serialNumbers = document.getElementById("regSerialNumbers").value
+      .split(/\r?\n/)
+      .map(value => value.trim())
+      .filter(Boolean);
+
+    if (!Number.isInteger(quantity) || quantity < 1 || quantity > 500) {
+      message.className = "error";
+      message.textContent = "Quantity must be between 1 and 500.";
+      return;
+    }
+
+    if (serialNumbers.length > quantity) {
+      message.className = "error";
+      message.textContent = "You entered more serial numbers than the quantity.";
+      return;
+    }
+
+    const payload = {
+      token: sessionToken,
+      data: {
+        category: document.getElementById("regCategory").value.trim(),
+        brand: document.getElementById("regBrand").value.trim(),
+        model: document.getElementById("regModel").value.trim(),
+        model_number: document.getElementById("regModelNumber").value.trim(),
+        description: document.getElementById("regDescription").value.trim(),
+        quantity: quantity,
+        serial_numbers: serialNumbers,
+        warehouse_id: document.getElementById("regWarehouse").value.trim(),
+        location_id: document.getElementById("regLocation").value.trim(),
+        purchase_date: document.getElementById("regPurchaseDate").value,
+        cost_price: Number(document.getElementById("regCostPrice").value || 0),
+        selling_price: Number(document.getElementById("regSellingPrice").value || 0),
+        minimum_stock: Number(document.getElementById("regMinimumStock").value || 0),
+        reorder_level: Number(document.getElementById("regReorderLevel").value || 0)
+      }
+    };
+
+    button.disabled = true;
+    button.textContent = "Registering...";
+    message.className = "";
+    message.textContent = "Registering inventory. Please wait...";
+
+    try {
+      const result = await apiRequest("/api/register-product", payload);
+
+      if (!result.success) {
+        throw new Error(result.message || "Inventory registration failed.");
+      }
+
+      const units = result.inventory_units || [];
+
+      let output = `
+        <div class="success">
+          <strong>Inventory registered successfully!</strong><br><br>
+          Product ID: ${escapeHtml(result.product_id)}<br>
+          Units created: ${escapeHtml(result.quantity_created)}
+        </div>
+      `;
+
+      if (units.length) {
+        output += `
+          <div class="detail-section">
+            <div class="detail-heading">Generated Inventory IDs</div>
+        `;
+
+        units.forEach((unit, index) => {
+          output += `
+            <div class="detail-row">
+              <span class="detail-label">Unit ${index + 1}</span>
+              <span class="detail-value">${escapeHtml(unit.inventory_id)}</span>
+            </div>
+          `;
+        });
+
+        output += `</div>`;
+      }
+
+      message.className = "";
+      message.innerHTML = output;
+
+      document.getElementById("registerForm").reset();
+
+      // Keep the default values after resetting.
+      document.getElementById("regQuantity").value = 1;
+      document.getElementById("regMinimumStock").value = 0;
+      document.getElementById("regReorderLevel").value = 5;
+
+      setStatus("New inventory registered successfully.");
+
+    } catch (error) {
+      message.className = "error";
+      message.textContent = error.message || "Unable to register inventory.";
+
+      if (
+        String(error.message || "").toLowerCase().includes("session") ||
+        String(error.message || "").toLowerCase().includes("unauthorized")
+      ) {
+        clearSession();
+        showLoginMessage("Your session expired. Please log in again.");
+      }
+
+    } finally {
+      button.disabled = false;
+      button.textContent = "Register Inventory";
+    }
+  });
+
   // Start by checking whether a valid session exists.
   restoreSession();
 </script>
