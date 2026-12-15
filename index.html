@@ -238,6 +238,77 @@
       </div>
     </section>
 
+    <!-- INVENTORY REGISTRATION -->
+    <section class="card">
+      <div class="section-title">Register New Inventory</div>
+
+      <form id="registerForm">
+
+        <label>Product Category</label>
+        <input id="regCategory" type="text"
+          placeholder="e.g. Air Conditioner" required>
+
+        <label>Brand</label>
+        <input id="regBrand" type="text"
+          placeholder="e.g. Daikin" required>
+
+        <label>Model</label>
+        <input id="regModel" type="text"
+          placeholder="e.g. 1.5 Ton Inverter AC" required>
+
+        <label>Model Number</label>
+        <input id="regModelNumber" type="text"
+          placeholder="Enter model number">
+
+        <label>Description</label>
+        <input id="regDescription" type="text"
+          placeholder="Product description">
+
+        <label>Quantity</label>
+        <input id="regQuantity" type="number"
+          min="1" max="500" value="1" required>
+
+        <label>Serial Numbers (one per line, optional)</label>
+        <textarea id="regSerialNumbers"
+          rows="3"
+          placeholder="Enter one serial number per line"></textarea>
+
+        <label>Warehouse ID</label>
+        <input id="regWarehouse" type="text"
+          placeholder="e.g. WH-001" required>
+
+        <label>Location ID</label>
+        <input id="regLocation" type="text"
+          placeholder="Enter location ID if available">
+
+        <label>Purchase Date</label>
+        <input id="regPurchaseDate" type="date">
+
+        <label>Cost Price (₹)</label>
+        <input id="regCostPrice" type="number"
+          min="0" step="0.01" placeholder="0">
+
+        <label>Selling Price (₹)</label>
+        <input id="regSellingPrice" type="number"
+          min="0" step="0.01" placeholder="0">
+
+        <label>Minimum Stock</label>
+        <input id="regMinimumStock" type="number"
+          min="0" value="0">
+
+        <label>Reorder Level</label>
+        <input id="regReorderLevel" type="number"
+          min="0" value="5">
+
+        <button id="registerButton" type="submit">
+          Register Inventory
+        </button>
+
+      </form>
+
+      <div id="registerMessage"></div>
+    </section>
+
     <section id="resultCard" class="card hidden">
       <div class="section-title">Inventory Details</div>
       <div id="result"></div>
