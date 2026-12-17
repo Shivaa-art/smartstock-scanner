@@ -422,6 +422,7 @@
 
   function displayInventory(data) {
     const inventory = data.inventory || {};
+    currentInventory = inventory;
     const product = data.product || {};
     const warehouse = data.warehouse || {};
     const location = data.location || {};
