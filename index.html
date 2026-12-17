@@ -312,6 +312,43 @@
     <section id="resultCard" class="card hidden">
       <div class="section-title">Inventory Details</div>
       <div id="result"></div>
+      <!-- REQUEST TRANSFER -->
+<div id="requestTransferPanel" style="display:none; margin-top:20px; padding:15px; border:1px solid #e2e8f0; border-radius:12px;">
+
+  <h3>Request Warehouse Transfer</h3>
+
+  <form id="requestTransferForm">
+
+    <label for="toWarehouse">Destination Warehouse ID</label>
+    <input
+      type="text"
+      id="toWarehouse"
+      placeholder="Example: WH-002"
+      required
+    >
+
+    <label for="toLocation">Destination Location ID</label>
+    <input
+      type="text"
+      id="toLocation"
+      placeholder="Example: LOC-002"
+    >
+
+    <label for="transferRemarks">Transfer Reason</label>
+    <input
+      type="text"
+      id="transferRemarks"
+      placeholder="Example: Stock redistribution"
+    >
+
+    <button type="submit" id="requestTransferButton">
+      Request Transfer
+    </button>
+
+  </form>
+
+  <div id="requestTransferMessage"></div>
+</div>
 
       <button class="secondary" onclick="clearResult()">
         Scan Another Item
