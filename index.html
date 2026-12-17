@@ -886,6 +886,170 @@
 
   // Start by checking whether a valid session exists.
   restoreSession();
+    // ==========================================
+  // SMARTSTOCK TRANSFER MANAGEMENT
+  // ==========================================
+
+  let currentInventory = null;
+
+  async function transferApi(endpoint, payload = {}) {
+    return await apiRequest(endpoint, {
+      token: sessionToken,
+      ...payload
+    });
+  }
+
+  function showTransferMessage(message, isError = false) {
+    const element = document.getElementById("transferMessage");
+    element.className = isError ? "error" : "success";
+    element.textContent = message;
+  }
+
+  async function refreshTransfers() {
+    const list = document.getElementById("transferList");
+
+    if (!sessionToken) return;
+
+    list.textContent = "Loading transfers...";
+
+    try {
+      const result = await transferApi("/api/transfers");
+
+      if (!result.success) {
+        throw new Error(result.message || "Could not load transfers.");
+      }
+
+      const transfers = result.data || [];
+
+      if (!transfers.length) {
+        list.textContent = "No transfer requests found.";
+        return;
+      }
+
+      list.innerHTML = transfers.map(function(t) {
+        const status = String(t.status || "").toUpperCase();
+        const isAdmin = ["ADMIN", "OWNER"].includes(
+          String(employeeDetails?.role || "").toUpperCase()
+        );
+
+        let actions = "";
+
+        if (status === "REQUESTED" && isAdmin) {
+          actions += `<button onclick="approveTransferAction('${escapeHtml(t.transfer_id)}')">Approve</button>`;
+        }
+
+        if (status === "APPROVED") {
+          actions += `<button onclick="dispatchTransferAction('${escapeHtml(t.transfer_id)}')">Dispatch</button>`;
+        }
+
+        if (status === "DISPATCHED") {
+          actions += `<button onclick="receiveTransferAction('${escapeHtml(t.transfer_id)}')">Confirm Receipt</button>`;
+        }
+
+        if (["REQUESTED", "APPROVED"].includes(status)) {
+          actions += `<button class="secondary" onclick="cancelTransferAction('${escapeHtml(t.transfer_id)}')">Cancel</button>`;
+        }
+
+        return `
+          <div style="border:1px solid #e2e8f0;border-radius:12px;padding:13px;margin-bottom:12px;">
+            <strong>${escapeHtml(t.transfer_id)}</strong>
+            <div style="font-size:13px;margin-top:8px;line-height:1.8;">
+              Inventory: ${escapeHtml(t.inventory_id)}<br>
+              From: ${escapeHtml(t.from_warehouse_id)}<br>
+              To: ${escapeHtml(t.to_warehouse_id)}<br>
+              Requested by: ${escapeHtml(t.initiated_by)}<br>
+              Approved by: ${escapeHtml(t.approved_by || "Not approved")}<br>
+              Status: <strong>${escapeHtml(status)}</strong>
+            </div>
+            ${actions}
+          </div>
+        `;
+      }).join("");
+
+    } catch (error) {
+      list.textContent = error.message || "Unable to load transfers.";
+    }
+  }
+
+  async function approveTransferAction(transferId) {
+    if (!confirm("Approve this transfer request?")) return;
+
+    try {
+      const result = await transferApi("/api/approve-transfer", {
+        transfer_id: transferId
+      });
+
+      if (!result.success) throw new Error(result.message);
+
+      showTransferMessage("Transfer approved successfully.");
+      await refreshTransfers();
+
+    } catch (error) {
+      showTransferMessage(error.message, true);
+    }
+  }
+
+  async function dispatchTransferAction(transferId) {
+    if (!confirm("Dispatch this approved transfer?")) return;
+
+    try {
+      const result = await transferApi("/api/dispatch-transfer", {
+        transfer_id: transferId
+      });
+
+      if (!result.success) throw new Error(result.message);
+
+      showTransferMessage("Transfer dispatched successfully.");
+      await refreshTransfers();
+
+    } catch (error) {
+      showTransferMessage(error.message, true);
+    }
+  }
+
+  async function receiveTransferAction(transferId) {
+    const actualLocationId = prompt(
+      "Enter the destination location ID (leave blank to use the requested location):"
+    );
+
+    if (actualLocationId === null) return;
+
+    try {
+      const result = await transferApi("/api/receive-transfer", {
+        transfer_id: transferId,
+        actual_location_id: actualLocationId.trim()
+      });
+
+      if (!result.success) throw new Error(result.message);
+
+      showTransferMessage("Transfer received successfully.");
+      await refreshTransfers();
+
+    } catch (error) {
+      showTransferMessage(error.message, true);
+    }
+  }
+
+  async function cancelTransferAction(transferId) {
+    if (!confirm("Cancel this transfer request?")) return;
+
+    try {
+      const result = await transferApi("/api/cancel-transfer", {
+        transfer_id: transferId
+      });
+
+      if (!result.success) throw new Error(result.message);
+
+      showTransferMessage("Transfer cancelled successfully.");
+      await refreshTransfers();
+
+    } catch (error) {
+      showTransferMessage(error.message, true);
+    }
+  }
+
+  document.getElementById("refreshTransfersButton")
+    .addEventListener("click", refreshTransfers);
 </script>
 </body>
 </html>
