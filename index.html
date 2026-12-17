@@ -817,6 +817,29 @@
 
         output += `</div>`;
       }
+            // Show QR label document link when generation succeeds.
+      if (result.qr_labels && result.qr_labels.document_url) {
+        output += `
+          <div class="success" style="margin-top:12px;">
+            <strong>QR labels generated successfully!</strong><br><br>
+            <a
+              href="${escapeHtml(result.qr_labels.document_url)}"
+              target="_blank"
+              rel="noopener noreferrer"
+              style="color:#166534;font-weight:bold;"
+            >
+              Open / Print QR Labels
+            </a>
+          </div>
+        `;
+      } else if (result.qr_label_error) {
+        output += `
+          <div class="error" style="margin-top:12px;">
+            Inventory was registered, but QR label generation failed:
+            ${escapeHtml(result.qr_label_error)}
+          </div>
+        `;
+      }
 
       message.className = "";
       message.innerHTML = output;
