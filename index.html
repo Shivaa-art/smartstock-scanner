@@ -460,6 +460,12 @@
   function displayInventory(data) {
     const inventory = data.inventory || {};
     currentInventory = inventory;
+    const transferPanel = document.getElementById("requestTransferPanel");
+
+transferPanel.style.display =
+  String(inventory.status || "").toUpperCase() === "AVAILABLE"
+    ? "block"
+    : "none";
     const product = data.product || {};
     const warehouse = data.warehouse || {};
     const location = data.location || {};
