@@ -5,171 +5,49 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>SmartStock | Inventory Scanner</title>
-
   <script src="https://unpkg.com/html5-qrcode@2.3.8/html5-qrcode.min.js"></script>
-
   <style>
     * { box-sizing: border-box; }
-
-    body {
-      margin: 0;
-      padding: 18px;
-      background: #f1f4f8;
-      color: #182230;
-      font-family: Arial, sans-serif;
-    }
-
+    body { margin: 0; padding: 18px; background: #f1f4f8; color: #182230; font-family: Arial, sans-serif; }
     .container { max-width: 500px; margin: 15px auto; }
-
-    .header {
-      background: linear-gradient(135deg, #142d4e, #1769aa);
-      color: white;
-      padding: 24px;
-      border-radius: 18px;
-      margin-bottom: 18px;
-    }
-
+    .header { background: linear-gradient(135deg, #142d4e, #1769aa); color: white; padding: 24px; border-radius: 18px; margin-bottom: 18px; }
     .header h1 { margin: 0 0 7px; font-size: 27px; }
     .header p { margin: 0; color: #d5e2f0; font-size: 14px; }
-
-    .card {
-      background: white;
-      padding: 19px;
-      border-radius: 16px;
-      margin-bottom: 16px;
-      box-shadow: 0 3px 14px rgba(0,0,0,.045);
-    }
-
+    .card { background: white; padding: 19px; border-radius: 16px; margin-bottom: 16px; box-shadow: 0 3px 14px rgba(0,0,0,.045); }
     .section-title { font-size: 16px; font-weight: bold; margin-bottom: 15px; }
-
-    input {
-      width: 100%;
-      padding: 14px;
-      margin: 7px 0 12px;
-      border: 1px solid #d5dce5;
-      border-radius: 10px;
-      font-size: 16px;
-    }
-
-    button {
-      width: 100%;
-      border: 0;
-      border-radius: 11px;
-      padding: 15px;
-      background: #1769aa;
-      color: white;
-      font-size: 15px;
-      font-weight: bold;
-      cursor: pointer;
-      margin-top: 12px;
-    }
-
+    input, textarea { width: 100%; padding: 14px; margin: 7px 0 12px; border: 1px solid #d5dce5; border-radius: 10px; font-size: 16px; font-family: inherit; }
+    textarea { resize: vertical; }
+    label { display: block; font-size: 13px; color: #475569; }
+    button { width: 100%; border: 0; border-radius: 11px; padding: 15px; background: #1769aa; color: white; font-size: 15px; font-weight: bold; cursor: pointer; margin-top: 12px; }
     button.secondary { background: #e9eef5; color: #182230; }
     button:disabled { opacity: .6; cursor: wait; }
-
     #reader { width: 100%; overflow: hidden; border-radius: 12px; }
-
-    #status {
-      color: #64748b;
-      font-size: 13px;
-      line-height: 1.5;
-      margin-top: 13px;
-    }
-
+    #status { color: #64748b; font-size: 13px; line-height: 1.5; margin-top: 13px; }
     .hidden { display: none !important; }
-
-    .employee-info {
-      font-size: 13px;
-      color: #475569;
-      background: #f1f5f9;
-      padding: 11px;
-      border-radius: 10px;
-      margin-bottom: 14px;
-    }
-
-    .product-heading {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-start;
-      gap: 12px;
-      margin-bottom: 8px;
-    }
-
+    .employee-info { font-size: 13px; color: #475569; background: #f1f5f9; padding: 11px; border-radius: 10px; margin-bottom: 14px; }
+    .product-heading { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; margin-bottom: 8px; }
     .product-name { font-size: 21px; font-weight: bold; line-height: 1.3; }
-
-    .inventory-id {
-      color: #64748b;
-      font-size: 12px;
-      overflow-wrap: anywhere;
-      margin-top: 7px;
-    }
-
-    .status-badge {
-      display: inline-block;
-      padding: 7px 11px;
-      border-radius: 20px;
-      font-size: 11px;
-      font-weight: bold;
-      white-space: nowrap;
-    }
-
+    .inventory-id { color: #64748b; font-size: 12px; overflow-wrap: anywhere; margin-top: 7px; }
+    .status-badge { display: inline-block; padding: 7px 11px; border-radius: 20px; font-size: 11px; font-weight: bold; white-space: nowrap; }
     .available { background: #dcfce7; color: #166534; }
     .sold { background: #fee2e2; color: #991b1b; }
     .transit { background: #fef3c7; color: #92400e; }
     .other-status { background: #e2e8f0; color: #334155; }
-
     .detail-section { margin-top: 21px; }
-
-    .detail-heading {
-      color: #1769aa;
-      font-size: 12px;
-      font-weight: bold;
-      letter-spacing: .5px;
-      margin-bottom: 11px;
-      text-transform: uppercase;
-    }
-
-    .detail-row {
-      display: flex;
-      justify-content: space-between;
-      gap: 12px;
-      padding: 9px 0;
-      border-bottom: 1px solid #edf0f4;
-      font-size: 13px;
-    }
-
+    .detail-heading { color: #1769aa; font-size: 12px; font-weight: bold; letter-spacing: .5px; margin-bottom: 11px; text-transform: uppercase; }
+    .detail-row { display: flex; justify-content: space-between; gap: 12px; padding: 9px 0; border-bottom: 1px solid #edf0f4; font-size: 13px; }
     .detail-row:last-child { border-bottom: none; }
     .detail-label { color: #64748b; flex-shrink: 0; }
     .detail-value { font-weight: 600; text-align: right; overflow-wrap: anywhere; }
-
-    .footer {
-      text-align: center;
-      color: #94a3b8;
-      font-size: 12px;
-      padding: 12px;
-    }
-
-    .error {
-      color: #b91c1c;
-      background: #fef2f2;
-      padding: 13px;
-      border-radius: 10px;
-      font-size: 13px;
-    }
-
-    .success {
-      color: #166534;
-      background: #dcfce7;
-      padding: 13px;
-      border-radius: 10px;
-      font-size: 13px;
-    }
+    .footer { text-align: center; color: #94a3b8; font-size: 12px; padding: 12px; }
+    .error { color: #b91c1c; background: #fef2f2; padding: 13px; border-radius: 10px; font-size: 13px; margin-top: 10px; }
+    .success { color: #166534; background: #dcfce7; padding: 13px; border-radius: 10px; font-size: 13px; margin-top: 10px; }
+    .transfer-item { border: 1px solid #e2e8f0; border-radius: 12px; padding: 13px; margin-bottom: 12px; }
+    .transfer-meta { font-size: 13px; margin-top: 8px; line-height: 1.8; overflow-wrap: anywhere; }
   </style>
 </head>
-
 <body>
 <main class="container">
-
   <header class="header">
     <h1>SmartStock</h1>
     <p>Warehouse Inventory Management</p>
@@ -178,205 +56,107 @@
   <!-- EMPLOYEE LOGIN -->
   <section id="loginCard" class="card">
     <div class="section-title">Employee Login</div>
-
     <form id="loginForm">
       <label for="employeeId">Employee ID</label>
-      <input
-        id="employeeId"
-        type="text"
-        placeholder="Enter your employee ID"
-        autocomplete="username"
-        required
-      >
-
+      <input id="employeeId" type="text" placeholder="Enter your employee ID" autocomplete="username" required>
       <label for="employeePin">Six-digit PIN</label>
-      <input
-        id="employeePin"
-        type="password"
-        placeholder="Enter your PIN"
-        inputmode="numeric"
-        maxlength="6"
-        pattern="[0-9]{6}"
-        autocomplete="current-password"
-        required
-      >
-
+      <input id="employeePin" type="password" placeholder="Enter your PIN" inputmode="numeric" maxlength="6" pattern="[0-9]{6}" autocomplete="current-password" required>
       <button id="loginButton" type="submit">Login</button>
     </form>
-
     <div id="loginMessage"></div>
   </section>
 
-  <!-- AUTHENTICATED SCANNER -->
+  <!-- ALL EMPLOYEE FEATURES ARE INSIDE THIS AUTHENTICATED SECTION -->
   <section id="scannerSection" class="hidden">
-
     <section class="card">
       <div class="employee-info">
-        Logged in as: <strong id="employeeName">Employee</strong>
-        <br>
+        Logged in as: <strong id="employeeName">Employee</strong><br>
         Employee ID: <span id="loggedEmployeeId"></span>
       </div>
-
-      <button class="secondary" onclick="logout()">Logout</button>
+      <button class="secondary" type="button" onclick="logout()">Logout</button>
     </section>
 
     <section class="card">
       <div class="section-title">Scan Inventory QR Code</div>
-
       <div id="reader"></div>
-
-      <button id="startButton" onclick="startScanner()">
-        Start QR Scanner
-      </button>
-
-      <button id="stopButton" class="secondary hidden" onclick="stopScanner()">
-        Stop Scanner
-      </button>
-
-      <div id="status">
-        Press Start QR Scanner and allow camera access.
-      </div>
+      <button id="startButton" type="button" onclick="startScanner()">Start QR Scanner</button>
+      <button id="stopButton" class="secondary hidden" type="button" onclick="stopScanner()">Stop Scanner</button>
+      <div id="status">Press Start QR Scanner and allow camera access.</div>
     </section>
 
     <!-- INVENTORY REGISTRATION -->
     <section class="card">
       <div class="section-title">Register New Inventory</div>
-
       <form id="registerForm">
-
         <label>Product Category</label>
-        <input id="regCategory" type="text"
-          placeholder="e.g. Air Conditioner" required>
-
+        <input id="regCategory" type="text" placeholder="e.g. Air Conditioner" required>
         <label>Brand</label>
-        <input id="regBrand" type="text"
-          placeholder="e.g. Daikin" required>
-
+        <input id="regBrand" type="text" placeholder="e.g. Daikin" required>
         <label>Model</label>
-        <input id="regModel" type="text"
-          placeholder="e.g. 1.5 Ton Inverter AC" required>
-
+        <input id="regModel" type="text" placeholder="e.g. 1.5 Ton Inverter AC" required>
         <label>Model Number</label>
-        <input id="regModelNumber" type="text"
-          placeholder="Enter model number">
-
+        <input id="regModelNumber" type="text" placeholder="Enter model number">
         <label>Description</label>
-        <input id="regDescription" type="text"
-          placeholder="Product description">
-
+        <input id="regDescription" type="text" placeholder="Product description">
         <label>Quantity</label>
-        <input id="regQuantity" type="number"
-          min="1" max="500" value="1" required>
-
+        <input id="regQuantity" type="number" min="1" max="500" value="1" required>
         <label>Serial Numbers (one per line, optional)</label>
-        <textarea id="regSerialNumbers"
-          rows="3"
-          placeholder="Enter one serial number per line"></textarea>
-
+        <textarea id="regSerialNumbers" rows="3" placeholder="Enter one serial number per line"></textarea>
         <label>Warehouse ID</label>
-        <input id="regWarehouse" type="text"
-          placeholder="e.g. WH-001" required>
-
+        <input id="regWarehouse" type="text" placeholder="e.g. WH-001" required>
         <label>Location ID</label>
-        <input id="regLocation" type="text"
-          placeholder="Enter location ID if available">
-
+        <input id="regLocation" type="text" placeholder="Enter location ID if available">
         <label>Purchase Date</label>
         <input id="regPurchaseDate" type="date">
-
         <label>Cost Price (₹)</label>
-        <input id="regCostPrice" type="number"
-          min="0" step="0.01" placeholder="0">
-
+        <input id="regCostPrice" type="number" min="0" step="0.01" placeholder="0">
         <label>Selling Price (₹)</label>
-        <input id="regSellingPrice" type="number"
-          min="0" step="0.01" placeholder="0">
-
+        <input id="regSellingPrice" type="number" min="0" step="0.01" placeholder="0">
         <label>Minimum Stock</label>
-        <input id="regMinimumStock" type="number"
-          min="0" value="0">
-
+        <input id="regMinimumStock" type="number" min="0" value="0">
         <label>Reorder Level</label>
-        <input id="regReorderLevel" type="number"
-          min="0" value="5">
-
-        <button id="registerButton" type="submit">
-          Register Inventory
-        </button>
-
+        <input id="regReorderLevel" type="number" min="0" value="5">
+        <button id="registerButton" type="submit">Register Inventory</button>
       </form>
-
       <div id="registerMessage"></div>
     </section>
 
+    <!-- SCANNED INVENTORY DETAILS AND REQUEST FORM -->
     <section id="resultCard" class="card hidden">
       <div class="section-title">Inventory Details</div>
       <div id="result"></div>
-      <!-- REQUEST TRANSFER -->
-<div id="requestTransferPanel" style="display:none; margin-top:20px; padding:15px; border:1px solid #e2e8f0; border-radius:12px;">
 
-  <h3>Request Warehouse Transfer</h3>
+      <div id="requestTransferPanel" style="display:none; margin-top:20px; padding:15px; border:1px solid #e2e8f0; border-radius:12px;">
+        <h3>Request Warehouse Transfer</h3>
+        <form id="requestTransferForm">
+          <label for="toWarehouse">Destination Warehouse ID</label>
+          <input type="text" id="toWarehouse" placeholder="Example: WH-002" required>
+          <label for="toLocation">Destination Location ID</label>
+          <input type="text" id="toLocation" placeholder="Example: LOC-002">
+          <label for="transferRemarks">Transfer Reason</label>
+          <input type="text" id="transferRemarks" placeholder="Example: Stock redistribution">
+          <button type="submit" id="requestTransferButton">Request Transfer</button>
+        </form>
+        <div id="requestTransferMessage"></div>
+      </div>
 
-  <form id="requestTransferForm">
-
-    <label for="toWarehouse">Destination Warehouse ID</label>
-    <input
-      type="text"
-      id="toWarehouse"
-      placeholder="Example: WH-002"
-      required
-    >
-
-    <label for="toLocation">Destination Location ID</label>
-    <input
-      type="text"
-      id="toLocation"
-      placeholder="Example: LOC-002"
-    >
-
-    <label for="transferRemarks">Transfer Reason</label>
-    <input
-      type="text"
-      id="transferRemarks"
-      placeholder="Example: Stock redistribution"
-    >
-
-    <button type="submit" id="requestTransferButton">
-      Request Transfer
-    </button>
-
-  </form>
-
-  <div id="requestTransferMessage"></div>
-</div>
-
-      <button class="secondary" onclick="clearResult()">
-        Scan Another Item
-      </button>
+      <button class="secondary" type="button" onclick="clearResult()">Scan Another Item</button>
     </section>
-  </section>
-      <!-- TRANSFER MANAGEMENT -->
+
+    <!-- TRANSFER MANAGEMENT: INSIDE scannerSection, SO HIDDEN UNTIL LOGIN -->
     <section id="transferCard" class="card">
       <div class="section-title">Transfer Management</div>
-
-      <button id="refreshTransfersButton" class="secondary" type="button">
-        Refresh Transfer Requests
-      </button>
-
+      <button id="refreshTransfersButton" class="secondary" type="button">Refresh Transfer Requests</button>
       <div id="transferMessage"></div>
-      <div id="transferList" style="margin-top:15px;">
-        Press Refresh to load transfer requests.
-      </div>
+      <div id="transferList" style="margin-top:15px;">Press Refresh to load transfer requests.</div>
     </section>
+  </section>
 
   <div class="footer">SmartStock • Inventory Management System</div>
-
 </main>
 
 <script>
-  const WORKER_URL =
-    "https://smartstock-api.ramunishivaakiran.workers.dev";
-
+  const WORKER_URL = "https://smartstock-api.ramunishivaakiran.workers.dev";
   const SESSION_KEY = "smartstock_employee_session";
 
   let scanner = null;
@@ -384,6 +164,7 @@
   let lookupInProgress = false;
   let sessionToken = null;
   let employeeDetails = null;
+  let currentInventory = null;
 
   function setStatus(message) {
     document.getElementById("status").textContent = message;
@@ -397,13 +178,7 @@
 
   function escapeHtml(value) {
     return String(value ?? "").replace(/[&<>"']/g, function(char) {
-      return {
-        "&": "&amp;",
-        "<": "&lt;",
-        ">": "&gt;",
-        '"': "&quot;",
-        "'": "&#039;"
-      }[char];
+      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#039;" }[char];
     });
   }
 
@@ -413,86 +188,59 @@
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify(payload)
     });
-
-    const text = await response.text();
-
+    const responseText = await response.text();
     let data;
     try {
-      data = JSON.parse(text);
+      data = JSON.parse(responseText);
     } catch {
       throw new Error("The server returned an invalid response.");
     }
-
-    if (!response.ok) {
-      throw new Error(data.message || "API request failed.");
-    }
-
+    if (!response.ok) throw new Error(data.message || "API request failed.");
     return data;
   }
 
-  function detailRow(label, value) {
-    const safeValue =
-      value === null || value === undefined || value === ""
-        ? "Not assigned"
-        : value;
+  async function transferApi(endpoint, payload = {}) {
+    return apiRequest(endpoint, { token: sessionToken, ...payload });
+  }
 
-    return `
-      <div class="detail-row">
-        <span class="detail-label">${escapeHtml(label)}</span>
-        <span class="detail-value">${escapeHtml(safeValue)}</span>
-      </div>
-    `;
+  function detailRow(label, value) {
+    const safeValue = value === null || value === undefined || value === "" ? "Not assigned" : value;
+    return `<div class="detail-row"><span class="detail-label">${escapeHtml(label)}</span><span class="detail-value">${escapeHtml(safeValue)}</span></div>`;
   }
 
   function getStatusClass(status) {
     const value = String(status || "").toUpperCase();
-
     if (value === "AVAILABLE") return "available";
     if (value === "SOLD") return "sold";
-
-    if (value === "IN_TRANSIT" || value === "IN TRANSIT") {
-      return "transit";
-    }
-
+    if (value === "IN_TRANSIT" || value === "IN TRANSIT") return "transit";
     return "other-status";
   }
 
   function displayInventory(data) {
     const inventory = data.inventory || {};
-    currentInventory = inventory;
-    const transferPanel = document.getElementById("requestTransferPanel");
-
-transferPanel.style.display =
-  String(inventory.status || "").toUpperCase() === "AVAILABLE"
-    ? "block"
-    : "none";
     const product = data.product || {};
     const warehouse = data.warehouse || {};
     const location = data.location || {};
 
-    const status = inventory.status || "UNKNOWN";
+    currentInventory = inventory;
 
-    const productName = [
-      product.brand,
-      product.model
-    ].filter(Boolean).join(" ");
+    const transferPanel = document.getElementById("requestTransferPanel");
+    transferPanel.style.display =
+      String(inventory.status || "").toUpperCase() === "AVAILABLE" ? "block" : "none";
+    document.getElementById("requestTransferMessage").textContent = "";
+    document.getElementById("requestTransferForm").reset();
+
+    const status = inventory.status || "UNKNOWN";
+    const productName = [product.brand, product.model].filter(Boolean).join(" ");
 
     const html = `
       <div class="product-heading">
         <div>
-          <div class="product-name">
-            ${escapeHtml(productName || "Inventory Item")}
-          </div>
-          <div class="inventory-id">
-            Inventory ID: ${escapeHtml(inventory.inventory_id || "N/A")}
-          </div>
+          <div class="product-name">${escapeHtml(productName || "Inventory Item")}</div>
+          <div class="inventory-id">Inventory ID: ${escapeHtml(inventory.inventory_id || "N/A")}</div>
         </div>
-
-        <span class="status-badge ${getStatusClass(status)}">
-          ${escapeHtml(status)}
-        </span>
+        <span class="status-badge ${getStatusClass(status)}">${escapeHtml(status)}</span>
       </div>
-
       <div class="detail-section">
         <div class="detail-heading">Product Information</div>
         ${detailRow("Brand", product.brand)}
@@ -501,7 +249,6 @@ transferPanel.style.display =
         ${detailRow("Model Number", product.model_number)}
         ${detailRow("Description", product.description)}
       </div>
-
       <div class="detail-section">
         <div class="detail-heading">Inventory Information</div>
         ${detailRow("Inventory ID", inventory.inventory_id)}
@@ -509,93 +256,147 @@ transferPanel.style.display =
         ${detailRow("Status", inventory.status)}
         ${detailRow("Condition", inventory.condition)}
       </div>
-
       <div class="detail-section">
         <div class="detail-heading">Warehouse Information</div>
         ${detailRow("Warehouse", warehouse.warehouse_name)}
-        ${detailRow("Warehouse ID", warehouse.warehouse_id)}
+        ${detailRow("Warehouse ID", warehouse.warehouse_id || inventory.warehouse_id)}
       </div>
-
       <div class="detail-section">
         <div class="detail-heading">Storage Location</div>
         ${detailRow("Rack", location.rack_code)}
         ${detailRow("Shelf", location.shelf_code)}
-        ${detailRow("Location", location.description)}
+        ${detailRow("Location", location.description || inventory.location_id)}
       </div>
     `;
-
     document.getElementById("result").innerHTML = html;
     document.getElementById("resultCard").classList.remove("hidden");
   }
-  // ==========================================
-// REQUEST INVENTORY TRANSFER
-// ==========================================
 
-document.getElementById("requestTransferForm")
-  .addEventListener("submit", async function(event) {
+  function showTransferMessage(message, isError = false) {
+    const element = document.getElementById("transferMessage");
+    element.className = isError ? "error" : "success";
+    element.textContent = message;
+  }
 
-    event.preventDefault();
+  async function refreshTransfers() {
+    const list = document.getElementById("transferList");
+    if (!sessionToken) return;
 
-    if (!sessionToken || !currentInventory) {
-      document.getElementById("requestTransferMessage").textContent =
-        "Please login and scan an inventory item first.";
-      return;
-    }
-
-    const button = document.getElementById("requestTransferButton");
-    const message = document.getElementById("requestTransferMessage");
-
-    const toWarehouse = document.getElementById("toWarehouse").value.trim();
-    const toLocation = document.getElementById("toLocation").value.trim();
-    const remarks = document.getElementById("transferRemarks").value.trim();
-
-    if (!toWarehouse) {
-      message.textContent = "Please enter the destination warehouse.";
-      return;
-    }
-
-    button.disabled = true;
-    button.textContent = "Submitting...";
-
+    list.textContent = "Loading transfers...";
     try {
-      const result = await transferApi("/api/request-transfer", {
-        inventory_ids: [currentInventory.inventory_id],
-        to_warehouse_id: toWarehouse,
-        to_location_id: toLocation,
-        remarks: remarks
-      });
+      const result = await transferApi("/api/transfers");
+      if (!result.success) throw new Error(result.message || "Could not load transfers.");
 
-      if (!result.success) {
-        throw new Error(result.message || "Transfer request failed.");
+      const transfers = result.data || [];
+      if (!transfers.length) {
+        list.textContent = "No transfer requests found.";
+        return;
       }
 
-      message.textContent = "Transfer request submitted successfully!";
-      document.getElementById("requestTransferForm").reset();
+      const role = String(employeeDetails?.role || "").toUpperCase();
+      const isAdmin = role === "ADMIN" || role === "OWNER";
+      const assignedWarehouse = String(employeeDetails?.assigned_warehouse_id || "").toUpperCase();
 
-      await refreshTransfers();
+      list.innerHTML = transfers.map(function(t) {
+        const status = String(t.status || "").toUpperCase();
+        const fromWarehouse = String(t.from_warehouse_id || "").toUpperCase();
+        const toWarehouse = String(t.to_warehouse_id || "").toUpperCase();
+        const canAccessSource = isAdmin || assignedWarehouse === fromWarehouse;
+        const canAccessDestination = isAdmin || assignedWarehouse === toWarehouse;
 
+        let actions = "";
+        if (status === "REQUESTED" && isAdmin) {
+          actions += `<button type="button" onclick="approveTransferAction('${escapeHtml(t.transfer_id)}')">Approve</button>`;
+        }
+        if (status === "APPROVED" && canAccessSource) {
+          actions += `<button type="button" onclick="dispatchTransferAction('${escapeHtml(t.transfer_id)}')">Dispatch</button>`;
+        }
+        if (status === "DISPATCHED" && canAccessDestination) {
+          actions += `<button type="button" onclick="receiveTransferAction('${escapeHtml(t.transfer_id)}')">Confirm Receipt</button>`;
+        }
+        if (["REQUESTED", "APPROVED"].includes(status) && (isAdmin || (status === "REQUESTED" && String(t.initiated_by || "") === String(employeeDetails?.employee_name || "")))) {
+          actions += `<button type="button" class="secondary" onclick="cancelTransferAction('${escapeHtml(t.transfer_id)}')">Cancel</button>`;
+        }
+
+        return `
+          <div class="transfer-item">
+            <strong>${escapeHtml(t.transfer_id)}</strong>
+            <div class="transfer-meta">
+              Inventory: ${escapeHtml(t.inventory_id)}<br>
+              From: ${escapeHtml(t.from_warehouse_id)}<br>
+              To: ${escapeHtml(t.to_warehouse_id)}<br>
+              Requested by: ${escapeHtml(t.initiated_by)}<br>
+              Approved by: ${escapeHtml(t.approved_by || "Not approved")}<br>
+              Status: <strong>${escapeHtml(status)}</strong>
+            </div>
+            ${actions}
+          </div>
+        `;
+      }).join("");
     } catch (error) {
-      message.textContent = error.message || "Unable to submit transfer request.";
-    } finally {
-      button.disabled = false;
-      button.textContent = "Request Transfer";
+      list.textContent = error.message || "Unable to load transfers.";
     }
-  });
+  }
+
+  async function approveTransferAction(transferId) {
+    if (!confirm("Approve this transfer request?")) return;
+    try {
+      const result = await transferApi("/api/approve-transfer", { transfer_id: transferId });
+      if (!result.success) throw new Error(result.message || "Approval failed.");
+      showTransferMessage("Transfer approved successfully.");
+      await refreshTransfers();
+    } catch (error) {
+      showTransferMessage(error.message, true);
+    }
+  }
+
+  async function dispatchTransferAction(transferId) {
+    if (!confirm("Dispatch this approved transfer?")) return;
+    try {
+      const result = await transferApi("/api/dispatch-transfer", { transfer_id: transferId });
+      if (!result.success) throw new Error(result.message || "Dispatch failed.");
+      showTransferMessage("Transfer dispatched successfully.");
+      await refreshTransfers();
+    } catch (error) {
+      showTransferMessage(error.message, true);
+    }
+  }
+
+  async function receiveTransferAction(transferId) {
+    const actualLocationId = prompt("Enter the destination location ID (leave blank to use the requested location):");
+    if (actualLocationId === null) return;
+    try {
+      const result = await transferApi("/api/receive-transfer", {
+        transfer_id: transferId,
+        actual_location_id: actualLocationId.trim()
+      });
+      if (!result.success) throw new Error(result.message || "Receipt confirmation failed.");
+      showTransferMessage("Transfer received successfully.");
+      await refreshTransfers();
+    } catch (error) {
+      showTransferMessage(error.message, true);
+    }
+  }
+
+  async function cancelTransferAction(transferId) {
+    if (!confirm("Cancel this transfer request?")) return;
+    try {
+      const result = await transferApi("/api/cancel-transfer", { transfer_id: transferId });
+      if (!result.success) throw new Error(result.message || "Cancellation failed.");
+      showTransferMessage("Transfer cancelled successfully.");
+      await refreshTransfers();
+    } catch (error) {
+      showTransferMessage(error.message, true);
+    }
+  }
 
   function showAuthenticatedScreen(employee) {
     employeeDetails = employee || {};
-
     document.getElementById("loginCard").classList.add("hidden");
     document.getElementById("scannerSection").classList.remove("hidden");
-
     document.getElementById("employeeName").textContent =
-      employeeDetails.employee_name ||
-      employeeDetails.name ||
-      "Employee";
-
-    document.getElementById("loggedEmployeeId").textContent =
-      employeeDetails.employee_id || "";
-
+      employeeDetails.employee_name || employeeDetails.name || "Employee";
+    document.getElementById("loggedEmployeeId").textContent = employeeDetails.employee_id || "";
     setStatus("You are logged in. Start the scanner when ready.");
     refreshTransfers();
   }
@@ -603,23 +404,19 @@ document.getElementById("requestTransferForm")
   function clearSession() {
     sessionToken = null;
     employeeDetails = null;
+    currentInventory = null;
     sessionStorage.removeItem(SESSION_KEY);
-
     document.getElementById("scannerSection").classList.add("hidden");
     document.getElementById("loginCard").classList.remove("hidden");
     document.getElementById("loginForm").reset();
+    document.getElementById("transferList").textContent = "Log in to view transfer requests.";
   }
 
   // EMPLOYEE LOGIN
   document.getElementById("loginForm").addEventListener("submit", async function(event) {
     event.preventDefault();
-
-    const employeeId =
-      document.getElementById("employeeId").value.trim();
-
-    const pin =
-      document.getElementById("employeePin").value.trim();
-
+    const employeeId = document.getElementById("employeeId").value.trim();
+    const pin = document.getElementById("employeePin").value.trim();
     const button = document.getElementById("loginButton");
 
     if (!/^\d{6}$/.test(pin)) {
@@ -632,32 +429,17 @@ document.getElementById("requestTransferForm")
     document.getElementById("loginMessage").textContent = "";
 
     try {
-      const data = await apiRequest("/api/login", {
-        employee_id: employeeId,
-        pin: pin
-      });
-
-      if (!data.success) {
-        throw new Error(data.message || "Login failed.");
-      }
+      const data = await apiRequest("/api/login", { employee_id: employeeId, pin: pin });
+      if (!data.success) throw new Error(data.message || "Login failed.");
 
       const token = data.token || data.session_token;
-
-      if (!token) {
-        throw new Error(
-          "Login succeeded but the server did not return a session token. Please check the authentication response."
-        );
-      }
+      if (!token) throw new Error("Login succeeded but the server did not return a session token.");
 
       sessionToken = token;
       employeeDetails = data.employee || {};
-
-      // Store only for the current browser tab.
       sessionStorage.setItem(SESSION_KEY, sessionToken);
-
       document.getElementById("loginForm").reset();
       showAuthenticatedScreen(employeeDetails);
-
     } catch (error) {
       showLoginMessage(error.message || "Unable to log in.");
     } finally {
@@ -669,21 +451,16 @@ document.getElementById("requestTransferForm")
   // RESTORE AND VALIDATE EXISTING SESSION
   async function restoreSession() {
     const savedToken = sessionStorage.getItem(SESSION_KEY);
-
     if (!savedToken) return;
 
     try {
-      const data = await apiRequest("/api/validate", {
-        token: savedToken
-      });
-
+      const data = await apiRequest("/api/validate", { token: savedToken });
       if (data.success) {
         sessionToken = savedToken;
         showAuthenticatedScreen(data.employee || {});
       } else {
         clearSession();
       }
-
     } catch (error) {
       clearSession();
       showLoginMessage("Your session could not be validated. Please log in again.");
@@ -692,26 +469,19 @@ document.getElementById("requestTransferForm")
 
   // LOGOUT
   async function logout() {
-    if (scanning) {
-      await stopScanner();
-    }
-
+    if (scanning) await stopScanner();
     if (sessionToken) {
       try {
-        await apiRequest("/api/logout", {
-          token: sessionToken
-        });
+        await apiRequest("/api/logout", { token: sessionToken });
       } catch (error) {
         console.error("Logout request failed.");
       }
     }
-
     document.getElementById("resultCard").classList.add("hidden");
     document.getElementById("result").innerHTML = "";
-
+    document.getElementById("requestTransferPanel").style.display = "none";
     lookupInProgress = false;
     clearSession();
-
     showLoginMessage("You have been logged out.", false);
   }
 
@@ -721,9 +491,7 @@ document.getElementById("requestTransferForm")
       clearSession();
       return;
     }
-
     if (scanning || lookupInProgress) return;
-
     if (typeof Html5Qrcode === "undefined") {
       setStatus("Scanner library failed to load.");
       return;
@@ -731,26 +499,17 @@ document.getElementById("requestTransferForm")
 
     try {
       scanner = new Html5Qrcode("reader");
-
       setStatus("Requesting camera permission...");
-
       await scanner.start(
         { facingMode: "environment" },
-        {
-          fps: 10,
-          qrbox: { width: 240, height: 240 }
-        },
+        { fps: 10, qrbox: { width: 240, height: 240 } },
         onScanSuccess,
         function() {}
       );
-
       scanning = true;
-
       document.getElementById("startButton").classList.add("hidden");
       document.getElementById("stopButton").classList.remove("hidden");
-
       setStatus("Camera active. Point it at an inventory QR code.");
-
     } catch (error) {
       scanning = false;
       setStatus("Camera error: " + (error.message || error));
@@ -759,27 +518,21 @@ document.getElementById("requestTransferForm")
 
   async function stopScanner() {
     if (!scanner || !scanning) return;
-
     try {
       await scanner.stop();
       scanner.clear();
     } catch (error) {
       console.log(error);
     }
-
     scanning = false;
-
     document.getElementById("startButton").classList.remove("hidden");
     document.getElementById("stopButton").classList.add("hidden");
   }
 
   async function onScanSuccess(decodedText) {
     if (lookupInProgress || !sessionToken) return;
-
     lookupInProgress = true;
-
     setStatus("QR detected. Looking up inventory...");
-
     await stopScanner();
     await lookupInventory(decodedText);
   }
@@ -787,42 +540,31 @@ document.getElementById("requestTransferForm")
   // AUTHENTICATED INVENTORY LOOKUP
   async function lookupInventory(qrCodeId) {
     try {
-      const data = await apiRequest("/api/lookup", {
-        token: sessionToken,
-        qr: qrCodeId
-      });
-
+      const data = await apiRequest("/api/lookup", { token: sessionToken, qr: qrCodeId });
       if (data.success) {
         displayInventory(data);
         setStatus("Inventory record retrieved successfully.");
       } else {
+        currentInventory = null;
+        document.getElementById("requestTransferPanel").style.display = "none";
         document.getElementById("result").innerHTML =
-          '<div class="error">' +
-          escapeHtml(data.message || "Inventory not found.") +
-          '</div>';
-
+          '<div class="error">' + escapeHtml(data.message || "Inventory not found.") + '</div>';
         document.getElementById("resultCard").classList.remove("hidden");
         setStatus("Inventory lookup failed.");
       }
-
     } catch (error) {
+      currentInventory = null;
+      document.getElementById("requestTransferPanel").style.display = "none";
       document.getElementById("result").innerHTML =
-        '<div class="error">' +
-        escapeHtml(error.message || "Backend connection failed.") +
-        '</div>';
-
+        '<div class="error">' + escapeHtml(error.message || "Backend connection failed.") + '</div>';
       document.getElementById("resultCard").classList.remove("hidden");
-
       setStatus("Inventory lookup failed.");
 
-      if (
-        String(error.message || "").toLowerCase().includes("session") ||
-        String(error.message || "").toLowerCase().includes("unauthorized")
-      ) {
+      if (String(error.message || "").toLowerCase().includes("session") ||
+          String(error.message || "").toLowerCase().includes("unauthorized")) {
         clearSession();
         showLoginMessage("Your session expired. Please log in again.");
       }
-
     } finally {
       lookupInProgress = false;
     }
@@ -831,16 +573,17 @@ document.getElementById("requestTransferForm")
   async function clearResult() {
     document.getElementById("resultCard").classList.add("hidden");
     document.getElementById("result").innerHTML = "";
-
+    document.getElementById("requestTransferPanel").style.display = "none";
+    document.getElementById("requestTransferForm").reset();
+    document.getElementById("requestTransferMessage").textContent = "";
+    currentInventory = null;
     lookupInProgress = false;
-
     await startScanner();
   }
 
   // REGISTER NEW INVENTORY
   document.getElementById("registerForm").addEventListener("submit", async function(event) {
     event.preventDefault();
-
     const button = document.getElementById("registerButton");
     const message = document.getElementById("registerMessage");
 
@@ -852,18 +595,14 @@ document.getElementById("requestTransferForm")
     }
 
     const quantity = Number(document.getElementById("regQuantity").value);
-
     const serialNumbers = document.getElementById("regSerialNumbers").value
-      .split(/\r?\n/)
-      .map(value => value.trim())
-      .filter(Boolean);
+      .split(/\r?\n/).map(value => value.trim()).filter(Boolean);
 
     if (!Number.isInteger(quantity) || quantity < 1 || quantity > 500) {
       message.className = "error";
       message.textContent = "Quantity must be between 1 and 500.";
       return;
     }
-
     if (serialNumbers.length > quantity) {
       message.className = "error";
       message.textContent = "You entered more serial numbers than the quantity.";
@@ -897,13 +636,9 @@ document.getElementById("requestTransferForm")
 
     try {
       const result = await apiRequest("/api/register-product", payload);
-
-      if (!result.success) {
-        throw new Error(result.message || "Inventory registration failed.");
-      }
+      if (!result.success) throw new Error(result.message || "Inventory registration failed.");
 
       const units = result.inventory_units || [];
-
       let output = `
         <div class="success">
           <strong>Inventory registered successfully!</strong><br><br>
@@ -913,242 +648,100 @@ document.getElementById("requestTransferForm")
       `;
 
       if (units.length) {
-        output += `
-          <div class="detail-section">
-            <div class="detail-heading">Generated Inventory IDs</div>
-        `;
-
+        output += '<div class="detail-section"><div class="detail-heading">Generated Inventory IDs</div>';
         units.forEach((unit, index) => {
-          output += `
-            <div class="detail-row">
-              <span class="detail-label">Unit ${index + 1}</span>
-              <span class="detail-value">${escapeHtml(unit.inventory_id)}</span>
-            </div>
-          `;
+          output += `<div class="detail-row"><span class="detail-label">Unit ${index + 1}</span><span class="detail-value">${escapeHtml(unit.inventory_id)}</span></div>`;
         });
-
-        output += `</div>`;
+        output += '</div>';
       }
-            // Show QR label document link when generation succeeds.
+
       if (result.qr_labels && result.qr_labels.document_url) {
         output += `
-          <div class="success" style="margin-top:12px;">
+          <div class="success">
             <strong>QR labels generated successfully!</strong><br><br>
-            <a
-              href="${escapeHtml(result.qr_labels.document_url)}"
-              target="_blank"
-              rel="noopener noreferrer"
-              style="color:#166534;font-weight:bold;"
-            >
+            <a href="${escapeHtml(result.qr_labels.document_url)}" target="_blank" rel="noopener noreferrer" style="color:#166534;font-weight:bold;">
               Open / Print QR Labels
             </a>
           </div>
         `;
       } else if (result.qr_label_error) {
-        output += `
-          <div class="error" style="margin-top:12px;">
-            Inventory was registered, but QR label generation failed:
-            ${escapeHtml(result.qr_label_error)}
-          </div>
-        `;
+        output += `<div class="error">Inventory was registered, but QR label generation failed: ${escapeHtml(result.qr_label_error)}</div>`;
       }
 
       message.className = "";
       message.innerHTML = output;
-
       document.getElementById("registerForm").reset();
-
-      // Keep the default values after resetting.
       document.getElementById("regQuantity").value = 1;
       document.getElementById("regMinimumStock").value = 0;
       document.getElementById("regReorderLevel").value = 5;
-
       setStatus("New inventory registered successfully.");
-
     } catch (error) {
       message.className = "error";
       message.textContent = error.message || "Unable to register inventory.";
-
-      if (
-        String(error.message || "").toLowerCase().includes("session") ||
-        String(error.message || "").toLowerCase().includes("unauthorized")
-      ) {
+      if (String(error.message || "").toLowerCase().includes("session") ||
+          String(error.message || "").toLowerCase().includes("unauthorized")) {
         clearSession();
         showLoginMessage("Your session expired. Please log in again.");
       }
-
     } finally {
       button.disabled = false;
       button.textContent = "Register Inventory";
     }
   });
 
-  // Start by checking whether a valid session exists.
+  // REQUEST TRANSFER FOR THE CURRENTLY SCANNED ITEM
+  document.getElementById("requestTransferForm").addEventListener("submit", async function(event) {
+    event.preventDefault();
+    const message = document.getElementById("requestTransferMessage");
+    const button = document.getElementById("requestTransferButton");
+
+    if (!sessionToken || !currentInventory || !currentInventory.inventory_id) {
+      message.className = "error";
+      message.textContent = "Please log in and scan an inventory item first.";
+      return;
+    }
+
+    const toWarehouse = document.getElementById("toWarehouse").value.trim();
+    const toLocation = document.getElementById("toLocation").value.trim();
+    const remarks = document.getElementById("transferRemarks").value.trim();
+
+    if (!toWarehouse) {
+      message.className = "error";
+      message.textContent = "Please enter the destination warehouse.";
+      return;
+    }
+
+    button.disabled = true;
+    button.textContent = "Submitting...";
+    message.className = "";
+    message.textContent = "Submitting transfer request...";
+
+    try {
+      const result = await transferApi("/api/request-transfer", {
+        inventory_ids: [currentInventory.inventory_id],
+        to_warehouse_id: toWarehouse,
+        to_location_id: toLocation,
+        remarks: remarks
+      });
+      if (!result.success) throw new Error(result.message || "Transfer request failed.");
+
+      message.className = "success";
+      message.textContent = "Transfer request submitted successfully!";
+      document.getElementById("requestTransferForm").reset();
+      await refreshTransfers();
+    } catch (error) {
+      message.className = "error";
+      message.textContent = error.message || "Unable to submit transfer request.";
+    } finally {
+      button.disabled = false;
+      button.textContent = "Request Transfer";
+    }
+  });
+
+  document.getElementById("refreshTransfersButton").addEventListener("click", refreshTransfers);
+
+  // Validate any saved session after all page functions and event handlers are ready.
   restoreSession();
-    // ==========================================
-  // SMARTSTOCK TRANSFER MANAGEMENT
-  // ==========================================
-
-  let currentInventory = null;
-
-  async function transferApi(endpoint, payload = {}) {
-    return await apiRequest(endpoint, {
-      token: sessionToken,
-      ...payload
-    });
-  }
-
-  function showTransferMessage(message, isError = false) {
-    const element = document.getElementById("transferMessage");
-    element.className = isError ? "error" : "success";
-    element.textContent = message;
-  }
-
-  async function refreshTransfers() {
-    const list = document.getElementById("transferList");
-
-    if (!sessionToken) return;
-
-    list.textContent = "Loading transfers...";
-
-    try {
-      const result = await transferApi("/api/transfers");
-
-      if (!result.success) {
-        throw new Error(result.message || "Could not load transfers.");
-      }
-
-      const transfers = result.data || [];
-
-      if (!transfers.length) {
-        list.textContent = "No transfer requests found.";
-        return;
-      }
-
-      list.innerHTML = transfers.map(function(t) {
-        const status = String(t.status || "").toUpperCase();
-        const isAdmin = ["ADMIN", "OWNER"].includes(
-          String(employeeDetails?.role || "").toUpperCase()
-        );
-
-        let actions = "";
-
-        if (status === "REQUESTED" && isAdmin) {
-          actions += `<button onclick="approveTransferAction('${escapeHtml(t.transfer_id)}')">Approve</button>`;
-        }
-
-        if (status === "APPROVED") {
-          actions += `<button onclick="dispatchTransferAction('${escapeHtml(t.transfer_id)}')">Dispatch</button>`;
-        }
-
-        if (status === "DISPATCHED") {
-          actions += `<button onclick="receiveTransferAction('${escapeHtml(t.transfer_id)}')">Confirm Receipt</button>`;
-        }
-
-        if (["REQUESTED", "APPROVED"].includes(status)) {
-          actions += `<button class="secondary" onclick="cancelTransferAction('${escapeHtml(t.transfer_id)}')">Cancel</button>`;
-        }
-
-        return `
-          <div style="border:1px solid #e2e8f0;border-radius:12px;padding:13px;margin-bottom:12px;">
-            <strong>${escapeHtml(t.transfer_id)}</strong>
-            <div style="font-size:13px;margin-top:8px;line-height:1.8;">
-              Inventory: ${escapeHtml(t.inventory_id)}<br>
-              From: ${escapeHtml(t.from_warehouse_id)}<br>
-              To: ${escapeHtml(t.to_warehouse_id)}<br>
-              Requested by: ${escapeHtml(t.initiated_by)}<br>
-              Approved by: ${escapeHtml(t.approved_by || "Not approved")}<br>
-              Status: <strong>${escapeHtml(status)}</strong>
-            </div>
-            ${actions}
-          </div>
-        `;
-      }).join("");
-
-    } catch (error) {
-      list.textContent = error.message || "Unable to load transfers.";
-    }
-  }
-
-  async function approveTransferAction(transferId) {
-    if (!confirm("Approve this transfer request?")) return;
-
-    try {
-      const result = await transferApi("/api/approve-transfer", {
-        transfer_id: transferId
-      });
-
-      if (!result.success) throw new Error(result.message);
-
-      showTransferMessage("Transfer approved successfully.");
-      await refreshTransfers();
-
-    } catch (error) {
-      showTransferMessage(error.message, true);
-    }
-  }
-
-  async function dispatchTransferAction(transferId) {
-    if (!confirm("Dispatch this approved transfer?")) return;
-
-    try {
-      const result = await transferApi("/api/dispatch-transfer", {
-        transfer_id: transferId
-      });
-
-      if (!result.success) throw new Error(result.message);
-
-      showTransferMessage("Transfer dispatched successfully.");
-      await refreshTransfers();
-
-    } catch (error) {
-      showTransferMessage(error.message, true);
-    }
-  }
-
-  async function receiveTransferAction(transferId) {
-    const actualLocationId = prompt(
-      "Enter the destination location ID (leave blank to use the requested location):"
-    );
-
-    if (actualLocationId === null) return;
-
-    try {
-      const result = await transferApi("/api/receive-transfer", {
-        transfer_id: transferId,
-        actual_location_id: actualLocationId.trim()
-      });
-
-      if (!result.success) throw new Error(result.message);
-
-      showTransferMessage("Transfer received successfully.");
-      await refreshTransfers();
-
-    } catch (error) {
-      showTransferMessage(error.message, true);
-    }
-  }
-
-  async function cancelTransferAction(transferId) {
-    if (!confirm("Cancel this transfer request?")) return;
-
-    try {
-      const result = await transferApi("/api/cancel-transfer", {
-        transfer_id: transferId
-      });
-
-      if (!result.success) throw new Error(result.message);
-
-      showTransferMessage("Transfer cancelled successfully.");
-      await refreshTransfers();
-
-    } catch (error) {
-      showTransferMessage(error.message, true);
-    }
-  }
-
-  document.getElementById("refreshTransfersButton")
-    .addEventListener("click", refreshTransfers);
 </script>
 </body>
 </html>
