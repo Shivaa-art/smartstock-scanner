@@ -521,6 +521,60 @@
     document.getElementById("result").innerHTML = html;
     document.getElementById("resultCard").classList.remove("hidden");
   }
+  // ==========================================
+// REQUEST INVENTORY TRANSFER
+// ==========================================
+
+document.getElementById("requestTransferForm")
+  .addEventListener("submit", async function(event) {
+
+    event.preventDefault();
+
+    if (!sessionToken || !currentInventory) {
+      document.getElementById("requestTransferMessage").textContent =
+        "Please login and scan an inventory item first.";
+      return;
+    }
+
+    const button = document.getElementById("requestTransferButton");
+    const message = document.getElementById("requestTransferMessage");
+
+    const toWarehouse = document.getElementById("toWarehouse").value.trim();
+    const toLocation = document.getElementById("toLocation").value.trim();
+    const remarks = document.getElementById("transferRemarks").value.trim();
+
+    if (!toWarehouse) {
+      message.textContent = "Please enter the destination warehouse.";
+      return;
+    }
+
+    button.disabled = true;
+    button.textContent = "Submitting...";
+
+    try {
+      const result = await transferApi("/api/request-transfer", {
+        inventory_ids: [currentInventory.inventory_id],
+        to_warehouse_id: toWarehouse,
+        to_location_id: toLocation,
+        remarks: remarks
+      });
+
+      if (!result.success) {
+        throw new Error(result.message || "Transfer request failed.");
+      }
+
+      message.textContent = "Transfer request submitted successfully!";
+      document.getElementById("requestTransferForm").reset();
+
+      await refreshTransfers();
+
+    } catch (error) {
+      message.textContent = error.message || "Unable to submit transfer request.";
+    } finally {
+      button.disabled = false;
+      button.textContent = "Request Transfer";
+    }
+  });
 
   function showAuthenticatedScreen(employee) {
     employeeDetails = employee || {};
