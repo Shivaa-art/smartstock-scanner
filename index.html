@@ -138,6 +138,43 @@
           <button type="submit" id="requestTransferButton">Request Transfer</button>
         </form>
         <div id="requestTransferMessage"></div>
+        <!-- STOCK AUDIT PANEL -->
+<div id="stockAuditPanel" style="margin-top:20px; padding:15px; border:1px solid #e2e8f0; border-radius:12px;">
+
+  <h3>Physical Stock Audit</h3>
+
+  <p style="font-size:13px; color:#64748b;">
+    Verify the physical condition and availability of this inventory item.
+  </p>
+
+  <form id="stockAuditForm">
+
+    <label for="physicalStatus">Physical Verification Status</label>
+
+    <select id="physicalStatus" required
+      style="width:100%; padding:13px; margin:7px 0 12px; border:1px solid #d5dce5; border-radius:10px; font-size:15px;">
+
+      <option value="">Select physical status</option>
+      <option value="PRESENT">Present – Item found</option>
+      <option value="MISSING">Missing – Item not found</option>
+      <option value="DAMAGED">Damaged – Item found damaged</option>
+
+    </select>
+
+    <label for="auditRemarks">Remarks (Optional)</label>
+
+    <textarea id="auditRemarks" rows="3"
+      placeholder="Enter audit observations..."></textarea>
+
+    <button type="submit" id="stockAuditButton">
+      Submit Stock Audit
+    </button>
+
+  </form>
+
+  <div id="stockAuditMessage"></div>
+
+</div>
       </div>
 
       <button class="secondary" type="button" onclick="clearResult()">Scan Another Item</button>
@@ -739,6 +776,67 @@
   });
 
   document.getElementById("refreshTransfersButton").addEventListener("click", refreshTransfers);
+  // STOCK AUDIT SUBMISSION
+document.getElementById("stockAuditForm").addEventListener("submit", async function(event) {
+  event.preventDefault();
+
+  const message = document.getElementById("stockAuditMessage");
+  const button = document.getElementById("stockAuditButton");
+
+  if (!sessionToken || !currentInventory || !currentInventory.inventory_id) {
+    message.className = "error";
+    message.textContent = "Please log in and scan an inventory item first.";
+    return;
+  }
+
+  const physicalStatus = document.getElementById("physicalStatus").value;
+  const remarks = document.getElementById("auditRemarks").value.trim();
+
+  if (!physicalStatus) {
+    message.className = "error";
+    message.textContent = "Please select a physical verification status.";
+    return;
+  }
+
+  button.disabled = true;
+  button.textContent = "Submitting Audit...";
+  message.className = "";
+  message.textContent = "Recording stock audit...";
+
+  try {
+    const result = await transferApi("/api/stock-count", {
+      inventory_id: currentInventory.inventory_id,
+      physical_status: physicalStatus,
+      remarks: remarks
+    });
+
+    if (!result.success) {
+      throw new Error(result.message || "Stock audit failed.");
+    }
+
+    message.className = result.discrepancy ? "error" : "success";
+
+    if (result.discrepancy) {
+      message.textContent =
+        "Audit recorded. DISCREPANCY DETECTED! An alert has been created for Admin. Count ID: " +
+        result.count_id;
+    } else {
+      message.textContent =
+        "Stock audit recorded successfully. No discrepancy detected. Count ID: " +
+        result.count_id;
+    }
+
+    document.getElementById("stockAuditForm").reset();
+
+  } catch (error) {
+    message.className = "error";
+    message.textContent = error.message || "Unable to record stock audit.";
+
+  } finally {
+    button.disabled = false;
+    button.textContent = "Submit Stock Audit";
+  }
+});
 
   // Validate any saved session after all page functions and event handlers are ready.
   restoreSession();
