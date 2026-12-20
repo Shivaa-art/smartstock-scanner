@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -44,6 +43,16 @@
     .success { color: #166534; background: #dcfce7; padding: 13px; border-radius: 10px; font-size: 13px; margin-top: 10px; }
     .transfer-item { border: 1px solid #e2e8f0; border-radius: 12px; padding: 13px; margin-bottom: 12px; }
     .transfer-meta { font-size: 13px; margin-top: 8px; line-height: 1.8; overflow-wrap: anywhere; }
+
+    /* ADMIN DASHBOARD */
+    .dashboard-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; margin-top:15px; }
+    .dashboard-stat { background:#f1f5f9; padding:15px; border-radius:12px; }
+    .dashboard-stat-label { color:#64748b; font-size:12px; margin-bottom:8px; }
+    .dashboard-stat-value { font-size:25px; font-weight:bold; color:#142d4e; }
+    .dashboard-subtitle { font-size:14px; font-weight:bold; margin:22px 0 12px; }
+    .dashboard-row { padding:12px; border:1px solid #e2e8f0; border-radius:10px; margin-bottom:9px; font-size:13px; line-height:1.7; overflow-wrap:anywhere; }
+    .dashboard-generated { color:#64748b; font-size:12px; margin-top:10px; }
+    @media (max-width:380px) { .dashboard-stat-value { font-size:21px; } }
   </style>
 </head>
 <body>
@@ -139,74 +148,69 @@
         </form>
         <div id="requestTransferMessage"></div>
         <!-- STOCK AUDIT PANEL -->
-<div id="stockAuditPanel" style="margin-top:20px; padding:15px; border:1px solid #e2e8f0; border-radius:12px;">
-
-  <h3>Physical Stock Audit</h3>
-
-  <p style="font-size:13px; color:#64748b;">
-    Verify the physical condition and availability of this inventory item.
-  </p>
-
-  <form id="stockAuditForm">
-
-    <label for="physicalStatus">Physical Verification Status</label>
-
-    <select id="physicalStatus" required
-      style="width:100%; padding:13px; margin:7px 0 12px; border:1px solid #d5dce5; border-radius:10px; font-size:15px;">
-
-      <option value="">Select physical status</option>
-      <option value="PRESENT">Present – Item found</option>
-      <option value="MISSING">Missing – Item not found</option>
-      <option value="DAMAGED">Damaged – Item found damaged</option>
-
-    </select>
-
-    <label for="auditRemarks">Remarks (Optional)</label>
-
-    <textarea id="auditRemarks" rows="3"
-      placeholder="Enter audit observations..."></textarea>
-
-    <button type="submit" id="stockAuditButton">
-      Submit Stock Audit
-    </button>
-
-  </form>
-
-  <div id="stockAuditMessage"></div>
-
-</div>
+        <div id="stockAuditPanel" style="margin-top:20px; padding:15px; border:1px solid #e2e8f0; border-radius:12px;">
+          <h3>Physical Stock Audit</h3>
+          <p style="font-size:13px; color:#64748b;">
+            Verify the physical condition and availability of this inventory item.
+          </p>
+          <form id="stockAuditForm">
+            <label for="physicalStatus">Physical Verification Status</label>
+            <select id="physicalStatus" required style="width:100%; padding:13px; margin:7px 0 12px; border:1px solid #d5dce5; border-radius:10px; font-size:15px;">
+              <option value="">Select physical status</option>
+              <option value="PRESENT">Present – Item found</option>
+              <option value="MISSING">Missing – Item not found</option>
+              <option value="DAMAGED">Damaged – Item found damaged</option>
+            </select>
+            <label for="auditRemarks">Remarks (Optional)</label>
+            <textarea id="auditRemarks" rows="3" placeholder="Enter audit observations..."></textarea>
+            <button type="submit" id="stockAuditButton">Submit Stock Audit</button>
+          </form>
+          <div id="stockAuditMessage"></div>
+        </div>
       </div>
 
       <button class="secondary" type="button" onclick="clearResult()">Scan Another Item</button>
     </section>
 
-    <!-- TRANSFER MANAGEMENT: INSIDE scannerSection, SO HIDDEN UNTIL LOGIN -->
+    <!-- ADMIN / OWNER DASHBOARD -->
+    <section id="dashboardCard" class="card hidden">
+      <div class="section-title">Admin Dashboard</div>
+      <p style="font-size:13px;color:#64748b;">Live overview of SmartStock inventory and warehouse operations.</p>
+      <button id="refreshDashboardButton" class="secondary" type="button" onclick="refreshDashboard()">Refresh Dashboard</button>
+      <div id="dashboardMessage"></div>
+      <div id="dashboardContent">
+        <div class="dashboard-grid">
+          <div class="dashboard-stat"><div class="dashboard-stat-label">Total Products</div><div class="dashboard-stat-value" id="dashProducts">—</div></div>
+          <div class="dashboard-stat"><div class="dashboard-stat-label">Total Inventory Units</div><div class="dashboard-stat-value" id="dashUnits">—</div></div>
+          <div class="dashboard-stat"><div class="dashboard-stat-label">Available Units</div><div class="dashboard-stat-value" id="dashAvailable">—</div></div>
+          <div class="dashboard-stat"><div class="dashboard-stat-label">Sold Units</div><div class="dashboard-stat-value" id="dashSold">—</div></div>
+          <div class="dashboard-stat"><div class="dashboard-stat-label">In Transit</div><div class="dashboard-stat-value" id="dashTransit">—</div></div>
+          <div class="dashboard-stat"><div class="dashboard-stat-label">Pending Transfers</div><div class="dashboard-stat-value" id="dashTransfers">—</div></div>
+          <div class="dashboard-stat"><div class="dashboard-stat-label">Open Alerts</div><div class="dashboard-stat-value" id="dashAlerts">—</div></div>
+        </div>
+        <div class="dashboard-subtitle">Warehouse Stock Summary</div>
+        <div id="dashboardWarehouses">Warehouse information will appear here.</div>
+        <div class="dashboard-subtitle">Recent Activities</div>
+        <div id="dashboardActivities">Recent activities will appear here.</div>
+        <div id="dashboardGenerated" class="dashboard-generated"></div>
+      </div>
+    </section>
+
+    <!-- TRANSFER MANAGEMENT -->
     <section id="transferCard" class="card">
       <div class="section-title">Transfer Management</div>
       <button id="refreshTransfersButton" class="secondary" type="button">Refresh Transfer Requests</button>
       <div id="transferMessage"></div>
       <div id="transferList" style="margin-top:15px;">Press Refresh to load transfer requests.</div>
-        </section>
+    </section>
 
     <!-- ALERTS MANAGEMENT -->
     <section id="alertsCard" class="card">
       <div class="section-title">Alerts Management</div>
-
-      <button
-        id="refreshAlertsButton"
-        class="secondary"
-        type="button"
-        onclick="refreshAlerts()">
-        Refresh Alerts
-      </button>
-
+      <button id="refreshAlertsButton" class="secondary" type="button" onclick="refreshAlerts()">Refresh Alerts</button>
       <div id="alertsMessage"></div>
-
-      <div id="alertsList" style="margin-top:15px;">
-        Press Refresh Alerts to load open alerts.
-      </div>
+      <div id="alertsList" style="margin-top:15px;">Press Refresh Alerts to load open alerts.</div>
     </section>
-
   </section>
 
   <div class="footer">SmartStock • Inventory Management System</div>
@@ -264,6 +268,7 @@
     const safeValue = value === null || value === undefined || value === "" ? "Not assigned" : value;
     return `<div class="detail-row"><span class="detail-label">${escapeHtml(label)}</span><span class="detail-value">${escapeHtml(safeValue)}</span></div>`;
   }
+    }
 
   function getStatusClass(status) {
     const value = String(status || "").toUpperCase();
@@ -395,6 +400,78 @@
     }
   }
 
+
+// ==========================================
+// ADMIN DASHBOARD
+// ==========================================
+
+async function refreshDashboard() {
+  const button = document.getElementById("refreshDashboardButton");
+  const message = document.getElementById("dashboardMessage");
+  if (!sessionToken) {
+    message.className = "error";
+    message.textContent = "Please log in again.";
+    return;
+  }
+
+  button.disabled = true;
+  button.textContent = "Loading Dashboard...";
+  message.className = "";
+  message.textContent = "Fetching latest inventory information...";
+
+  try {
+    const result = await transferApi("/api/dashboard");
+    if (!result.success) throw new Error(result.message || "Unable to load dashboard.");
+    const data = result.data || {};
+
+    document.getElementById("dashProducts").textContent = data.total_products ?? 0;
+    document.getElementById("dashUnits").textContent = data.total_inventory_units ?? 0;
+    document.getElementById("dashAvailable").textContent = data.available_units ?? 0;
+    document.getElementById("dashSold").textContent = data.sold_units ?? 0;
+    document.getElementById("dashTransit").textContent = data.in_transit_units ?? 0;
+    document.getElementById("dashTransfers").textContent = data.pending_transfers ?? 0;
+    document.getElementById("dashAlerts").textContent = data.open_alerts ?? 0;
+
+    const warehouseContainer = document.getElementById("dashboardWarehouses");
+    const warehouses = data.warehouse_summary || [];
+    warehouseContainer.innerHTML = warehouses.length ? warehouses.map(function(w) {
+      return `<div class="dashboard-row">
+        <strong>${escapeHtml(w.warehouse_name || w.warehouse_id || "Warehouse")}</strong><br>
+        Warehouse ID: ${escapeHtml(w.warehouse_id || "N/A")}<br>
+        Total Units: <strong>${escapeHtml(w.total_units ?? 0)}</strong><br>
+        Available: ${escapeHtml(w.available_units ?? 0)}<br>
+        Damaged: ${escapeHtml(w.damaged_units ?? 0)}<br>
+        Missing: ${escapeHtml(w.missing_units ?? 0)}
+      </div>`;
+    }).join("") : "No warehouse information available.";
+
+    const activityContainer = document.getElementById("dashboardActivities");
+    const activities = data.recent_activities || [];
+    activityContainer.innerHTML = activities.length ? activities.map(function(a) {
+      const activity = a.action || a.activity_type || a.event_type || "Activity";
+      const timestamp = a.timestamp || "Time unavailable";
+      const entity = a.entity_id || a.reference_id || a.inventory_id || "";
+      return `<div class="dashboard-row">
+        <strong>${escapeHtml(activity)}</strong><br>
+        Employee: ${escapeHtml(a.employee_name || a.employee_id || "Not recorded")}<br>
+        Time: ${escapeHtml(timestamp)}
+        ${entity ? `<br>Reference: ${escapeHtml(entity)}` : ""}
+      </div>`;
+    }).join("") : "No recent activities found.";
+
+    document.getElementById("dashboardGenerated").textContent =
+      "Last updated: " + (data.generated_at || "Not available");
+    message.className = "success";
+    message.textContent = "Dashboard updated successfully.";
+  } catch (error) {
+    message.className = "error";
+    message.textContent = error.message || "Unable to load dashboard.";
+  } finally {
+    button.disabled = false;
+    button.textContent = "Refresh Dashboard";
+  }
+}
+
 // ==========================================
 // ALERTS MANAGEMENT
 // ==========================================
@@ -490,8 +567,7 @@ async function resolveAlertAction(alertId) {
     const result = await transferApi("/api/resolve-alert", {
       alert_id: alertId
     });
-
-    if (!result.success) {
+        if (!result.success) {
       throw new Error(result.message || "Unable to resolve alert.");
     }
 
@@ -565,6 +641,15 @@ async function resolveAlertAction(alertId) {
     setStatus("You are logged in. Start the scanner when ready.");
     refreshTransfers();
     refreshAlerts();
+
+    const role = String(employeeDetails.role || "").toUpperCase();
+    const dashboardCard = document.getElementById("dashboardCard");
+    if (role === "ADMIN" || role === "OWNER") {
+      dashboardCard.classList.remove("hidden");
+      refreshDashboard();
+    } else {
+      dashboardCard.classList.add("hidden");
+    }
   }
 
   function clearSession() {
@@ -782,7 +867,7 @@ async function resolveAlertAction(alertId) {
         brand: document.getElementById("regBrand").value.trim(),
         model: document.getElementById("regModel").value.trim(),
         model_number: document.getElementById("regModelNumber").value.trim(),
-        description: document.getElementById("regDescription").value.trim(),
+                description: document.getElementById("regDescription").value.trim(),
         quantity: quantity,
         serial_numbers: serialNumbers,
         warehouse_id: document.getElementById("regWarehouse").value.trim(),
@@ -905,70 +990,72 @@ async function resolveAlertAction(alertId) {
   });
 
   document.getElementById("refreshTransfersButton").addEventListener("click", refreshTransfers);
+
   // STOCK AUDIT SUBMISSION
-document.getElementById("stockAuditForm").addEventListener("submit", async function(event) {
-  event.preventDefault();
+  document.getElementById("stockAuditForm").addEventListener("submit", async function(event) {
+    event.preventDefault();
 
-  const message = document.getElementById("stockAuditMessage");
-  const button = document.getElementById("stockAuditButton");
+    const message = document.getElementById("stockAuditMessage");
+    const button = document.getElementById("stockAuditButton");
 
-  if (!sessionToken || !currentInventory || !currentInventory.inventory_id) {
-    message.className = "error";
-    message.textContent = "Please log in and scan an inventory item first.";
-    return;
-  }
-
-  const physicalStatus = document.getElementById("physicalStatus").value;
-  const remarks = document.getElementById("auditRemarks").value.trim();
-
-  if (!physicalStatus) {
-    message.className = "error";
-    message.textContent = "Please select a physical verification status.";
-    return;
-  }
-
-  button.disabled = true;
-  button.textContent = "Submitting Audit...";
-  message.className = "";
-  message.textContent = "Recording stock audit...";
-
-  try {
-    const result = await transferApi("/api/stock-count", {
-      inventory_id: currentInventory.inventory_id,
-      physical_status: physicalStatus,
-      remarks: remarks
-    });
-
-    if (!result.success) {
-      throw new Error(result.message || "Stock audit failed.");
+    if (!sessionToken || !currentInventory || !currentInventory.inventory_id) {
+      message.className = "error";
+      message.textContent = "Please log in and scan an inventory item first.";
+      return;
     }
 
-    message.className = result.discrepancy ? "error" : "success";
+    const physicalStatus = document.getElementById("physicalStatus").value;
+    const remarks = document.getElementById("auditRemarks").value.trim();
 
-    if (result.discrepancy) {
-      message.textContent =
-        "Audit recorded. DISCREPANCY DETECTED! An alert has been created for Admin. Count ID: " +
-        result.count_id;
-    } else {
-      message.textContent =
-        "Stock audit recorded successfully. No discrepancy detected. Count ID: " +
-        result.count_id;
+    if (!physicalStatus) {
+      message.className = "error";
+      message.textContent = "Please select a physical verification status.";
+      return;
     }
 
-    document.getElementById("stockAuditForm").reset();
+    button.disabled = true;
+    button.textContent = "Submitting Audit...";
+    message.className = "";
+    message.textContent = "Recording stock audit...";
 
-  } catch (error) {
-    message.className = "error";
-    message.textContent = error.message || "Unable to record stock audit.";
+    try {
+      const result = await transferApi("/api/stock-count", {
+        inventory_id: currentInventory.inventory_id,
+        physical_status: physicalStatus,
+        remarks: remarks
+      });
 
-  } finally {
-    button.disabled = false;
-    button.textContent = "Submit Stock Audit";
-  }
-});
+      if (!result.success) {
+        throw new Error(result.message || "Stock audit failed.");
+      }
+
+      message.className = result.discrepancy ? "error" : "success";
+
+      if (result.discrepancy) {
+        message.textContent =
+          "Audit recorded. DISCREPANCY DETECTED! An alert has been created for Admin. Count ID: " +
+          result.count_id;
+      } else {
+        message.textContent =
+          "Stock audit recorded successfully. No discrepancy detected. Count ID: " +
+          result.count_id;
+      }
+
+      document.getElementById("stockAuditForm").reset();
+
+    } catch (error) {
+      message.className = "error";
+      message.textContent = error.message || "Unable to record stock audit.";
+
+    } finally {
+      button.disabled = false;
+      button.textContent = "Submit Stock Audit";
+    }
+  });
 
   // Validate any saved session after all page functions and event handlers are ready.
   restoreSession();
 </script>
 </body>
 </html>
+  
