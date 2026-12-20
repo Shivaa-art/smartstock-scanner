@@ -186,7 +186,27 @@
       <button id="refreshTransfersButton" class="secondary" type="button">Refresh Transfer Requests</button>
       <div id="transferMessage"></div>
       <div id="transferList" style="margin-top:15px;">Press Refresh to load transfer requests.</div>
+        </section>
+
+    <!-- ALERTS MANAGEMENT -->
+    <section id="alertsCard" class="card">
+      <div class="section-title">Alerts Management</div>
+
+      <button
+        id="refreshAlertsButton"
+        class="secondary"
+        type="button"
+        onclick="refreshAlerts()">
+        Refresh Alerts
+      </button>
+
+      <div id="alertsMessage"></div>
+
+      <div id="alertsList" style="margin-top:15px;">
+        Press Refresh Alerts to load open alerts.
+      </div>
     </section>
+
   </section>
 
   <div class="footer">SmartStock • Inventory Management System</div>
@@ -375,6 +395,114 @@
     }
   }
 
+// ==========================================
+// ALERTS MANAGEMENT
+// ==========================================
+
+function showAlertsMessage(message, isError = false) {
+  const element = document.getElementById("alertsMessage");
+  element.className = isError ? "error" : "success";
+  element.textContent = message;
+}
+
+async function refreshAlerts() {
+  const list = document.getElementById("alertsList");
+  const button = document.getElementById("refreshAlertsButton");
+
+  if (!sessionToken) {
+    list.textContent = "Please log in to view alerts.";
+    return;
+  }
+
+  button.disabled = true;
+  button.textContent = "Loading...";
+  list.textContent = "Loading alerts...";
+  document.getElementById("alertsMessage").textContent = "";
+
+  try {
+    const result = await transferApi("/api/alerts");
+
+    if (!result.success) {
+      throw new Error(result.message || "Could not load alerts.");
+    }
+
+    const alerts = result.data || [];
+
+    if (!alerts.length) {
+      list.innerHTML =
+        '<div class="success">No open alerts. Everything looks good!</div>';
+      return;
+    }
+
+    list.innerHTML = alerts.map(function(alert) {
+      const severity = String(alert.severity || "MEDIUM").toUpperCase();
+
+      const severityColor =
+        severity === "HIGH" ? "#b91c1c" :
+        severity === "MEDIUM" ? "#92400e" : "#166534";
+
+      return `
+        <div class="transfer-item">
+          <div style="display:flex;justify-content:space-between;gap:10px;">
+            <strong>${escapeHtml(alert.alert_type || "Inventory Alert")}</strong>
+            <strong style="color:${severityColor}">
+              ${escapeHtml(severity)}
+            </strong>
+          </div>
+
+          <div class="transfer-meta">
+            Alert ID: ${escapeHtml(alert.alert_id)}<br>
+            Message: ${escapeHtml(alert.message || "No message")}<br>
+            Warehouse: ${escapeHtml(alert.warehouse_id || "Not assigned")}<br>
+            Inventory ID: ${escapeHtml(alert.inventory_id || "Not assigned")}<br>
+            Product ID: ${escapeHtml(alert.product_id || "Not assigned")}<br>
+            Created: ${escapeHtml(alert.created_at || "Not available")}<br>
+            Status: <strong>${escapeHtml(alert.status || "OPEN")}</strong>
+          </div>
+
+          <button
+            type="button"
+            onclick="resolveAlertAction('${escapeHtml(alert.alert_id)}')">
+            Resolve Alert
+          </button>
+        </div>
+      `;
+    }).join("");
+
+  } catch (error) {
+    list.innerHTML =
+      '<div class="error">' +
+      escapeHtml(error.message || "Unable to load alerts.") +
+      '</div>';
+
+  } finally {
+    button.disabled = false;
+    button.textContent = "Refresh Alerts";
+  }
+}
+
+async function resolveAlertAction(alertId) {
+  if (!confirm("Are you sure you want to resolve this alert?")) {
+    return;
+  }
+
+  try {
+    const result = await transferApi("/api/resolve-alert", {
+      alert_id: alertId
+    });
+
+    if (!result.success) {
+      throw new Error(result.message || "Unable to resolve alert.");
+    }
+
+    showAlertsMessage("Alert resolved successfully.");
+    await refreshAlerts();
+
+  } catch (error) {
+    showAlertsMessage(error.message || "Unable to resolve alert.", true);
+  }
+}
+
   async function approveTransferAction(transferId) {
     if (!confirm("Approve this transfer request?")) return;
     try {
@@ -436,6 +564,7 @@
     document.getElementById("loggedEmployeeId").textContent = employeeDetails.employee_id || "";
     setStatus("You are logged in. Start the scanner when ready.");
     refreshTransfers();
+    refreshAlerts();
   }
 
   function clearSession() {
