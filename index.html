@@ -267,7 +267,6 @@
   function detailRow(label, value) {
     const safeValue = value === null || value === undefined || value === "" ? "Not assigned" : value;
     return `<div class="detail-row"><span class="detail-label">${escapeHtml(label)}</span><span class="detail-value">${escapeHtml(safeValue)}</span></div>`;
-  }
     }
 
   function getStatusClass(status) {
