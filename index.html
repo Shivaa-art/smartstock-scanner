@@ -205,7 +205,41 @@
         <div id="dashboardGenerated" class="dashboard-generated"></div>
       </div>
     </section>
+<!-- REPORTS & EXPORTS: ADMIN / OWNER ONLY -->
+<section id="reportsCard" class="card hidden">
+  <div class="section-title">Reports & Exports</div>
 
+  <p style="font-size:13px;color:#64748b;">
+    View inventory, transfer, stock audit and warehouse movement reports.
+  </p>
+
+  <label for="reportType">Select Report</label>
+  <select id="reportType">
+    <option value="inventory">Inventory Report</option>
+    <option value="transfers">Transfer Report</option>
+    <option value="stock_counts">Stock Audit Report</option>
+    <option value="movements">Movement History Report</option>
+  </select>
+
+  <label for="reportFromDate">From Date</label>
+  <input type="date" id="reportFromDate">
+
+  <label for="reportToDate">To Date</label>
+  <input type="date" id="reportToDate">
+
+  <button type="button" id="loadReportButton" onclick="loadSmartStockReport()">
+    Generate Report
+  </button>
+
+  <button type="button" class="secondary" id="exportReportButton"
+    onclick="exportSmartStockReport()" disabled>
+    Export CSV
+  </button>
+
+  <div id="reportsMessage"></div>
+  <div id="reportsSummary" style="margin-top:15px;"></div>
+  <div id="reportsTable" style="margin-top:15px;overflow-x:auto;"></div>
+</section>
     <!-- EMPLOYEE MANAGEMENT: ADMIN / OWNER ONLY -->
     <section id="employeesCard" class="card hidden">
       <div class="section-title">Employee Management</div>
@@ -250,7 +284,217 @@
       <div id="transferMessage"></div>
       <div id="transferList" style="margin-top:15px;">Press Refresh to load transfer requests.</div>
     </section>
+// ==========================================
+// SMARTSTOCK REPORTS & CSV EXPORT
+// ==========================================
 
+let smartStockReportsData = null;
+let currentSmartStockReport = [];
+
+function getReportDate(record, reportType) {
+  if (reportType === "inventory") {
+    return record.created_at || record.updated_at || "";
+  }
+
+  if (reportType === "transfers") {
+    return record.requested_at || record.dispatched_at || "";
+  }
+
+  if (reportType === "stock_counts") {
+    return record.counted_at || "";
+  }
+
+  if (reportType === "movements") {
+    return record.timestamp || "";
+  }
+
+  return "";
+}
+
+async function loadSmartStockReport() {
+  const button = document.getElementById("loadReportButton");
+  const message = document.getElementById("reportsMessage");
+  const table = document.getElementById("reportsTable");
+  const summary = document.getElementById("reportsSummary");
+  const exportButton = document.getElementById("exportReportButton");
+
+  if (!sessionToken) {
+    message.className = "error";
+    message.textContent = "Please log in again.";
+    return;
+  }
+
+  const reportType = document.getElementById("reportType").value;
+  const fromDate = document.getElementById("reportFromDate").value;
+  const toDate = document.getElementById("reportToDate").value;
+
+  if (fromDate && toDate && fromDate > toDate) {
+    message.className = "error";
+    message.textContent = "From Date cannot be later than To Date.";
+    return;
+  }
+
+  button.disabled = true;
+  button.textContent = "Generating...";
+  message.className = "";
+  message.textContent = "Fetching report data...";
+  table.innerHTML = "";
+  summary.innerHTML = "";
+  exportButton.disabled = true;
+
+  try {
+    const result = await transferApi("/api/reports");
+
+    if (!result.success) {
+      throw new Error(result.message || "Unable to generate report.");
+    }
+
+    smartStockReportsData = result.data || {};
+
+    const records = smartStockReportsData[reportType] || [];
+
+    const filteredRecords = records.filter(function(record) {
+      if (!fromDate && !toDate) return true;
+
+      const rawDate = getReportDate(record, reportType);
+      if (!rawDate) return false;
+
+      const date = new Date(rawDate);
+
+      if (isNaN(date.getTime())) return false;
+
+      const recordDate =
+        date.getFullYear() + "-" +
+        String(date.getMonth() + 1).padStart(2, "0") + "-" +
+        String(date.getDate()).padStart(2, "0");
+
+      if (fromDate && recordDate < fromDate) return false;
+      if (toDate && recordDate > toDate) return false;
+
+      return true;
+    });
+
+    currentSmartStockReport = filteredRecords;
+
+    summary.innerHTML = `
+      <div class="success">
+        <strong>Report generated successfully!</strong><br>
+        Total records: ${filteredRecords.length}<br>
+        Report type: ${escapeHtml(reportType.replace("_", " ").toUpperCase())}
+      </div>
+    `;
+
+    if (!filteredRecords.length) {
+      table.innerHTML = "No records found for the selected date range.";
+      message.className = "success";
+      message.textContent = "Report generated.";
+      return;
+    }
+
+    const columns = Object.keys(filteredRecords[0]).filter(function(key) {
+      return key !== "_row";
+    });
+
+    let html = `
+      <table style="border-collapse:collapse;width:100%;font-size:12px;">
+        <thead>
+          <tr>
+            ${columns.map(function(column) {
+              return `<th style="border:1px solid #d5dce5;padding:9px;background:#f1f5f9;text-align:left;">
+                ${escapeHtml(column.replace(/_/g, " ").toUpperCase())}
+              </th>`;
+            }).join("")}
+          </tr>
+        </thead>
+        <tbody>
+    `;
+
+    filteredRecords.forEach(function(record) {
+      html += "<tr>";
+
+      columns.forEach(function(column) {
+        let value = record[column];
+
+        if (value === null || value === undefined) value = "";
+
+        html += `
+          <td style="border:1px solid #e2e8f0;padding:9px;white-space:nowrap;">
+            ${escapeHtml(value)}
+          </td>
+        `;
+      });
+
+      html += "</tr>";
+    });
+
+    html += "</tbody></table>";
+
+    table.innerHTML = html;
+
+    exportButton.disabled = false;
+    message.className = "success";
+    message.textContent = "Report generated successfully.";
+
+  } catch (error) {
+    message.className = "error";
+    message.textContent = error.message || "Unable to generate report.";
+  } finally {
+    button.disabled = false;
+    button.textContent = "Generate Report";
+  }
+}
+
+function exportSmartStockReport() {
+  if (!currentSmartStockReport.length) {
+    alert("Please generate a report before exporting.");
+    return;
+  }
+
+  const columns = Object.keys(currentSmartStockReport[0]).filter(function(key) {
+    return key !== "_row";
+  });
+
+  function csvValue(value) {
+    if (value === null || value === undefined) value = "";
+
+    let text = String(value);
+
+    // Prevent spreadsheet formula injection.
+    if (/^[\s]*[=+\-@]/.test(text)) {
+      text = "'" + text;
+    }
+
+    return '"' + text.replace(/"/g, '""') + '"';
+  }
+
+  const rows = [];
+
+  rows.push(columns.map(csvValue).join(","));
+
+  currentSmartStockReport.forEach(function(record) {
+    rows.push(columns.map(function(column) {
+      return csvValue(record[column]);
+    }).join(","));
+  });
+
+  const csvContent = "\uFEFF" + rows.join("\r\n");
+  const blob = new Blob([csvContent], {
+    type: "text/csv;charset=utf-8;"
+  });
+
+  const url = URL.createObjectURL(blob);
+  const link = document.createElement("a");
+
+  link.href = url;
+  link.download = "SmartStock_Report_" +
+    document.getElementById("reportType").value + ".csv";
+
+  document.body.appendChild(link);
+  link.click();
+  document.body.removeChild(link);
+
+  URL.revokeObjectURL(url);
+}
     <!-- ALERTS MANAGEMENT -->
     <section id="alertsCard" class="card">
       <div class="section-title">Alerts Management</div>
@@ -961,17 +1205,19 @@ function showAuthenticatedScreen(employee) {
 
   const dashboardCard = document.getElementById("dashboardCard");
   const employeesCard = document.getElementById("employeesCard");
+  const reportsCard = document.getElementById("reportsCard");
 
   if (isPrivileged) {
-    dashboardCard.classList.remove("hidden");
-    employeesCard.classList.remove("hidden");
+  dashboardCard.classList.remove("hidden");
+  employeesCard.classList.remove("hidden");
+  reportsCard.classList.remove("hidden");
 
-    refreshDashboard();
-    refreshEmployees();
-  } else {
-    dashboardCard.classList.add("hidden");
-    employeesCard.classList.add("hidden");
-  }
+  refreshDashboard();
+  refreshEmployees();
+} else {
+  dashboardCard.classList.add("hidden");
+  employeesCard.classList.add("hidden");
+  reportsCard.classList.add("hidden");
 }
 
 function clearSession() {
