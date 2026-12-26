@@ -2,1479 +2,1718 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>SmartStock | Inventory Scanner</title>
-  <script src="https://unpkg.com/html5-qrcode@2.3.8/html5-qrcode.min.js"></script>
-  <style>
-    * { box-sizing: border-box; }
-    body { margin: 0; padding: 18px; background: #f1f4f8; color: #182230; font-family: Arial, sans-serif; }
-    .container { max-width: 500px; margin: 15px auto; }
-    .header { background: linear-gradient(135deg, #142d4e, #1769aa); color: white; padding: 24px; border-radius: 18px; margin-bottom: 18px; }
-    .header h1 { margin: 0 0 7px; font-size: 27px; }
-    .header p { margin: 0; color: #d5e2f0; font-size: 14px; }
-    .card { background: white; padding: 19px; border-radius: 16px; margin-bottom: 16px; box-shadow: 0 3px 14px rgba(0,0,0,.045); }
-    .section-title { font-size: 16px; font-weight: bold; margin-bottom: 15px; }
-    input, textarea { width: 100%; padding: 14px; margin: 7px 0 12px; border: 1px solid #d5dce5; border-radius: 10px; font-size: 16px; font-family: inherit; }
-    textarea { resize: vertical; }
-    label { display: block; font-size: 13px; color: #475569; }
-    button { width: 100%; border: 0; border-radius: 11px; padding: 15px; background: #1769aa; color: white; font-size: 15px; font-weight: bold; cursor: pointer; margin-top: 12px; }
-    button.secondary { background: #e9eef5; color: #182230; }
-    button:disabled { opacity: .6; cursor: wait; }
-    #reader { width: 100%; overflow: hidden; border-radius: 12px; }
-    #status { color: #64748b; font-size: 13px; line-height: 1.5; margin-top: 13px; }
-    .hidden { display: none !important; }
-    .employee-info { font-size: 13px; color: #475569; background: #f1f5f9; padding: 11px; border-radius: 10px; margin-bottom: 14px; }
-    .product-heading { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; margin-bottom: 8px; }
-    .product-name { font-size: 21px; font-weight: bold; line-height: 1.3; }
-    .inventory-id { color: #64748b; font-size: 12px; overflow-wrap: anywhere; margin-top: 7px; }
-    .status-badge { display: inline-block; padding: 7px 11px; border-radius: 20px; font-size: 11px; font-weight: bold; white-space: nowrap; }
-    .available { background: #dcfce7; color: #166534; }
-    .sold { background: #fee2e2; color: #991b1b; }
-    .transit { background: #fef3c7; color: #92400e; }
-    .other-status { background: #e2e8f0; color: #334155; }
-    .detail-section { margin-top: 21px; }
-    .detail-heading { color: #1769aa; font-size: 12px; font-weight: bold; letter-spacing: .5px; margin-bottom: 11px; text-transform: uppercase; }
-    .detail-row { display: flex; justify-content: space-between; gap: 12px; padding: 9px 0; border-bottom: 1px solid #edf0f4; font-size: 13px; }
-    .detail-row:last-child { border-bottom: none; }
-    .detail-label { color: #64748b; flex-shrink: 0; }
-    .detail-value { font-weight: 600; text-align: right; overflow-wrap: anywhere; }
-    .footer { text-align: center; color: #94a3b8; font-size: 12px; padding: 12px; }
-    .error { color: #b91c1c; background: #fef2f2; padding: 13px; border-radius: 10px; font-size: 13px; margin-top: 10px; }
-    .success { color: #166534; background: #dcfce7; padding: 13px; border-radius: 10px; font-size: 13px; margin-top: 10px; }
-    .transfer-item { border: 1px solid #e2e8f0; border-radius: 12px; padding: 13px; margin-bottom: 12px; }
-    .transfer-meta { font-size: 13px; margin-top: 8px; line-height: 1.8; overflow-wrap: anywhere; }
-    .dashboard-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; margin-top:15px; }
-    .dashboard-stat { background:#f1f5f9; padding:15px; border-radius:12px; }
-    .dashboard-stat-label { color:#64748b; font-size:12px; margin-bottom:8px; }
-    .dashboard-stat-value { font-size:25px; font-weight:bold; color:#142d4e; }
-    .dashboard-subtitle { font-size:14px; font-weight:bold; margin:22px 0 12px; }
-    .dashboard-row { padding:12px; border:1px solid #e2e8f0; border-radius:10px; margin-bottom:9px; font-size:13px; line-height:1.7; overflow-wrap:anywhere; }
-    .dashboard-generated { color:#64748b; font-size:12px; margin-top:10px; }
-    .employee-item { border:1px solid #e2e8f0; border-radius:12px; padding:13px; margin-bottom:12px; }
-    .employee-meta { font-size:13px; margin-top:8px; line-height:1.8; overflow-wrap:anywhere; }
-    .employee-actions { display:flex; gap:8px; flex-wrap:wrap; margin-top:10px; }
-    .employee-actions button { width:auto; flex:1 1 130px; }
-    select { width:100%; padding:13px; margin:7px 0 12px; border:1px solid #d5dce5; border-radius:10px; font-size:15px; background:white; }
-    @media (max-width:380px) { .dashboard-stat-value { font-size:21px; } }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SmartStock | Inventory Management</title>
+<script src="https://unpkg.com/html5-qrcode@2.3.8/html5-qrcode.min.js"></script>
+
+<style>
+:root {
+  --primary:#174ea6;
+  --primary-dark:#123b7a;
+  --bg:#f4f7fb;
+  --card:#ffffff;
+  --text:#172033;
+  --muted:#68758a;
+  --border:#e1e7ef;
+  --success:#16834a;
+  --danger:#c73535;
+  --warning:#a76500;
+  --radius:14px;
+}
+*{box-sizing:border-box}
+body{
+  margin:0;
+  font-family:Arial,Helvetica,sans-serif;
+  background:var(--bg);
+  color:var(--text);
+}
+header{
+  background:#142b4d;
+  color:white;
+  padding:18px 22px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  flex-wrap:wrap;
+  gap:12px;
+}
+header h1{font-size:22px;margin:0}
+header p{margin:5px 0 0;color:#c8d5e8;font-size:13px}
+.container{max-width:1250px;margin:22px auto;padding:0 16px}
+.card{
+  background:var(--card);
+  border:1px solid var(--border);
+  border-radius:var(--radius);
+  padding:20px;
+  margin-bottom:18px;
+  box-shadow:0 3px 12px rgba(20,40,70,.04);
+}
+.card h2{font-size:18px;margin:0 0 16px}
+.card h3{font-size:15px;margin:18px 0 10px}
+.grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+  gap:14px;
+}
+label{
+  display:block;
+  font-size:13px;
+  font-weight:600;
+  margin:10px 0 6px;
+}
+input,select,textarea{
+  width:100%;
+  padding:11px 12px;
+  border:1px solid #cbd5e1;
+  border-radius:8px;
+  font-size:14px;
+  background:white;
+  color:var(--text);
+}
+textarea{min-height:75px;resize:vertical}
+button{
+  border:0;
+  border-radius:8px;
+  padding:11px 16px;
+  background:var(--primary);
+  color:white;
+  font-weight:600;
+  font-size:13px;
+  cursor:pointer;
+  margin:8px 5px 0 0;
+}
+button:hover{background:var(--primary-dark)}
+button.secondary{background:#e8eef7;color:#183b69}
+button.success{background:var(--success)}
+button.danger{background:var(--danger)}
+button.warning{background:#a76500}
+button:disabled{opacity:.55;cursor:not-allowed}
+.hidden{display:none!important}
+.muted{color:var(--muted);font-size:13px}
+.status{
+  display:inline-block;
+  padding:5px 9px;
+  border-radius:20px;
+  font-size:11px;
+  font-weight:700;
+  background:#edf1f6;
+}
+.status.available{background:#e4f5eb;color:#14763f}
+.status.sold{background:#fde8e8;color:#a52626}
+.status.in_transit{background:#fff2d9;color:#946000}
+.status.damaged,.status.missing{background:#fce7e7;color:#a52626}
+.message{
+  padding:11px 13px;
+  border-radius:8px;
+  margin:12px 0;
+  font-size:13px;
+  white-space:pre-wrap;
+}
+.message.success{background:#e7f6ed;color:#176b3c}
+.message.error{background:#fdeaea;color:#9d2525}
+.message.info{background:#eaf1fb;color:#214d83}
+.table-wrap{overflow-x:auto;width:100%}
+table{
+  border-collapse:collapse;
+  width:100%;
+  min-width:650px;
+  font-size:13px;
+}
+th,td{
+  padding:11px 10px;
+  border-bottom:1px solid var(--border);
+  text-align:left;
+  vertical-align:top;
+}
+th{background:#f3f6fa;font-weight:700;white-space:nowrap}
+tr:hover td{background:#fafcff}
+.stat-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(150px,1fr));
+  gap:12px;
+}
+.stat{
+  background:#f5f8fc;
+  border:1px solid var(--border);
+  border-radius:10px;
+  padding:15px;
+}
+.stat strong{display:block;font-size:24px;margin-top:7px}
+.stat span{font-size:12px;color:var(--muted)}
+.section-actions{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+#reader{width:100%;max-width:500px;margin:12px auto}
+#loginCard{max-width:450px;margin:55px auto}
+#loginCard h2{text-align:center}
+#resultCard{border-left:4px solid var(--primary)}
+.inventory-details{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(180px,1fr));
+  gap:12px;
+}
+.detail{
+  background:#f7f9fc;
+  padding:12px;
+  border-radius:8px;
+}
+.detail span{display:block;color:var(--muted);font-size:11px;margin-bottom:5px}
+.detail strong{font-size:14px;overflow-wrap:anywhere}
+footer{text-align:center;color:var(--muted);font-size:12px;padding:25px}
+hr{border:0;border-top:1px solid var(--border);margin:18px 0}
+@media(max-width:600px){
+  header{padding:15px}
+  header h1{font-size:19px}
+  .container{padding:0 10px;margin:12px auto}
+  .card{padding:15px}
+  button{padding:10px 12px}
+}
+</style>
 </head>
+
 <body>
-<main class="container">
-  <header class="header">
+
+<header>
+  <div>
     <h1>SmartStock</h1>
-    <p>Warehouse Inventory Management</p>
-  </header>
+    <p>Inventory, Warehouse & Sales Management System</p>
+  </div>
+  <div id="headerUser" class="hidden">
+    <span id="headerUserName"></span>
+    <button class="secondary" onclick="logout()">Logout</button>
+  </div>
+</header>
 
-  <section id="loginCard" class="card">
-    <div class="section-title">Employee Login</div>
-    <form id="loginForm">
-      <label for="employeeId">Employee ID</label>
-      <input id="employeeId" type="text" placeholder="Enter your employee ID" autocomplete="username" required>
-      <label for="employeePin">Six-digit PIN</label>
-      <input id="employeePin" type="password" placeholder="Enter your PIN" inputmode="numeric" maxlength="6" pattern="[0-9]{6}" autocomplete="current-password" required>
-      <button id="loginButton" type="submit">Login</button>
-    </form>
-    <div id="loginMessage"></div>
+<main class="container">
+
+<!-- LOGIN -->
+<section class="card" id="loginCard">
+  <h2>Employee Login</h2>
+  <p class="muted" style="text-align:center">Sign in to access SmartStock</p>
+  <label for="employeeId">Employee ID</label>
+  <input id="employeeId" autocomplete="username" placeholder="Enter employee ID">
+  <label for="employeePin">6-Digit PIN</label>
+  <input id="employeePin" type="password" inputmode="numeric" maxlength="6" autocomplete="current-password" placeholder="Enter PIN">
+  <button class="block" style="width:100%" onclick="login()">Login</button>
+  <div id="loginMessage"></div>
+</section>
+
+<!-- AUTHENTICATED APPLICATION -->
+<div id="appScreen" class="hidden">
+
+  <section class="card">
+    <div class="section-actions">
+      <div>
+        <strong id="welcomeName">Welcome</strong>
+        <div class="muted" id="welcomeRole"></div>
+      </div>
+      <span style="flex:1"></span>
+      <button class="secondary" onclick="refreshAll()">Refresh Data</button>
+    </div>
   </section>
 
-  <section id="scannerSection" class="hidden">
-    <section class="card">
-      <div class="employee-info">
-        Logged in as: <strong id="employeeName">Employee</strong><br>
-        Employee ID: <span id="loggedEmployeeId"></span>
-      </div>
-      <button class="secondary" type="button" onclick="logout()">Logout</button>
-    </section>
+  <!-- STOCK OVERVIEW -->
+  <section class="card" id="stockSummaryCard">
+    <div class="section-actions">
+      <h2 style="margin:0">Stock Overview</h2>
+      <span style="flex:1"></span>
+      <button onclick="loadStockSummary()">Refresh Stock</button>
+    </div>
+    <p class="muted">View available inventory by company and by individual model.</p>
 
-    <section class="card">
-      <div class="section-title">Scan Inventory QR Code</div>
-      <div id="reader"></div>
-      <button id="startButton" type="button" onclick="startScanner()">Start QR Scanner</button>
-      <button id="stopButton" class="secondary hidden" type="button" onclick="stopScanner()">Stop Scanner</button>
-      <div id="status">Press Start QR Scanner and allow camera access.</div>
-    </section>
+    <h3>Company-wise Available Stock</h3>
+    <div id="companyStock" class="stat-grid">
+      <p class="muted">Click Refresh Stock to load data.</p>
+    </div>
 
-    <section class="card">
-      <div class="section-title">Register New Inventory</div>
-      <form id="registerForm">
-        <label>Product Category</label>
-        <input id="regCategory" type="text" placeholder="e.g. Air Conditioner" required>
-        <label>Brand</label>
-        <input id="regBrand" type="text" placeholder="e.g. Daikin" required>
-        <label>Model</label>
-        <input id="regModel" type="text" placeholder="e.g. 1.5 Ton Inverter AC" required>
-        <label>Model Number</label>
-        <input id="regModelNumber" type="text" placeholder="Enter model number">
-        <label>Description</label>
-        <input id="regDescription" type="text" placeholder="Product description">
-        <label>Quantity</label>
-        <input id="regQuantity" type="number" min="1" max="500" value="1" required>
-        <label>Serial Numbers (one per line, optional)</label>
-        <textarea id="regSerialNumbers" rows="3" placeholder="Enter one serial number per line"></textarea>
-        <label>Warehouse ID</label>
-        <input id="regWarehouse" type="text" placeholder="e.g. WH-001" required>
-        <label>Location ID</label>
-        <input id="regLocation" type="text" placeholder="Enter location ID if available">
-        <label>Purchase Date</label>
-        <input id="regPurchaseDate" type="date">
-        <label>Cost Price (₹)</label>
-        <input id="regCostPrice" type="number" min="0" step="0.01" placeholder="0">
-        <label>Selling Price (₹)</label>
-        <input id="regSellingPrice" type="number" min="0" step="0.01" placeholder="0">
-        <label>Minimum Stock</label>
-        <input id="regMinimumStock" type="number" min="0" value="0">
-        <label>Reorder Level</label>
-        <input id="regReorderLevel" type="number" min="0" value="5">
-        <button id="registerButton" type="submit">Register Inventory</button>
+    <h3>Individual Model-wise Stock</h3>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Company</th>
+            <th>Model</th>
+            <th>Model Number</th>
+            <th>Available</th>
+            <th>Sold</th>
+            <th>In Transit</th>
+          </tr>
+        </thead>
+        <tbody id="modelStockBody">
+          <tr><td colspan="6" class="muted">No stock data loaded.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div id="stockMessage"></div>
+  </section>
+
+  <!-- QR SCANNER -->
+  <section class="card">
+    <h2>Inventory Scanner</h2>
+    <p class="muted">Scan an inventory QR code to view its details and available actions.</p>
+    <div class="section-actions">
+      <button onclick="startScanner()">Start Scanner</button>
+      <button class="secondary" onclick="stopScanner()">Stop Scanner</button>
+    </div>
+    <div id="reader"></div>
+    <label for="manualQr">Or enter/scan inventory QR code manually</label>
+    <div class="grid">
+      <input id="manualQr" placeholder="Enter inventory QR / serial number">
+      <button onclick="lookupManual()">Search Inventory</button>
+    </div>
+    <div id="scannerMessage"></div>
+  </section>
+
+  <!-- INVENTORY RESULT -->
+  <section class="card hidden" id="resultCard">
+    <h2>Inventory Details</h2>
+    <div id="inventoryDetails" class="inventory-details"></div>
+    <div id="inventoryMessage"></div>
+
+    <!-- SALE PANEL -->
+    <section class="card hidden" id="sellItemPanel">
+      <h2>Sell Inventory</h2>
+      <p class="muted">Record the customer purchase. The inventory unit will be marked as SOLD after successful submission.</p>
+      <form id="saleForm" onsubmit="submitSale(event)">
+        <div class="grid">
+          <div>
+            <label for="saleCustomer">Customer Name</label>
+            <input id="saleCustomer" placeholder="Customer name">
+          </div>
+          <div>
+            <label for="salePhone">Customer Phone</label>
+            <input id="salePhone" type="tel" placeholder="Customer phone number">
+          </div>
+          <div>
+            <label for="salePrice">Selling Price</label>
+            <input id="salePrice" type="number" min="0" step="0.01" placeholder="Enter selling price">
+          </div>
+        </div>
+        <label for="saleRemarks">Remarks</label>
+        <textarea id="saleRemarks" placeholder="Optional remarks"></textarea>
+        <button type="submit" class="success" id="submitSaleButton">Confirm Sale</button>
       </form>
-      <div id="registerMessage"></div>
+      <div id="saleMessage"></div>
     </section>
 
-    <section id="resultCard" class="card hidden">
-      <div class="section-title">Inventory Details</div>
-      <div id="result"></div>
+    <!-- TRANSFER AND AUDIT -->
+    <section class="card hidden" id="requestTransferPanel">
+      <h2>Inventory Actions</h2>
+      <h3>Request Warehouse Transfer</h3>
+      <label for="transferWarehouse">Destination Warehouse ID</label>
+      <input id="transferWarehouse" placeholder="Enter destination warehouse ID">
+      <label for="transferLocation">Destination Location ID</label>
+      <input id="transferLocation" placeholder="Enter destination location ID">
+      <label for="transferRemarks">Transfer Remarks</label>
+      <textarea id="transferRemarks" placeholder="Optional remarks"></textarea>
+      <button onclick="requestTransfer()">Request Transfer</button>
+      <div id="transferRequestMessage"></div>
 
-      <div id="requestTransferPanel" style="display:none; margin-top:20px; padding:15px; border:1px solid #e2e8f0; border-radius:12px;">
-        <h3>Request Warehouse Transfer</h3>
-        <form id="requestTransferForm">
-          <label for="toWarehouse">Destination Warehouse ID</label>
-          <input type="text" id="toWarehouse" placeholder="Example: WH-002" required>
-          <label for="toLocation">Destination Location ID</label>
-          <input type="text" id="toLocation" placeholder="Example: LOC-002">
-          <label for="transferRemarks">Transfer Reason</label>
-          <input type="text" id="transferRemarks" placeholder="Example: Stock redistribution">
-          <button type="submit" id="requestTransferButton">Request Transfer</button>
-        </form>
-        <div id="requestTransferMessage"></div>
-
-        <div id="stockAuditPanel" style="margin-top:20px; padding:15px; border:1px solid #e2e8f0; border-radius:12px;">
-          <h3>Physical Stock Audit</h3>
-          <p style="font-size:13px; color:#64748b;">Verify the physical condition and availability of this inventory item.</p>
-          <form id="stockAuditForm">
-            <label for="physicalStatus">Physical Verification Status</label>
-            <select id="physicalStatus" required>
-              <option value="">Select physical status</option>
-              <option value="PRESENT">Present – Item found</option>
-              <option value="MISSING">Missing – Item not found</option>
-              <option value="DAMAGED">Damaged – Item found damaged</option>
-            </select>
-            <label for="auditRemarks">Remarks (Optional)</label>
-            <textarea id="auditRemarks" rows="3" placeholder="Enter audit observations..."></textarea>
-            <button type="submit" id="stockAuditButton">Submit Stock Audit</button>
-          </form>
-          <div id="stockAuditMessage"></div>
-        </div>
-      </div>
-      <button class="secondary" type="button" onclick="clearResult()">Scan Another Item</button>
-    </section>
-
-    <!-- ADMIN DASHBOARD -->
-    <section id="dashboardCard" class="card hidden">
-      <div class="section-title">Admin Dashboard</div>
-      <p style="font-size:13px;color:#64748b;">Live overview of SmartStock inventory and warehouse operations.</p>
-      <button id="refreshDashboardButton" class="secondary" type="button" onclick="refreshDashboard()">Refresh Dashboard</button>
-      <div id="dashboardMessage"></div>
-      <div id="dashboardContent">
-        <div class="dashboard-grid">
-          <div class="dashboard-stat"><div class="dashboard-stat-label">Total Products</div><div class="dashboard-stat-value" id="dashProducts">—</div></div>
-          <div class="dashboard-stat"><div class="dashboard-stat-label">Total Inventory Units</div><div class="dashboard-stat-value" id="dashUnits">—</div></div>
-          <div class="dashboard-stat"><div class="dashboard-stat-label">Available Units</div><div class="dashboard-stat-value" id="dashAvailable">—</div></div>
-          <div class="dashboard-stat"><div class="dashboard-stat-label">Sold Units</div><div class="dashboard-stat-value" id="dashSold">—</div></div>
-          <div class="dashboard-stat"><div class="dashboard-stat-label">In Transit</div><div class="dashboard-stat-value" id="dashTransit">—</div></div>
-          <div class="dashboard-stat"><div class="dashboard-stat-label">Pending Transfers</div><div class="dashboard-stat-value" id="dashTransfers">—</div></div>
-          <div class="dashboard-stat"><div class="dashboard-stat-label">Open Alerts</div><div class="dashboard-stat-value" id="dashAlerts">—</div></div>
-        </div>
-        <div class="dashboard-subtitle">Warehouse Stock Summary</div>
-        <div id="dashboardWarehouses">Warehouse information will appear here.</div>
-        <div class="dashboard-subtitle">Recent Activities</div>
-        <div id="dashboardActivities">Recent activities will appear here.</div>
-        <div id="dashboardGenerated" class="dashboard-generated"></div>
-      </div>
-    </section>
-
-    <!-- REPORTS -->
-    <section id="reportsCard" class="card hidden">
-      <div class="section-title">Reports & Exports</div>
-      <p style="font-size:13px;color:#64748b;">View inventory, transfer, stock audit and warehouse movement reports.</p>
-      <label for="reportType">Select Report</label>
-      <select id="reportType">
-        <option value="inventory">Inventory Report</option>
-        <option value="transfers">Transfer Report</option>
-        <option value="stock_counts">Stock Audit Report</option>
-        <option value="movements">Movement History Report</option>
+      <hr>
+      <h3>Physical Stock Audit</h3>
+      <label for="auditStatus">Physical Condition</label>
+      <select id="auditStatus">
+        <option value="AVAILABLE">Available</option>
+        <option value="DAMAGED">Damaged</option>
+        <option value="MISSING">Missing</option>
       </select>
-      <label for="reportFromDate">From Date</label>
-      <input type="date" id="reportFromDate">
-      <label for="reportToDate">To Date</label>
-      <input type="date" id="reportToDate">
-      <button type="button" id="loadReportButton" onclick="loadSmartStockReport()">Generate Report</button>
-      <button type="button" class="secondary" id="exportReportButton" onclick="exportSmartStockReport()" disabled>Export CSV</button>
-      <div id="reportsMessage"></div>
-      <div id="reportsSummary" style="margin-top:15px;"></div>
-      <div id="reportsTable" style="margin-top:15px;overflow-x:auto;"></div>
-    </section>
-
-    <!-- EMPLOYEE MANAGEMENT -->
-    <section id="employeesCard" class="card hidden">
-      <div class="section-title">Employee Management</div>
-      <p style="font-size:13px;color:#64748b;">Create employee accounts, assign warehouses, set six-digit PINs, and manage access.</p>
-      <h3 style="margin-top:18px;">Add New Employee</h3>
-      <form id="createEmployeeForm">
-        <label for="newEmployeeName">Employee Name</label>
-        <input id="newEmployeeName" type="text" maxlength="100" placeholder="Enter full name" required>
-        <label for="newEmployeeEmail">Email Address</label>
-        <input id="newEmployeeEmail" type="email" placeholder="employee@example.com" required>
-        <label for="newEmployeeRole">Role</label>
-        <select id="newEmployeeRole" required>
-          <option value="EMPLOYEE">Employee</option>
-          <option value="ADMIN">Admin</option>
-        </select>
-        <label for="newEmployeeWarehouse">Assigned Warehouse ID</label>
-        <input id="newEmployeeWarehouse" type="text" placeholder="Example: WH-001" required>
-        <label for="newEmployeePin">Six-digit Login PIN</label>
-        <input id="newEmployeePin" type="password" inputmode="numeric" maxlength="6" pattern="[0-9]{6}" autocomplete="new-password" placeholder="Create a six-digit PIN" required>
-        <button id="createEmployeeButton" type="submit">Create Employee</button>
-      </form>
-      <div id="createEmployeeMessage"></div>
-      <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:24px;">
-        <h3 style="margin:0;">Employee Accounts</h3>
-        <button id="refreshEmployeesButton" class="secondary" type="button" style="width:auto;">Refresh</button>
-      </div>
-      <div id="employeesMessage"></div>
-      <div id="employeesList" style="margin-top:15px;">Press Refresh to load employee accounts.</div>
-    </section>
-
-    <!-- TRANSFER MANAGEMENT -->
-    <section id="transferCard" class="card">
-      <div class="section-title">Transfer Management</div>
-      <button id="refreshTransfersButton" class="secondary" type="button">Refresh Transfer Requests</button>
-      <div id="transferMessage"></div>
-      <div id="transferList" style="margin-top:15px;">Press Refresh to load transfer requests.</div>
-    </section>
-
-    <!-- ALERTS MANAGEMENT -->
-    <section id="alertsCard" class="card">
-      <div class="section-title">Alerts Management</div>
-      <button id="refreshAlertsButton" class="secondary" type="button" onclick="refreshAlerts()">Refresh Alerts</button>
-      <div id="alertsMessage"></div>
-      <div id="alertsList" style="margin-top:15px;">Press Refresh Alerts to load open alerts.</div>
+      <label for="auditRemarks">Audit Remarks</label>
+      <textarea id="auditRemarks" placeholder="Enter audit observations"></textarea>
+      <button class="secondary" onclick="submitStockAudit()">Submit Stock Audit</button>
+      <div id="auditMessage"></div>
     </section>
   </section>
 
-  <div class="footer">SmartStock • Inventory Management System</div>
+  <!-- REGISTER INVENTORY -->
+  <section class="card" id="registerCard">
+    <h2>Register New Inventory</h2>
+    <p class="muted">Register a product unit and generate its inventory QR information.</p>
+    <form id="registerForm" onsubmit="registerProduct(event)">
+      <div class="grid">
+        <div>
+          <label for="regProductId">Product ID</label>
+          <input id="regProductId" required placeholder="Existing product ID">
+        </div>
+        <div>
+          <label for="regSerial">Serial Number</label>
+          <input id="regSerial" required placeholder="Unique serial number">
+        </div>
+        <div>
+          <label for="regWarehouse">Warehouse ID</label>
+          <input id="regWarehouse" required placeholder="Warehouse ID">
+        </div>
+        <div>
+          <label for="regLocation">Location ID</label>
+          <input id="regLocation" required placeholder="Location ID">
+        </div>
+      </div>
+      <button type="submit">Register Inventory</button>
+    </form>
+    <div id="registerMessage"></div>
+  </section>
+
+  <!-- TRANSFER MANAGEMENT -->
+  <section class="card" id="transferCard">
+    <div class="section-actions">
+      <h2 style="margin:0">Transfer Management</h2>
+      <span style="flex:1"></span>
+      <button onclick="refreshTransfers()">Refresh</button>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Transfer ID</th>
+            <th>Inventory ID</th>
+            <th>From</th>
+            <th>To</th>
+            <th>Status</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody id="transfersBody">
+          <tr><td colspan="6" class="muted">No transfer data loaded.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div id="transferMessage"></div>
+  </section>
+
+  <!-- ALERTS -->
+  <section class="card" id="alertsCard">
+    <div class="section-actions">
+      <h2 style="margin:0">Alerts Management</h2>
+      <span style="flex:1"></span>
+      <button onclick="refreshAlerts()">Refresh Alerts</button>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Alert ID</th>
+            <th>Type</th>
+            <th>Message</th>
+            <th>Status</th>
+            <th>Action</th>
+          </tr>
+        </thead>
+        <tbody id="alertsBody">
+          <tr><td colspan="5" class="muted">No alerts loaded.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div id="alertsMessage"></div>
+  </section>
+
+  <!-- ADMIN DASHBOARD -->
+  <section class="card hidden" id="dashboardCard">
+    <div class="section-actions">
+      <h2 style="margin:0">Admin Dashboard</h2>
+      <span style="flex:1"></span>
+      <button onclick="refreshDashboard()">Refresh Dashboard</button>
+    </div>
+    <div id="dashboardStats" class="stat-grid"></div>
+    <div id="dashboardMessage"></div>
+  </section>
+
+  <!-- SALES HISTORY -->
+  <section class="card hidden" id="salesCard">
+    <div class="section-actions">
+      <h2 style="margin:0">Sales History</h2>
+      <span style="flex:1"></span>
+      <button onclick="loadSalesHistory()">Refresh Sales</button>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Sale ID</th>
+            <th>Company</th>
+            <th>Model</th>
+            <th>Customer</th>
+            <th>Phone</th>
+            <th>Selling Price</th>
+            <th>Sold By</th>
+            <th>Date</th>
+            <th>Warehouse</th>
+          </tr>
+        </thead>
+        <tbody id="salesBody">
+          <tr><td colspan="9" class="muted">No sales loaded.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div id="salesMessage"></div>
+  </section>
+
+  <!-- REPORTS -->
+  <section class="card hidden" id="reportsCard">
+    <h2>Reports & Exports</h2>
+    <div class="grid">
+      <div>
+        <label for="reportType">Report Type</label>
+        <select id="reportType">
+          <option value="inventory">Inventory</option>
+          <option value="transfers">Transfers</option>
+          <option value="stock_counts">Stock Counts</option>
+          <option value="movements">Movement Log</option>
+        </select>
+      </div>
+      <div>
+        <label for="reportFrom">From Date</label>
+        <input type="date" id="reportFrom">
+      </div>
+      <div>
+        <label for="reportTo">To Date</label>
+        <input type="date" id="reportTo">
+      </div>
+    </div>
+    <button onclick="loadSmartStockReport()">Load Report</button>
+    <button class="secondary" onclick="exportSmartStockReport()">Export CSV</button>
+    <div id="reportsMessage"></div>
+    <div class="table-wrap">
+      <table>
+        <thead id="reportHead"></thead>
+        <tbody id="reportBody">
+          <tr><td class="muted">Choose a report and load it.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- EMPLOYEE MANAGEMENT -->
+  <section class="card hidden" id="employeesCard">
+    <div class="section-actions">
+      <h2 style="margin:0">Employee Management</h2>
+      <span style="flex:1"></span>
+      <button onclick="loadEmployees()">Refresh Employees</button>
+    </div>
+
+    <h3>Create Employee</h3>
+    <form id="employeeForm" onsubmit="createEmployee(event)">
+      <div class="grid">
+        <div>
+          <label for="newEmployeeId">Employee ID</label>
+          <input id="newEmployeeId" required>
+        </div>
+        <div>
+          <label for="newEmployeeName">Employee Name</label>
+          <input id="newEmployeeName" required>
+        </div>
+        <div>
+          <label for="newEmployeePin">6-Digit PIN</label>
+          <input id="newEmployeePin" required maxlength="6" inputmode="numeric">
+        </div>
+        <div>
+          <label for="newEmployeeRole">Role</label>
+          <select id="newEmployeeRole">
+            <option value="EMPLOYEE">Employee</option>
+            <option value="ADMIN">Admin</option>
+          </select>
+        </div>
+        <div>
+          <label for="newEmployeeWarehouse">Warehouse ID</label>
+          <input id="newEmployeeWarehouse" placeholder="Warehouse ID">
+        </div>
+      </div>
+      <button type="submit">Create Employee</button>
+    </form>
+    <div id="employeeCreateMessage"></div>
+
+    <h3>Existing Employees</h3>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Employee ID</th>
+            <th>Name</th>
+            <th>Role</th>
+            <th>Status</th>
+            <th>Warehouse</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody id="employeesBody">
+          <tr><td colspan="6" class="muted">No employee data loaded.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div id="employeesMessage"></div>
+  </section>
+
+</div>
 </main>
 
+<footer>SmartStock Inventory Management System</footer>
+
+<!-- PART 2 JAVASCRIPT WILL BE ADDED BELOW THIS LINE -->
+</body>
+  
 <script>
+/* =========================================================
+   SMARTSTOCK CONFIGURATION
+========================================================= */
+
 const WORKER_URL = "https://smartstock-api.ramunishivaakiran.workers.dev";
 const SESSION_KEY = "smartstock_employee_session";
 
-let scanner = null;
-let scanning = false;
-let lookupInProgress = false;
-let sessionToken = null;
-let employeeDetails = null;
+let sessionToken = "";
+let currentEmployee = null;
 let currentInventory = null;
-let smartStockReportsData = null;
-let currentSmartStockReport = [];
+let html5QrCode = null;
+let reportRows = [];
+let reportHeaders = [];
 
-function setStatus(message) {
-  document.getElementById("status").textContent = message;
+/* =========================================================
+   COMMON HELPERS
+========================================================= */
+
+function $(id) {
+  return document.getElementById(id);
 }
 
-function showLoginMessage(message, isError = true) {
-  const element = document.getElementById("loginMessage");
-  element.className = isError ? "error" : "success";
-  element.textContent = message;
-}
-
-function escapeHtml(value) {
+function escapeHTML(value) {
   return String(value ?? "").replace(/[&<>"']/g, function(char) {
-    return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#039;" }[char];
+    return {
+      "&":"&amp;",
+      "<":"&lt;",
+      ">":"&gt;",
+      '"':"&quot;",
+      "'":"&#39;"
+    }[char];
   });
 }
 
-async function apiRequest(endpoint, payload) {
+function showMessage(id, message, type = "info") {
+  const element = $(id);
+  if (!element) return;
+
+  element.innerHTML = message
+    ? `<div class="message ${type}">${escapeHTML(message)}</div>`
+    : "";
+}
+
+function formatCurrency(value) {
+  const amount = Number(value);
+  if (!Number.isFinite(amount)) return "—";
+
+  return new Intl.NumberFormat("en-IN", {
+    style: "currency",
+    currency: "INR",
+    maximumFractionDigits: 2
+  }).format(amount);
+}
+
+function formatDate(value) {
+  if (!value) return "—";
+
+  const date = new Date(value);
+  if (Number.isNaN(date.getTime())) return String(value);
+
+  return date.toLocaleString("en-IN");
+}
+
+function getRole() {
+  return String(
+    currentEmployee?.role ||
+    currentEmployee?.employee_role ||
+    ""
+  ).toUpperCase();
+}
+
+function isPrivileged() {
+  return ["ADMIN", "OWNER"].includes(getRole());
+}
+
+function getResponseData(result) {
+  return result?.data ?? result?.result ?? result;
+}
+
+/* =========================================================
+   API CONNECTION
+========================================================= */
+
+async function apiRequest(endpoint, payload = {}) {
   const response = await fetch(WORKER_URL + endpoint, {
     method: "POST",
-    headers: { "Content-Type": "application/json" },
+    headers: {
+      "Content-Type": "application/json"
+    },
     body: JSON.stringify(payload)
   });
 
-  const responseText = await response.text();
-  let data;
+  const text = await response.text();
 
+  let result;
   try {
-    data = JSON.parse(responseText);
+    result = JSON.parse(text);
   } catch {
     throw new Error("The server returned an invalid response.");
   }
 
-  if (!response.ok) throw new Error(data.message || "API request failed.");
-  return data;
+  if (!response.ok || result.success === false) {
+    throw new Error(result.message || "The request failed.");
+  }
+
+  return result;
 }
 
 async function transferApi(endpoint, payload = {}) {
-  return apiRequest(endpoint, { token: sessionToken, ...payload });
-}
-
-function detailRow(label, value) {
-  const safeValue = value === null || value === undefined || value === "" ? "Not assigned" : value;
-  return `<div class="detail-row"><span class="detail-label">${escapeHtml(label)}</span><span class="detail-value">${escapeHtml(safeValue)}</span></div>`;
-}
-
-function getStatusClass(status) {
-  const value = String(status || "").toUpperCase();
-  if (value === "AVAILABLE") return "available";
-  if (value === "SOLD") return "sold";
-  if (value === "IN_TRANSIT" || value === "IN TRANSIT") return "transit";
-  return "other-status";
-}
-
-function displayInventory(data) {
-  const inventory = data.inventory || {};
-  const product = data.product || {};
-  const warehouse = data.warehouse || {};
-  const location = data.location || {};
-
-  currentInventory = inventory;
-
-  const transferPanel = document.getElementById("requestTransferPanel");
-  transferPanel.style.display =
-    String(inventory.status || "").toUpperCase() === "AVAILABLE" ? "block" : "none";
-
-  document.getElementById("requestTransferMessage").textContent = "";
-  document.getElementById("requestTransferForm").reset();
-
-  const status = inventory.status || "UNKNOWN";
-  const productName = [product.brand, product.model].filter(Boolean).join(" ");
-
-  document.getElementById("result").innerHTML = `
-    <div class="product-heading">
-      <div>
-        <div class="product-name">${escapeHtml(productName || "Inventory Item")}</div>
-        <div class="inventory-id">Inventory ID: ${escapeHtml(inventory.inventory_id || "N/A")}</div>
-      </div>
-      <span class="status-badge ${getStatusClass(status)}">${escapeHtml(status)}</span>
-    </div>
-    <div class="detail-section">
-      <div class="detail-heading">Product Information</div>
-      ${detailRow("Brand", product.brand)}
-      ${detailRow("Model", product.model)}
-      ${detailRow("Category", product.category)}
-      ${detailRow("Model Number", product.model_number)}
-      ${detailRow("Description", product.description)}
-    </div>
-    <div class="detail-section">
-      <div class="detail-heading">Inventory Information</div>
-      ${detailRow("Inventory ID", inventory.inventory_id)}
-      ${detailRow("Serial Number", inventory.serial_number)}
-      ${detailRow("Status", inventory.status)}
-      ${detailRow("Condition", inventory.condition)}
-    </div>
-    <div class="detail-section">
-      <div class="detail-heading">Warehouse Information</div>
-      ${detailRow("Warehouse", warehouse.warehouse_name)}
-      ${detailRow("Warehouse ID", warehouse.warehouse_id || inventory.warehouse_id)}
-    </div>
-    <div class="detail-section">
-      <div class="detail-heading">Storage Location</div>
-      ${detailRow("Rack", location.rack_code)}
-      ${detailRow("Shelf", location.shelf_code)}
-      ${detailRow("Location", location.description || inventory.location_id)}
-    </div>
-  `;
-
-  document.getElementById("resultCard").classList.remove("hidden");
-}
-
-// ==========================================
-// TRANSFER MANAGEMENT
-// ==========================================
-
-function showTransferMessage(message, isError = false) {
-  const element = document.getElementById("transferMessage");
-  element.className = isError ? "error" : "success";
-  element.textContent = message;
-}
-
-async function refreshTransfers() {
-  const list = document.getElementById("transferList");
-  if (!sessionToken) return;
-
-  list.textContent = "Loading transfers...";
-
-  try {
-    const result = await transferApi("/api/transfers");
-    if (!result.success) throw new Error(result.message || "Could not load transfers.");
-
-    const transfers = result.data || [];
-
-    if (!transfers.length) {
-      list.textContent = "No transfer requests found.";
-      return;
-    }
-
-    const role = String(employeeDetails?.role || "").toUpperCase();
-    const isAdmin = role === "ADMIN" || role === "OWNER";
-    const assignedWarehouse = String(employeeDetails?.assigned_warehouse_id || "").toUpperCase();
-
-    list.innerHTML = transfers.map(function(t) {
-      const status = String(t.status || "").toUpperCase();
-      const fromWarehouse = String(t.from_warehouse_id || "").toUpperCase();
-      const toWarehouse = String(t.to_warehouse_id || "").toUpperCase();
-      const canAccessSource = isAdmin || assignedWarehouse === fromWarehouse;
-      const canAccessDestination = isAdmin || assignedWarehouse === toWarehouse;
-
-      let actions = "";
-
-      if (status === "REQUESTED" && isAdmin) {
-        actions += `<button type="button" onclick="approveTransferAction('${escapeHtml(t.transfer_id)}')">Approve</button>`;
-      }
-      if (status === "APPROVED" && canAccessSource) {
-        actions += `<button type="button" onclick="dispatchTransferAction('${escapeHtml(t.transfer_id)}')">Dispatch</button>`;
-      }
-      if (status === "DISPATCHED" && canAccessDestination) {
-        actions += `<button type="button" onclick="receiveTransferAction('${escapeHtml(t.transfer_id)}')">Confirm Receipt</button>`;
-      }
-      if (["REQUESTED", "APPROVED"].includes(status) && (isAdmin || (status === "REQUESTED" && String(t.initiated_by || "") === String(employeeDetails?.employee_name || "")))) {
-        actions += `<button type="button" class="secondary" onclick="cancelTransferAction('${escapeHtml(t.transfer_id)}')">Cancel</button>`;
-      }
-
-      return `
-        <div class="transfer-item">
-          <strong>${escapeHtml(t.transfer_id)}</strong>
-          <div class="transfer-meta">
-            Inventory: ${escapeHtml(t.inventory_id)}<br>
-            From: ${escapeHtml(t.from_warehouse_id)}<br>
-            To: ${escapeHtml(t.to_warehouse_id)}<br>
-            Requested by: ${escapeHtml(t.initiated_by)}<br>
-            Approved by: ${escapeHtml(t.approved_by || "Not approved")}<br>
-            Status: <strong>${escapeHtml(status)}</strong>
-          </div>
-          ${actions}
-        </div>
-      `;
-    }).join("");
-
-  } catch (error) {
-    list.textContent = error.message || "Unable to load transfers.";
-  }
-}
-
-async function approveTransferAction(transferId) {
-  if (!confirm("Approve this transfer request?")) return;
-  try {
-    const result = await transferApi("/api/approve-transfer", { transfer_id: transferId });
-    if (!result.success) throw new Error(result.message || "Approval failed.");
-    showTransferMessage("Transfer approved successfully.");
-    await refreshTransfers();
-  } catch (error) {
-    showTransferMessage(error.message, true);
-  }
-}
-
-async function dispatchTransferAction(transferId) {
-  if (!confirm("Dispatch this approved transfer?")) return;
-  try {
-    const result = await transferApi("/api/dispatch-transfer", { transfer_id: transferId });
-    if (!result.success) throw new Error(result.message || "Dispatch failed.");
-    showTransferMessage("Transfer dispatched successfully.");
-    await refreshTransfers();
-  } catch (error) {
-    showTransferMessage(error.message, true);
-  }
-}
-
-async function receiveTransferAction(transferId) {
-  const actualLocationId = prompt("Enter the destination location ID (leave blank to use the requested location):");
-  if (actualLocationId === null) return;
-  try {
-    const result = await transferApi("/api/receive-transfer", {
-      transfer_id: transferId,
-      actual_location_id: actualLocationId.trim()
-    });
-    if (!result.success) throw new Error(result.message || "Receipt confirmation failed.");
-    showTransferMessage("Transfer received successfully.");
-    await refreshTransfers();
-  } catch (error) {
-    showTransferMessage(error.message, true);
-  }
-}
-
-async function cancelTransferAction(transferId) {
-  if (!confirm("Cancel this transfer request?")) return;
-  try {
-    const result = await transferApi("/api/cancel-transfer", { transfer_id: transferId });
-    if (!result.success) throw new Error(result.message || "Cancellation failed.");
-    showTransferMessage("Transfer cancelled successfully.");
-    await refreshTransfers();
-  } catch (error) {
-    showTransferMessage(error.message, true);
-  }
-}
-
-// ==========================================
-// ADMIN DASHBOARD
-// ==========================================
-
-async function refreshDashboard() {
-  const button = document.getElementById("refreshDashboardButton");
-  const message = document.getElementById("dashboardMessage");
-
   if (!sessionToken) {
-    message.className = "error";
-    message.textContent = "Please log in again.";
+    throw new Error("Your session has expired. Please log in again.");
+  }
+
+  return apiRequest(endpoint, {
+    ...payload,
+    token: sessionToken
+  });
+}
+
+/* =========================================================
+   LOGIN / SESSION
+========================================================= */
+
+async function login() {
+  const employeeId = $("employeeId").value.trim();
+  const pin = $("employeePin").value.trim();
+
+  if (!employeeId || !pin) {
+    showMessage("loginMessage", "Enter your employee ID and PIN.", "error");
     return;
   }
 
-  button.disabled = true;
-  button.textContent = "Loading Dashboard...";
-  message.className = "";
-  message.textContent = "Fetching latest inventory information...";
+  showMessage("loginMessage", "Signing in...", "info");
 
   try {
-    const result = await transferApi("/api/dashboard");
-    if (!result.success) throw new Error(result.message || "Unable to load dashboard.");
-
-    const data = result.data || {};
-
-    document.getElementById("dashProducts").textContent = data.total_products ?? 0;
-    document.getElementById("dashUnits").textContent = data.total_inventory_units ?? 0;
-    document.getElementById("dashAvailable").textContent = data.available_units ?? 0;
-    document.getElementById("dashSold").textContent = data.sold_units ?? 0;
-    document.getElementById("dashTransit").textContent = data.in_transit_units ?? 0;
-    document.getElementById("dashTransfers").textContent = data.pending_transfers ?? 0;
-    document.getElementById("dashAlerts").textContent = data.open_alerts ?? 0;
-
-    const warehouses = data.warehouse_summary || [];
-    document.getElementById("dashboardWarehouses").innerHTML = warehouses.length
-      ? warehouses.map(function(w) {
-          return `<div class="dashboard-row">
-            <strong>${escapeHtml(w.warehouse_name || w.warehouse_id || "Warehouse")}</strong><br>
-            Warehouse ID: ${escapeHtml(w.warehouse_id || "N/A")}<br>
-            Total Units: <strong>${escapeHtml(w.total_units ?? 0)}</strong><br>
-            Available: ${escapeHtml(w.available_units ?? 0)}<br>
-            Damaged: ${escapeHtml(w.damaged_units ?? 0)}<br>
-            Missing: ${escapeHtml(w.missing_units ?? 0)}
-          </div>`;
-        }).join("")
-      : "No warehouse information available.";
-
-    const activities = data.recent_activities || [];
-    document.getElementById("dashboardActivities").innerHTML = activities.length
-      ? activities.map(function(a) {
-          const activity = a.action || a.activity_type || a.event_type || "Activity";
-          const timestamp = a.timestamp || "Time unavailable";
-          const entity = a.entity_id || a.reference_id || a.inventory_id || "";
-          return `<div class="dashboard-row">
-            <strong>${escapeHtml(activity)}</strong><br>
-            Employee: ${escapeHtml(a.employee_name || a.employee_id || "Not recorded")}<br>
-            Time: ${escapeHtml(timestamp)}
-            ${entity ? `<br>Reference: ${escapeHtml(entity)}` : ""}
-          </div>`;
-        }).join("")
-      : "No recent activities found.";
-
-    document.getElementById("dashboardGenerated").textContent =
-      "Last updated: " + (data.generated_at || "Not available");
-
-    message.className = "success";
-    message.textContent = "Dashboard updated successfully.";
-  } catch (error) {
-    message.className = "error";
-    message.textContent = error.message || "Unable to load dashboard.";
-  } finally {
-    button.disabled = false;
-    button.textContent = "Refresh Dashboard";
-  }
-}
-
-// ==========================================
-// ALERTS MANAGEMENT
-// ==========================================
-
-function showAlertsMessage(message, isError = false) {
-  const element = document.getElementById("alertsMessage");
-  element.className = isError ? "error" : "success";
-  element.textContent = message;
-}
-
-async function refreshAlerts() {
-  const list = document.getElementById("alertsList");
-  const button = document.getElementById("refreshAlertsButton");
-
-  if (!sessionToken) {
-    list.textContent = "Please log in to view alerts.";
-    return;
-  }
-
-  button.disabled = true;
-  button.textContent = "Loading...";
-  list.textContent = "Loading alerts...";
-  document.getElementById("alertsMessage").textContent = "";
-
-  try {
-    const result = await transferApi("/api/alerts");
-    if (!result.success) throw new Error(result.message || "Could not load alerts.");
-
-    const alerts = result.data || [];
-
-    if (!alerts.length) {
-      list.innerHTML = '<div class="success">No open alerts. Everything looks good!</div>';
-      return;
-    }
-
-    list.innerHTML = alerts.map(function(alert) {
-      const severity = String(alert.severity || "MEDIUM").toUpperCase();
-      const severityColor =
-        severity === "HIGH" ? "#b91c1c" :
-        severity === "MEDIUM" ? "#92400e" : "#166534";
-
-      return `
-        <div class="transfer-item">
-          <div style="display:flex;justify-content:space-between;gap:10px;">
-            <strong>${escapeHtml(alert.alert_type || "Inventory Alert")}</strong>
-            <strong style="color:${severityColor}">${escapeHtml(severity)}</strong>
-          </div>
-          <div class="transfer-meta">
-            Alert ID: ${escapeHtml(alert.alert_id)}<br>
-            Message: ${escapeHtml(alert.message || "No message")}<br>
-            Warehouse: ${escapeHtml(alert.warehouse_id || "Not assigned")}<br>
-            Inventory ID: ${escapeHtml(alert.inventory_id || "Not assigned")}<br>
-            Product ID: ${escapeHtml(alert.product_id || "Not assigned")}<br>
-            Created: ${escapeHtml(alert.created_at || "Not available")}<br>
-            Status: <strong>${escapeHtml(alert.status || "OPEN")}</strong>
-          </div>
-          <button type="button" onclick="resolveAlertAction('${escapeHtml(alert.alert_id)}')">Resolve Alert</button>
-        </div>
-      `;
-    }).join("");
-  } catch (error) {
-    list.innerHTML = '<div class="error">' + escapeHtml(error.message || "Unable to load alerts.") + '</div>';
-  } finally {
-    button.disabled = false;
-    button.textContent = "Refresh Alerts";
-  }
-}
-
-async function resolveAlertAction(alertId) {
-  if (!confirm("Are you sure you want to resolve this alert?")) return;
-  try {
-    const result = await transferApi("/api/resolve-alert", { alert_id: alertId });
-    if (!result.success) throw new Error(result.message || "Unable to resolve alert.");
-    showAlertsMessage("Alert resolved successfully.");
-    await refreshAlerts();
-  } catch (error) {
-    showAlertsMessage(error.message || "Unable to resolve alert.", true);
-  }
-}
-
-// ==========================================
-// EMPLOYEE MANAGEMENT
-// ==========================================
-
-function showEmployeesMessage(message, isError = false) {
-  const element = document.getElementById("employeesMessage");
-  element.className = isError ? "error" : "success";
-  element.textContent = message;
-}
-
-async function refreshEmployees() {
-  const list = document.getElementById("employeesList");
-  const button = document.getElementById("refreshEmployeesButton");
-
-  if (!sessionToken) {
-    list.textContent = "Please log in as an Admin or Owner.";
-    return;
-  }
-
-  button.disabled = true;
-  button.textContent = "Loading...";
-  list.textContent = "Loading employee accounts...";
-  document.getElementById("employeesMessage").textContent = "";
-
-  try {
-    const result = await transferApi("/api/employees");
-    if (!result.success) throw new Error(result.message || "Could not load employees.");
-
-    const employees = Array.isArray(result.data) ? result.data : [];
-
-    if (!employees.length) {
-      list.textContent = "No employee accounts found.";
-      return;
-    }
-
-    list.innerHTML = employees.map(function(employee) {
-      const active =
-        employee.is_active === true ||
-        String(employee.is_active).toLowerCase() === "true";
-      const isOwner = String(employee.role || "").toUpperCase() === "OWNER";
-      const statusText = active ? "ACTIVE" : "INACTIVE";
-      const statusColor = active ? "#166534" : "#b91c1c";
-      const safeId = escapeHtml(employee.employee_id || "");
-
-      return `
-        <div class="employee-item">
-          <strong>${escapeHtml(employee.employee_name || "Unnamed Employee")}</strong>
-          <div class="employee-meta">
-            Employee ID: ${safeId}<br>
-            Email: ${escapeHtml(employee.email || "Not provided")}<br>
-            Role: ${escapeHtml(employee.role || "EMPLOYEE")}<br>
-            Warehouse: ${escapeHtml(employee.assigned_warehouse_id || "Not assigned")}<br>
-            Status: <strong style="color:${statusColor}">${statusText}</strong><br>
-            Created: ${escapeHtml(employee.created_at || "Not available")}
-          </div>
-          ${isOwner ? "" : `
-            <div class="employee-actions">
-              <button type="button" class="secondary" onclick="changeEmployeePin('${safeId}')">Set / Reset PIN</button>
-              <button type="button" class="${active ? "secondary" : ""}" onclick="changeEmployeeStatus('${safeId}', ${!active})">${active ? "Deactivate" : "Activate"}</button>
-            </div>
-          `}
-        </div>
-      `;
-    }).join("");
-  } catch (error) {
-    list.innerHTML = '<div class="error">' + escapeHtml(error.message || "Unable to load employees.") + '</div>';
-  } finally {
-    button.disabled = false;
-    button.textContent = "Refresh";
-  }
-}
-
-document.getElementById("createEmployeeForm").addEventListener("submit", async function(event) {
-  event.preventDefault();
-
-  const button = document.getElementById("createEmployeeButton");
-  const message = document.getElementById("createEmployeeMessage");
-  const pin = document.getElementById("newEmployeePin").value.trim();
-
-  if (!/^\d{6}$/.test(pin)) {
-    message.className = "error";
-    message.textContent = "PIN must contain exactly six digits.";
-    return;
-  }
-
-  const employeeData = {
-    employee_name: document.getElementById("newEmployeeName").value.trim(),
-    email: document.getElementById("newEmployeeEmail").value.trim(),
-    role: document.getElementById("newEmployeeRole").value,
-    assigned_warehouse_id: document.getElementById("newEmployeeWarehouse").value.trim()
-  };
-
-  button.disabled = true;
-  button.textContent = "Creating...";
-  message.className = "";
-  message.textContent = "Creating employee account...";
-
-  try {
-    const created = await transferApi("/api/create-employee", { data: employeeData });
-
-    if (!created.success || !created.employee_id) {
-      throw new Error(created.message || "Employee creation failed.");
-    }
-
-    message.textContent = "Employee created. Setting the login PIN...";
-
-    const pinResult = await transferApi("/api/set-employee-pin", {
-      employee_id: created.employee_id,
+    const result = await apiRequest("/api/login", {
+      employee_id: employeeId,
       pin: pin
     });
 
-    if (!pinResult.success) {
-      throw new Error("Employee " + created.employee_id + " was created, but PIN setup failed: " + (pinResult.message || "Please use Set / Reset PIN."));
+    const data = getResponseData(result);
+
+    const token =
+      data.token ||
+      result.token ||
+      data.session_token;
+
+    const employee =
+      data.employee ||
+      result.employee ||
+      data;
+
+    if (!token) {
+      throw new Error("Login succeeded but no session token was returned.");
     }
 
-    message.className = "success";
-    message.textContent = "Employee created successfully. Employee ID: " + created.employee_id + ". Share this ID and the PIN securely with the employee.";
-    document.getElementById("createEmployeeForm").reset();
-    await refreshEmployees();
+    sessionToken = token;
+    currentEmployee = employee;
+
+    sessionStorage.setItem(SESSION_KEY, JSON.stringify({
+      token: sessionToken,
+      employee: currentEmployee
+    }));
+
+    showAuthenticatedScreen(currentEmployee);
   } catch (error) {
-    message.className = "error";
-    message.textContent = error.message || "Unable to create employee.";
-    await refreshEmployees();
-  } finally {
-    button.disabled = false;
-    button.textContent = "Create Employee";
-  }
-});
-
-async function changeEmployeePin(employeeId) {
-  const pin = prompt("Enter a new six-digit PIN for " + employeeId + ":");
-  if (pin === null) return;
-
-  if (!/^\d{6}$/.test(pin.trim())) {
-    showEmployeesMessage("PIN must contain exactly six digits.", true);
-    return;
-  }
-
-  try {
-    const result = await transferApi("/api/set-employee-pin", {
-      employee_id: employeeId,
-      pin: pin.trim()
-    });
-    if (!result.success) throw new Error(result.message || "Unable to update employee PIN.");
-    showEmployeesMessage("PIN updated successfully for " + employeeId + ".");
-  } catch (error) {
-    showEmployeesMessage(error.message || "Unable to update employee PIN.", true);
+    showMessage("loginMessage", error.message, "error");
   }
 }
-
-async function changeEmployeeStatus(employeeId, isActive) {
-  const action = isActive ? "activate" : "deactivate";
-  if (!confirm("Are you sure you want to " + action + " employee " + employeeId + "?")) return;
-
-  try {
-    const result = await transferApi("/api/set-employee-status", {
-      data: { employee_id: employeeId, is_active: isActive }
-    });
-    if (!result.success) throw new Error(result.message || "Unable to update employee status.");
-    showEmployeesMessage(result.message || "Employee status updated.");
-    await refreshEmployees();
-  } catch (error) {
-    showEmployeesMessage(error.message || "Unable to update employee status.", true);
-  }
-}
-
-document.getElementById("refreshEmployeesButton").addEventListener("click", refreshEmployees);
-
-// ==========================================
-// REPORTS & CSV EXPORT
-// ==========================================
-
-function getReportDate(record, reportType) {
-  if (reportType === "inventory") return record.created_at || record.updated_at || "";
-  if (reportType === "transfers") return record.requested_at || record.dispatched_at || "";
-  if (reportType === "stock_counts") return record.counted_at || "";
-  if (reportType === "movements") return record.timestamp || "";
-  return "";
-}
-
-async function loadSmartStockReport() {
-  const button = document.getElementById("loadReportButton");
-  const message = document.getElementById("reportsMessage");
-  const table = document.getElementById("reportsTable");
-  const summary = document.getElementById("reportsSummary");
-  const exportButton = document.getElementById("exportReportButton");
-
-  if (!sessionToken) {
-    message.className = "error";
-    message.textContent = "Please log in again.";
-    return;
-  }
-
-  const reportType = document.getElementById("reportType").value;
-  const fromDate = document.getElementById("reportFromDate").value;
-  const toDate = document.getElementById("reportToDate").value;
-
-  if (fromDate && toDate && fromDate > toDate) {
-    message.className = "error";
-    message.textContent = "From Date cannot be later than To Date.";
-    return;
-  }
-
-  button.disabled = true;
-  button.textContent = "Generating...";
-  message.className = "";
-  message.textContent = "Fetching report data...";
-  table.innerHTML = "";
-  summary.innerHTML = "";
-  exportButton.disabled = true;
-
-  try {
-    const result = await transferApi("/api/reports");
-    if (!result.success) throw new Error(result.message || "Unable to generate report.");
-
-    smartStockReportsData = result.data || {};
-    const records = smartStockReportsData[reportType] || [];
-
-    const filteredRecords = records.filter(function(record) {
-      if (!fromDate && !toDate) return true;
-
-      const rawDate = getReportDate(record, reportType);
-      if (!rawDate) return false;
-
-      const date = new Date(rawDate);
-      if (isNaN(date.getTime())) return false;
-
-      const recordDate =
-        date.getFullYear() + "-" +
-        String(date.getMonth() + 1).padStart(2, "0") + "-" +
-        String(date.getDate()).padStart(2, "0");
-
-      if (fromDate && recordDate < fromDate) return false;
-      if (toDate && recordDate > toDate) return false;
-      return true;
-    });
-
-    currentSmartStockReport = filteredRecords;
-
-    summary.innerHTML = `
-      <div class="success">
-        <strong>Report generated successfully!</strong><br>
-        Total records: ${filteredRecords.length}<br>
-        Report type: ${escapeHtml(reportType.replace(/_/g, " ").toUpperCase())}
-      </div>
-    `;
-
-    if (!filteredRecords.length) {
-      table.textContent = "No records found for the selected date range.";
-      message.className = "success";
-      message.textContent = "Report generated.";
-      return;
-    }
-
-    const columns = Object.keys(filteredRecords[0]).filter(key => key !== "_row");
-
-    let html = `
-      <table style="border-collapse:collapse;width:100%;font-size:12px;">
-        <thead><tr>
-          ${columns.map(column => `
-            <th style="border:1px solid #d5dce5;padding:9px;background:#f1f5f9;text-align:left;">
-              ${escapeHtml(column.replace(/_/g, " ").toUpperCase())}
-            </th>
-          `).join("")}
-        </tr></thead><tbody>
-    `;
-
-    filteredRecords.forEach(function(record) {
-      html += "<tr>";
-      columns.forEach(function(column) {
-        let value = record[column];
-        if (value === null || value === undefined) value = "";
-        html += `<td style="border:1px solid #e2e8f0;padding:9px;white-space:nowrap;">${escapeHtml(value)}</td>`;
-      });
-      html += "</tr>";
-    });
-
-    html += "</tbody></table>";
-    table.innerHTML = html;
-    exportButton.disabled = false;
-    message.className = "success";
-    message.textContent = "Report generated successfully.";
-  } catch (error) {
-    message.className = "error";
-    message.textContent = error.message || "Unable to generate report.";
-  } finally {
-    button.disabled = false;
-    button.textContent = "Generate Report";
-  }
-}
-
-function exportSmartStockReport() {
-  if (!currentSmartStockReport.length) {
-    alert("Please generate a report before exporting.");
-    return;
-  }
-
-  const columns = Object.keys(currentSmartStockReport[0]).filter(key => key !== "_row");
-
-  function csvValue(value) {
-    if (value === null || value === undefined) value = "";
-    let text = String(value);
-    if (/^[\s]*[=+\-@]/.test(text)) text = "'" + text;
-    return '"' + text.replace(/"/g, '""') + '"';
-  }
-
-  const rows = [columns.map(csvValue).join(",")];
-
-  currentSmartStockReport.forEach(function(record) {
-    rows.push(columns.map(column => csvValue(record[column])).join(","));
-  });
-
-  const csvContent = "\uFEFF" + rows.join("\r\n");
-  const blob = new Blob([csvContent], { type: "text/csv;charset=utf-8;" });
-  const url = URL.createObjectURL(blob);
-  const link = document.createElement("a");
-
-  link.href = url;
-  link.download = "SmartStock_Report_" + document.getElementById("reportType").value + ".csv";
-
-  document.body.appendChild(link);
-  link.click();
-  document.body.removeChild(link);
-  URL.revokeObjectURL(url);
-}
-
-// ==========================================
-// LOGIN AND SESSION MANAGEMENT
-// ==========================================
 
 function showAuthenticatedScreen(employee) {
-  employeeDetails = employee || {};
+  currentEmployee = employee;
 
-  document.getElementById("loginCard").classList.add("hidden");
-  document.getElementById("scannerSection").classList.remove("hidden");
+  $("loginCard").classList.add("hidden");
+  $("appScreen").classList.remove("hidden");
+  $("headerUser").classList.remove("hidden");
 
-  document.getElementById("employeeName").textContent =
-    employeeDetails.employee_name || employeeDetails.name || "Employee";
+  const name =
+    employee.employee_name ||
+    employee.name ||
+    employee.employee_id ||
+    "Employee";
 
-  document.getElementById("loggedEmployeeId").textContent =
-    employeeDetails.employee_id || "";
+  $("headerUserName").textContent = name;
+  $("welcomeName").textContent = "Welcome, " + name;
+  $("welcomeRole").textContent =
+    "Role: " + (employee.role || employee.employee_role || "EMPLOYEE");
 
-  setStatus("You are logged in. Start the scanner when ready.");
+  const privileged = isPrivileged();
 
+  $("dashboardCard").classList.toggle("hidden", !privileged);
+  $("reportsCard").classList.toggle("hidden", !privileged);
+  $("employeesCard").classList.toggle("hidden", !privileged);
+  $("salesCard").classList.toggle("hidden", !privileged);
+
+  refreshAll();
+}
+
+async function restoreSession() {
+  const saved = sessionStorage.getItem(SESSION_KEY);
+  if (!saved) return;
+
+  try {
+    const parsed = JSON.parse(saved);
+
+    sessionToken = parsed.token || "";
+    currentEmployee = parsed.employee || null;
+
+    if (!sessionToken) throw new Error("No saved session.");
+
+    const result = await apiRequest("/api/validate", {
+      token: sessionToken
+    });
+
+    const data = getResponseData(result);
+
+    currentEmployee =
+      data.employee ||
+      result.employee ||
+      currentEmployee;
+
+    if (!currentEmployee) {
+      throw new Error("Employee session could not be restored.");
+    }
+
+    sessionStorage.setItem(SESSION_KEY, JSON.stringify({
+      token: sessionToken,
+      employee: currentEmployee
+    }));
+
+    showAuthenticatedScreen(currentEmployee);
+  } catch (error) {
+    sessionStorage.removeItem(SESSION_KEY);
+    sessionToken = "";
+    currentEmployee = null;
+  }
+}
+
+async function logout() {
+  try {
+    if (sessionToken) {
+      await apiRequest("/api/logout", {
+        token: sessionToken
+      });
+    }
+  } catch (error) {
+    console.warn("Logout request:", error.message);
+  }
+
+  stopScanner();
+
+  sessionStorage.removeItem(SESSION_KEY);
+  sessionToken = "";
+  currentEmployee = null;
+  currentInventory = null;
+
+  $("appScreen").classList.add("hidden");
+  $("headerUser").classList.add("hidden");
+  $("loginCard").classList.remove("hidden");
+  $("employeePin").value = "";
+  $("loginMessage").innerHTML = "";
+  $("resultCard").classList.add("hidden");
+}
+
+/* =========================================================
+   REFRESH ALL MODULES
+========================================================= */
+
+function refreshAll() {
+  loadStockSummary();
   refreshTransfers();
   refreshAlerts();
 
-  const role = String(employeeDetails.role || "").toUpperCase();
-  const isPrivileged = role === "ADMIN" || role === "OWNER";
-
-  const dashboardCard = document.getElementById("dashboardCard");
-  const employeesCard = document.getElementById("employeesCard");
-  const reportsCard = document.getElementById("reportsCard");
-
-  if (isPrivileged) {
-    dashboardCard.classList.remove("hidden");
-    employeesCard.classList.remove("hidden");
-    reportsCard.classList.remove("hidden");
-
+  if (isPrivileged()) {
     refreshDashboard();
-    refreshEmployees();
-  } else {
-    dashboardCard.classList.add("hidden");
-    employeesCard.classList.add("hidden");
-    reportsCard.classList.add("hidden");
+    loadSalesHistory();
+    loadEmployees();
   }
 }
 
-function clearSession() {
-  sessionToken = null;
-  employeeDetails = null;
-  currentInventory = null;
-
-  sessionStorage.removeItem(SESSION_KEY);
-
-  document.getElementById("scannerSection").classList.add("hidden");
-  document.getElementById("loginCard").classList.remove("hidden");
-  document.getElementById("loginForm").reset();
-
-  document.getElementById("transferList").textContent =
-    "Log in to view transfer requests.";
-}
-
-// EMPLOYEE LOGIN
-document.getElementById("loginForm").addEventListener("submit", async function(event) {
-  event.preventDefault();
-
-  const employeeId = document.getElementById("employeeId").value.trim();
-  const pin = document.getElementById("employeePin").value.trim();
-  const button = document.getElementById("loginButton");
-
-  if (!/^\d{6}$/.test(pin)) {
-    showLoginMessage("PIN must contain exactly six digits.");
-    return;
-  }
-
-  button.disabled = true;
-  button.textContent = "Verifying...";
-  document.getElementById("loginMessage").textContent = "";
-
-  try {
-    const data = await apiRequest("/api/login", {
-      employee_id: employeeId,
-      pin: pin
-    });
-
-    if (!data.success) throw new Error(data.message || "Login failed.");
-
-    const token = data.token || data.session_token;
-    if (!token) throw new Error("Login succeeded but the server did not return a session token.");
-
-    sessionToken = token;
-    employeeDetails = data.employee || {};
-    sessionStorage.setItem(SESSION_KEY, sessionToken);
-
-    document.getElementById("loginForm").reset();
-    showAuthenticatedScreen(employeeDetails);
-  } catch (error) {
-    showLoginMessage(error.message || "Unable to log in.");
-  } finally {
-    button.disabled = false;
-    button.textContent = "Login";
-  }
-});
-
-// RESTORE SESSION
-async function restoreSession() {
-  const savedToken = sessionStorage.getItem(SESSION_KEY);
-  if (!savedToken) return;
-
-  try {
-    const data = await apiRequest("/api/validate", { token: savedToken });
-    if (data.success) {
-      sessionToken = savedToken;
-      showAuthenticatedScreen(data.employee || {});
-    } else {
-      clearSession();
-    }
-  } catch (error) {
-    clearSession();
-    showLoginMessage("Your session could not be validated. Please log in again.");
-  }
-}
-
-// LOGOUT
-async function logout() {
-  if (scanning) await stopScanner();
-
-  if (sessionToken) {
-    try {
-      await apiRequest("/api/logout", { token: sessionToken });
-    } catch (error) {
-      console.error("Logout request failed.");
-    }
-  }
-
-  document.getElementById("resultCard").classList.add("hidden");
-  document.getElementById("result").innerHTML = "";
-  document.getElementById("requestTransferPanel").style.display = "none";
-
-  lookupInProgress = false;
-  clearSession();
-  showLoginMessage("You have been logged out.", false);
-}
-
-// ==========================================
-// QR SCANNER
-// ==========================================
+/* =========================================================
+   QR SCANNER
+========================================================= */
 
 async function startScanner() {
-  if (!sessionToken) {
-    clearSession();
-    return;
-  }
-  if (scanning || lookupInProgress) return;
-
-  if (typeof Html5Qrcode === "undefined") {
-    setStatus("Scanner library failed to load.");
-    return;
-  }
-
   try {
-    scanner = new Html5Qrcode("reader");
-    setStatus("Requesting camera permission...");
+    if (!window.Html5Qrcode) {
+      throw new Error("QR scanner library could not be loaded.");
+    }
 
-    await scanner.start(
-      { facingMode: "environment" },
-      { fps: 10, qrbox: { width: 240, height: 240 } },
-      onScanSuccess,
-      function() {}
+    if (!html5QrCode) {
+      html5QrCode = new Html5Qrcode("reader");
+    }
+
+    const cameras = await Html5Qrcode.getCameras();
+
+    if (!cameras || cameras.length === 0) {
+      throw new Error("No camera was found.");
+    }
+
+    const cameraId = cameras[0].id;
+
+    await html5QrCode.start(
+      cameraId,
+      {
+        fps: 10,
+        qrbox: { width: 250, height: 250 }
+      },
+      async decodedText => {
+        stopScanner();
+        $("manualQr").value = decodedText;
+        await lookupInventory(decodedText);
+      },
+      () => {}
     );
 
-    scanning = true;
-    document.getElementById("startButton").classList.add("hidden");
-    document.getElementById("stopButton").classList.remove("hidden");
-    setStatus("Camera active. Point it at an inventory QR code.");
+    showMessage("scannerMessage", "Scanner started.", "success");
   } catch (error) {
-    scanning = false;
-    setStatus("Camera error: " + (error.message || error));
+    showMessage("scannerMessage", error.message, "error");
   }
 }
 
 async function stopScanner() {
-  if (!scanner || !scanning) return;
+  if (!html5QrCode) return;
 
   try {
-    await scanner.stop();
-    scanner.clear();
+    const state = html5QrCode.getState();
+
+    if (state === 2) {
+      await html5QrCode.stop();
+    }
   } catch (error) {
-    console.log(error);
+    console.warn("Scanner stop:", error.message);
+  }
+}
+
+async function lookupManual() {
+  const value = $("manualQr").value.trim();
+
+  if (!value) {
+    showMessage("scannerMessage", "Enter an inventory QR or serial number.", "error");
+    return;
   }
 
-  scanning = false;
-  document.getElementById("startButton").classList.remove("hidden");
-  document.getElementById("stopButton").classList.add("hidden");
+  await lookupInventory(value);
 }
 
-async function onScanSuccess(decodedText) {
-  if (lookupInProgress || !sessionToken) return;
-  lookupInProgress = true;
-  setStatus("QR detected. Looking up inventory...");
-  await stopScanner();
-  await lookupInventory(decodedText);
-}
+async function lookupInventory(qrValue) {
+  showMessage("scannerMessage", "Searching inventory...", "info");
 
-// ==========================================
-// INVENTORY LOOKUP
-// ==========================================
-
-async function lookupInventory(qrCodeId) {
   try {
-    const data = await apiRequest("/api/lookup", {
-      token: sessionToken,
-      qr: qrCodeId
+    const result = await transferApi("/api/lookup", {
+      qr_code: qrValue,
+      inventory_id: qrValue,
+      serial_number: qrValue
     });
 
-    if (data.success) {
-      displayInventory(data);
-      setStatus("Inventory record retrieved successfully.");
-    } else {
-      currentInventory = null;
-      document.getElementById("requestTransferPanel").style.display = "none";
-      document.getElementById("result").innerHTML =
-        '<div class="error">' + escapeHtml(data.message || "Inventory not found.") + '</div>';
-      document.getElementById("resultCard").classList.remove("hidden");
-      setStatus("Inventory lookup failed.");
-    }
-  } catch (error) {
-    currentInventory = null;
-    document.getElementById("requestTransferPanel").style.display = "none";
-    document.getElementById("result").innerHTML =
-      '<div class="error">' + escapeHtml(error.message || "Backend connection failed.") + '</div>';
-    document.getElementById("resultCard").classList.remove("hidden");
-    setStatus("Inventory lookup failed.");
+    const data = getResponseData(result);
 
-    if (
-      String(error.message || "").toLowerCase().includes("session") ||
-      String(error.message || "").toLowerCase().includes("unauthorized")
-    ) {
-      clearSession();
-      showLoginMessage("Your session expired. Please log in again.");
+    const inventory =
+      data.inventory ||
+      result.inventory ||
+      data;
+
+    if (!inventory || typeof inventory !== "object") {
+      throw new Error("Inventory details were not returned.");
     }
-  } finally {
-    lookupInProgress = false;
+
+    displayInventory(inventory);
+    showMessage("scannerMessage", "Inventory found.", "success");
+  } catch (error) {
+    $("resultCard").classList.add("hidden");
+    currentInventory = null;
+    showMessage("scannerMessage", error.message, "error");
   }
 }
 
-async function clearResult() {
-  document.getElementById("resultCard").classList.add("hidden");
-  document.getElementById("result").innerHTML = "";
-  document.getElementById("requestTransferPanel").style.display = "none";
-  document.getElementById("requestTransferForm").reset();
-  document.getElementById("requestTransferMessage").textContent = "";
-  currentInventory = null;
-  lookupInProgress = false;
-  await startScanner();
+/* =========================================================
+   DISPLAY INVENTORY
+========================================================= */
+
+function displayInventory(inventory) {
+  currentInventory = inventory;
+
+  $("resultCard").classList.remove("hidden");
+
+  const fields = [
+    ["Inventory ID", inventory.inventory_id],
+    ["Product ID", inventory.product_id],
+    ["Company / Brand", inventory.brand],
+    ["Model", inventory.model],
+    ["Model Number", inventory.model_number],
+    ["Serial Number", inventory.serial_number],
+    ["Warehouse", inventory.warehouse_id],
+    ["Location", inventory.location_id],
+    ["Status", inventory.status]
+  ];
+
+  $("inventoryDetails").innerHTML = fields.map(([label, value]) => `
+    <div class="detail">
+      <span>${escapeHTML(label)}</span>
+      <strong>${escapeHTML(value || "—")}</strong>
+    </div>
+  `).join("");
+
+  const status = String(inventory.status || "").toUpperCase();
+
+  $("sellItemPanel").classList.toggle("hidden", status !== "AVAILABLE");
+  $("requestTransferPanel").classList.toggle("hidden", status !== "AVAILABLE");
+
+  $("saleForm").reset();
+  showMessage("saleMessage", "");
+  showMessage("inventoryMessage", "");
 }
 
-// ==========================================
-// REGISTER NEW INVENTORY
-// ==========================================
+/* =========================================================
+   SALES MANAGEMENT
+========================================================= */
 
-document.getElementById("registerForm").addEventListener("submit", async function(event) {
+async function submitSale(event) {
   event.preventDefault();
 
-  const button = document.getElementById("registerButton");
-  const message = document.getElementById("registerMessage");
-
-  if (!sessionToken) {
-    message.className = "error";
-    message.textContent = "Your session has expired. Please log in again.";
-    clearSession();
+  if (!currentInventory?.inventory_id) {
+    showMessage("saleMessage", "Scan an inventory item first.", "error");
     return;
   }
 
-  const quantity = Number(document.getElementById("regQuantity").value);
-  const serialNumbers = document.getElementById("regSerialNumbers").value
-    .split(/\r?\n/).map(value => value.trim()).filter(Boolean);
-
-  if (!Number.isInteger(quantity) || quantity < 1 || quantity > 500) {
-    message.className = "error";
-    message.textContent = "Quantity must be between 1 and 500.";
+  if (String(currentInventory.status).toUpperCase() !== "AVAILABLE") {
+    showMessage("saleMessage", "Only available inventory can be sold.", "error");
     return;
   }
 
-  if (serialNumbers.length > quantity) {
-    message.className = "error";
-    message.textContent = "You entered more serial numbers than the quantity.";
+  const button = $("submitSaleButton");
+
+  const saleData = {
+    customer_name: $("saleCustomer").value.trim(),
+    customer_phone: $("salePhone").value.trim(),
+    selling_price: $("salePrice").value.trim(),
+    remarks: $("saleRemarks").value.trim()
+  };
+
+  if (saleData.selling_price !== "") {
+    const price = Number(saleData.selling_price);
+
+    if (!Number.isFinite(price) || price < 0) {
+      showMessage("saleMessage", "Enter a valid selling price.", "error");
+      return;
+    }
+
+    saleData.selling_price = price;
+  }
+
+  button.disabled = true;
+  button.textContent = "Recording Sale...";
+
+  showMessage("saleMessage", "Processing sale...", "info");
+
+  try {
+    const result = await transferApi("/api/mark-sold", {
+      inventory_id: currentInventory.inventory_id,
+      data: saleData
+    });
+
+    const sale = getResponseData(result);
+
+    currentInventory.status = "SOLD";
+
+    $("sellItemPanel").classList.add("hidden");
+    $("requestTransferPanel").classList.add("hidden");
+
+    displayInventory(currentInventory);
+
+    showMessage(
+      "inventoryMessage",
+      "Sale recorded successfully. Sale ID: " +
+        (sale.sale_id || result.sale_id || "Recorded"),
+      "success"
+    );
+
+    showMessage("saleMessage", "Sale completed successfully.", "success");
+
+    await loadStockSummary();
+
+    if (isPrivileged()) {
+      await loadSalesHistory();
+    }
+  } catch (error) {
+    showMessage("saleMessage", error.message, "error");
+  } finally {
+    button.disabled = false;
+    button.textContent = "Confirm Sale";
+  }
+}
+
+/* =========================================================
+   SALES HISTORY - ADMIN / OWNER
+========================================================= */
+
+async function loadSalesHistory() {
+  if (!isPrivileged()) return;
+
+  showMessage("salesMessage", "Loading sales history...", "info");
+
+  try {
+    const result = await transferApi("/api/sales", {
+      limit: 500
+    });
+
+    const data = getResponseData(result);
+    const sales = Array.isArray(data) ? data : [];
+
+    if (!sales.length) {
+      $("salesBody").innerHTML =
+        '<tr><td colspan="9">No sales recorded yet.</td></tr>';
+
+      showMessage("salesMessage", "");
+      return;
+    }
+
+    $("salesBody").innerHTML = sales.map(sale => `
+      <tr>
+        <td>${escapeHTML(sale.sale_id)}</td>
+        <td>${escapeHTML(sale.brand)}</td>
+        <td>${escapeHTML(sale.model || sale.model_number)}</td>
+        <td>${escapeHTML(sale.customer_name)}</td>
+        <td>${escapeHTML(sale.customer_phone)}</td>
+        <td>${escapeHTML(formatCurrency(sale.selling_price))}</td>
+        <td>${escapeHTML(sale.sold_by)}</td>
+        <td>${escapeHTML(formatDate(sale.sold_at))}</td>
+        <td>${escapeHTML(sale.warehouse_id)}</td>
+      </tr>
+    `).join("");
+
+    showMessage("salesMessage", `${sales.length} sales record(s) loaded.`, "success");
+  } catch (error) {
+    showMessage("salesMessage", error.message, "error");
+  }
+}
+
+/* =========================================================
+   STOCK OVERVIEW
+========================================================= */
+
+async function loadStockSummary() {
+  showMessage("stockMessage", "Loading stock summary...", "info");
+
+  try {
+    const result = await transferApi("/api/stock-summary");
+
+    const data = getResponseData(result);
+    const rows = Array.isArray(data) ? data : [];
+
+    if (!rows.length) {
+      $("companyStock").innerHTML =
+        '<p class="muted">No stock records found.</p>';
+
+      $("modelStockBody").innerHTML =
+        '<tr><td colspan="6">No stock records found.</td></tr>';
+
+      showMessage("stockMessage", "No stock data found.", "info");
+      return;
+    }
+
+    // Aggregate model rows into company-wise totals.
+    const companies = {};
+
+    rows.forEach(item => {
+      const brand = item.brand || "Unspecified";
+
+      if (!companies[brand]) {
+        companies[brand] = {
+          available: 0,
+          sold: 0,
+          total: 0
+        };
+      }
+
+      companies[brand].available += Number(item.available_units || 0);
+      companies[brand].sold += Number(item.sold_units || 0);
+      companies[brand].total += Number(
+        item.total_units ??
+        (
+          Number(item.available_units || 0) +
+          Number(item.sold_units || 0) +
+          Number(item.in_transit_units || 0) +
+          Number(item.damaged_units || 0) +
+          Number(item.missing_units || 0)
+        )
+      );
+    });
+
+    $("companyStock").innerHTML = Object.entries(companies).map(([brand, values]) => `
+      <div class="stat">
+        <span>${escapeHTML(brand)}</span>
+        <strong>${values.available}</strong>
+        <span>Available units</span>
+        <p class="muted">Total tracked: ${values.total} · Sold: ${values.sold}</p>
+      </div>
+    `).join("");
+
+    // Each product model remains an individual row.
+    $("modelStockBody").innerHTML = rows.map(item => `
+      <tr>
+        <td>${escapeHTML(item.brand || "—")}</td>
+        <td>${escapeHTML(item.model || "—")}</td>
+        <td>${escapeHTML(item.model_number || "—")}</td>
+        <td><strong>${Number(item.available_units || 0)}</strong></td>
+        <td>${Number(item.sold_units || 0)}</td>
+        <td>${Number(item.in_transit_units || 0)}</td>
+      </tr>
+    `).join("");
+
+    showMessage("stockMessage", "Stock summary updated.", "success");
+  } catch (error) {
+    showMessage("stockMessage", error.message, "error");
+  }
+}
+
+/* =========================================================
+   REGISTER NEW INVENTORY
+========================================================= */
+
+async function registerProduct(event) {
+  event.preventDefault();
+
+  const payload = {
+    product_id: $("regProductId").value.trim(),
+    serial_number: $("regSerial").value.trim(),
+    warehouse_id: $("regWarehouse").value.trim(),
+    location_id: $("regLocation").value.trim()
+  };
+
+  showMessage("registerMessage", "Registering inventory...", "info");
+
+  try {
+    const result = await transferApi("/api/register-product", payload);
+
+    const data = getResponseData(result);
+
+    showMessage(
+      "registerMessage",
+      data.message || result.message || "Inventory registered successfully.",
+      "success"
+    );
+
+    $("registerForm").reset();
+    await loadStockSummary();
+  } catch (error) {
+    showMessage("registerMessage", error.message, "error");
+  }
+}
+
+/* =========================================================
+   TRANSFER REQUEST
+========================================================= */
+
+async function requestTransfer() {
+  if (!currentInventory?.inventory_id) {
+    showMessage("transferRequestMessage", "Scan an inventory item first.", "error");
     return;
   }
 
   const payload = {
-    token: sessionToken,
-    data: {
-      category: document.getElementById("regCategory").value.trim(),
-      brand: document.getElementById("regBrand").value.trim(),
-      model: document.getElementById("regModel").value.trim(),
-      model_number: document.getElementById("regModelNumber").value.trim(),
-      description: document.getElementById("regDescription").value.trim(),
-      quantity: quantity,
-      serial_numbers: serialNumbers,
-      warehouse_id: document.getElementById("regWarehouse").value.trim(),
-      location_id: document.getElementById("regLocation").value.trim(),
-      purchase_date: document.getElementById("regPurchaseDate").value,
-      cost_price: Number(document.getElementById("regCostPrice").value || 0),
-      selling_price: Number(document.getElementById("regSellingPrice").value || 0),
-      minimum_stock: Number(document.getElementById("regMinimumStock").value || 0),
-      reorder_level: Number(document.getElementById("regReorderLevel").value || 0)
-    }
+    inventory_id: currentInventory.inventory_id,
+    to_warehouse_id: $("transferWarehouse").value.trim(),
+    to_location_id: $("transferLocation").value.trim(),
+    remarks: $("transferRemarks").value.trim()
   };
 
-  button.disabled = true;
-  button.textContent = "Registering...";
-  message.className = "";
-  message.textContent = "Registering inventory. Please wait...";
-
-  try {
-    const result = await apiRequest("/api/register-product", payload);
-    if (!result.success) throw new Error(result.message || "Inventory registration failed.");
-
-    const units = result.inventory_units || [];
-    let output = `
-      <div class="success">
-        <strong>Inventory registered successfully!</strong><br><br>
-        Product ID: ${escapeHtml(result.product_id)}<br>
-        Units created: ${escapeHtml(result.quantity_created)}
-      </div>
-    `;
-
-    if (units.length) {
-      output += '<div class="detail-section"><div class="detail-heading">Generated Inventory IDs</div>';
-      units.forEach(function(unit, index) {
-        output += `<div class="detail-row"><span class="detail-label">Unit ${index + 1}</span><span class="detail-value">${escapeHtml(unit.inventory_id)}</span></div>`;
-      });
-      output += '</div>';
-    }
-
-    if (result.qr_labels && result.qr_labels.document_url) {
-      output += `
-        <div class="success">
-          <strong>QR labels generated successfully!</strong><br><br>
-          <a href="${escapeHtml(result.qr_labels.document_url)}" target="_blank" rel="noopener noreferrer" style="color:#166534;font-weight:bold;">Open / Print QR Labels</a>
-        </div>
-      `;
-    } else if (result.qr_label_error) {
-      output += `<div class="error">Inventory was registered, but QR label generation failed: ${escapeHtml(result.qr_label_error)}</div>`;
-    }
-
-    message.className = "";
-    message.innerHTML = output;
-
-    document.getElementById("registerForm").reset();
-    document.getElementById("regQuantity").value = 1;
-    document.getElementById("regMinimumStock").value = 0;
-    document.getElementById("regReorderLevel").value = 5;
-    setStatus("New inventory registered successfully.");
-  } catch (error) {
-    message.className = "error";
-    message.textContent = error.message || "Unable to register inventory.";
-
-    if (
-      String(error.message || "").toLowerCase().includes("session") ||
-      String(error.message || "").toLowerCase().includes("unauthorized")
-    ) {
-      clearSession();
-      showLoginMessage("Your session expired. Please log in again.");
-    }
-  } finally {
-    button.disabled = false;
-    button.textContent = "Register Inventory";
-  }
-});
-
-// ==========================================
-// REQUEST WAREHOUSE TRANSFER
-// ==========================================
-
-document.getElementById("requestTransferForm").addEventListener("submit", async function(event) {
-  event.preventDefault();
-
-  const message = document.getElementById("requestTransferMessage");
-  const button = document.getElementById("requestTransferButton");
-
-  if (!sessionToken || !currentInventory || !currentInventory.inventory_id) {
-    message.className = "error";
-    message.textContent = "Please log in and scan an inventory item first.";
+  if (!payload.to_warehouse_id) {
+    showMessage("transferRequestMessage", "Enter the destination warehouse ID.", "error");
     return;
   }
 
-  const toWarehouse = document.getElementById("toWarehouse").value.trim();
-  const toLocation = document.getElementById("toLocation").value.trim();
-  const remarks = document.getElementById("transferRemarks").value.trim();
-
-  if (!toWarehouse) {
-    message.className = "error";
-    message.textContent = "Please enter the destination warehouse.";
-    return;
-  }
-
-  button.disabled = true;
-  button.textContent = "Submitting...";
-  message.className = "";
-  message.textContent = "Submitting transfer request...";
+  showMessage("transferRequestMessage", "Submitting transfer request...", "info");
 
   try {
-    const result = await transferApi("/api/request-transfer", {
-      inventory_ids: [currentInventory.inventory_id],
-      to_warehouse_id: toWarehouse,
-      to_location_id: toLocation,
-      remarks: remarks
-    });
+    const result = await transferApi("/api/request-transfer", payload);
 
-    if (!result.success) throw new Error(result.message || "Transfer request failed.");
+    showMessage(
+      "transferRequestMessage",
+      result.message || "Transfer request submitted.",
+      "success"
+    );
 
-    message.className = "success";
-    message.textContent = "Transfer request submitted successfully!";
-    document.getElementById("requestTransferForm").reset();
     await refreshTransfers();
   } catch (error) {
-    message.className = "error";
-    message.textContent = error.message || "Unable to submit transfer request.";
-  } finally {
-    button.disabled = false;
-    button.textContent = "Request Transfer";
+    showMessage("transferRequestMessage", error.message, "error");
   }
-});
+}
 
-document.getElementById("refreshTransfersButton").addEventListener("click", refreshTransfers);
+/* =========================================================
+   TRANSFER MANAGEMENT
+========================================================= */
 
-// ==========================================
-// STOCK AUDIT SUBMISSION
-// ==========================================
-
-document.getElementById("stockAuditForm").addEventListener("submit", async function(event) {
-  event.preventDefault();
-
-  const message = document.getElementById("stockAuditMessage");
-  const button = document.getElementById("stockAuditButton");
-
-  if (!sessionToken || !currentInventory || !currentInventory.inventory_id) {
-    message.className = "error";
-    message.textContent = "Please log in and scan an inventory item first.";
-    return;
-  }
-
-  const physicalStatus = document.getElementById("physicalStatus").value;
-  const remarks = document.getElementById("auditRemarks").value.trim();
-
-  if (!physicalStatus) {
-    message.className = "error";
-    message.textContent = "Please select a physical verification status.";
-    return;
-  }
-
-  button.disabled = true;
-  button.textContent = "Submitting Audit...";
-  message.className = "";
-  message.textContent = "Recording stock audit...";
+async function refreshTransfers() {
+  if (!sessionToken) return;
 
   try {
-    const result = await transferApi("/api/stock-count", {
-      inventory_id: currentInventory.inventory_id,
-      physical_status: physicalStatus,
-      remarks: remarks
+    const result = await transferApi("/api/transfers");
+    const data = getResponseData(result);
+    const transfers = Array.isArray(data) ? data : [];
+
+    if (!transfers.length) {
+      $("transfersBody").innerHTML =
+        '<tr><td colspan="6">No transfers found.</td></tr>';
+      return;
+    }
+
+    $("transfersBody").innerHTML = transfers.map(transfer => {
+      const status = String(transfer.status || "").toUpperCase();
+
+      let actions = "";
+
+      if (isPrivileged() && status === "REQUESTED") {
+        actions += `
+          <button onclick="approveTransfer('${escapeHTML(transfer.transfer_id)}')">
+            Approve
+          </button>
+          <button class="danger" onclick="cancelTransfer('${escapeHTML(transfer.transfer_id)}')">
+            Cancel
+          </button>`;
+      }
+
+      if (status === "APPROVED") {
+        actions += `
+          <button onclick="dispatchTransfer('${escapeHTML(transfer.transfer_id)}')">
+            Dispatch
+          </button>`;
+      }
+
+      if (status === "IN_TRANSIT") {
+        actions += `
+          <button class="success" onclick="receiveTransfer('${escapeHTML(transfer.transfer_id)}')">
+            Receive
+          </button>`;
+      }
+
+      return `
+        <tr>
+          <td>${escapeHTML(transfer.transfer_id)}</td>
+          <td>${escapeHTML(transfer.inventory_id)}</td>
+          <td>${escapeHTML(transfer.from_warehouse_id || transfer.source_warehouse_id)}</td>
+          <td>${escapeHTML(transfer.to_warehouse_id || transfer.destination_warehouse_id)}</td>
+          <td><span class="status">${escapeHTML(status)}</span></td>
+          <td>${actions || "—"}</td>
+        </tr>`;
+    }).join("");
+  } catch (error) {
+    showMessage("transferMessage", error.message, "error");
+  }
+}
+
+async function runTransferAction(endpoint, transferId, message) {
+  try {
+    await transferApi(endpoint, {
+      transfer_id: transferId
     });
 
-    if (!result.success) throw new Error(result.message || "Stock audit failed.");
-
-    message.className = result.discrepancy ? "error" : "success";
-    message.textContent = result.discrepancy
-      ? "Audit recorded. DISCREPANCY DETECTED! An alert has been created for Admin. Count ID: " + result.count_id
-      : "Stock audit recorded successfully. No discrepancy detected. Count ID: " + result.count_id;
-
-    document.getElementById("stockAuditForm").reset();
+    showMessage("transferMessage", message, "success");
+    await refreshTransfers();
+    await loadStockSummary();
   } catch (error) {
-    message.className = "error";
-    message.textContent = error.message || "Unable to record stock audit.";
-  } finally {
-    button.disabled = false;
-    button.textContent = "Submit Stock Audit";
+    showMessage("transferMessage", error.message, "error");
   }
+}
+
+function approveTransfer(id) {
+  runTransferAction("/api/approve-transfer", id, "Transfer approved.");
+}
+
+function dispatchTransfer(id) {
+  runTransferAction("/api/dispatch-transfer", id, "Transfer dispatched.");
+}
+
+function receiveTransfer(id) {
+  runTransferAction("/api/receive-transfer", id, "Transfer received.");
+}
+
+function cancelTransfer(id) {
+  if (!confirm("Are you sure you want to cancel this transfer?")) return;
+
+  runTransferAction("/api/cancel-transfer", id, "Transfer cancelled.");
+}
+
+/* =========================================================
+   PHYSICAL STOCK AUDIT
+========================================================= */
+
+async function submitStockAudit() {
+  if (!currentInventory?.inventory_id) {
+    showMessage("auditMessage", "Scan an inventory item first.", "error");
+    return;
+  }
+
+  const payload = {
+    inventory_id: currentInventory.inventory_id,
+    counted_status: $("auditStatus").value,
+    physical_status: $("auditStatus").value,
+    remarks: $("auditRemarks").value.trim()
+  };
+
+  showMessage("auditMessage", "Submitting stock audit...", "info");
+
+  try {
+    const result = await transferApi("/api/stock-count", payload);
+
+    showMessage(
+      "auditMessage",
+      result.message || "Stock audit submitted successfully.",
+      "success"
+    );
+
+    await loadStockSummary();
+  } catch (error) {
+    showMessage("auditMessage", error.message, "error");
+  }
+}
+
+/* =========================================================
+   ALERTS MANAGEMENT
+========================================================= */
+
+async function refreshAlerts() {
+  if (!sessionToken) return;
+
+  try {
+    const result = await transferApi("/api/alerts");
+    const data = getResponseData(result);
+    const alerts = Array.isArray(data) ? data : [];
+
+    if (!alerts.length) {
+      $("alertsBody").innerHTML =
+        '<tr><td colspan="5">No alerts found.</td></tr>';
+      return;
+    }
+
+    $("alertsBody").innerHTML = alerts.map(alert => {
+      const id = alert.alert_id || alert.id;
+
+      const action = String(alert.status || "").toUpperCase() !== "RESOLVED"
+        ? `<button class="success" onclick="resolveAlert('${escapeHTML(id)}')">Resolve</button>`
+        : "—";
+
+      return `
+        <tr>
+          <td>${escapeHTML(id)}</td>
+          <td>${escapeHTML(alert.alert_type || alert.type)}</td>
+          <td>${escapeHTML(alert.message || alert.description)}</td>
+          <td>${escapeHTML(alert.status)}</td>
+          <td>${action}</td>
+        </tr>`;
+    }).join("");
+  } catch (error) {
+    showMessage("alertsMessage", error.message, "error");
+  }
+}
+
+async function resolveAlert(alertId) {
+  try {
+    await transferApi("/api/resolve-alert", {
+      alert_id: alertId
+    });
+
+    showMessage("alertsMessage", "Alert resolved.", "success");
+    await refreshAlerts();
+  } catch (error) {
+    showMessage("alertsMessage", error.message, "error");
+  }
+}
+
+/* =========================================================
+   ADMIN DASHBOARD
+========================================================= */
+
+async function refreshDashboard() {
+  if (!isPrivileged()) return;
+
+  showMessage("dashboardMessage", "Loading dashboard...", "info");
+
+  try {
+    const result = await transferApi("/api/dashboard");
+    const data = getResponseData(result);
+
+    const stats = [
+      ["Total Inventory", data.total_inventory ?? data.total_units],
+      ["Available", data.available_units ?? data.available],
+      ["Sold", data.sold_units ?? data.sold],
+      ["In Transit", data.in_transit_units ?? data.in_transit],
+      ["Damaged", data.damaged_units ?? data.damaged],
+      ["Missing", data.missing_units ?? data.missing]
+    ];
+
+    $("dashboardStats").innerHTML = stats.map(([label, value]) => `
+      <div class="stat">
+        <span>${escapeHTML(label)}</span>
+        <strong>${Number(value || 0)}</strong>
+      </div>
+    `).join("");
+
+    showMessage("dashboardMessage", "");
+  } catch (error) {
+    showMessage("dashboardMessage", error.message, "error");
+  }
+}
+
+/* =========================================================
+   REPORTS & CSV EXPORT
+========================================================= */
+
+async function loadSmartStockReport() {
+  if (!isPrivileged()) return;
+
+  showMessage("reportsMessage", "Loading report...", "info");
+
+  try {
+    const result = await transferApi("/api/reports");
+    const data = getResponseData(result);
+
+    const type = $("reportType").value;
+
+    const possibleRows = {
+      inventory: data.inventory,
+      transfers: data.transfers,
+      stock_counts: data.stock_counts,
+      movements: data.movements || data.movement_log
+    };
+
+    let rows = possibleRows[type];
+
+    if (!Array.isArray(rows)) rows = [];
+
+    const from = $("reportFrom").value;
+    const to = $("reportTo").value;
+
+    rows = rows.filter(row => {
+      const dateValue = getReportDate(row, type);
+      if (!dateValue) return true;
+
+      const date = new Date(dateValue);
+      if (Number.isNaN(date.getTime())) return true;
+
+      if (from && date < new Date(from + "T00:00:00")) return false;
+      if (to && date > new Date(to + "T23:59:59")) return false;
+
+      return true;
+    });
+
+    reportRows = rows;
+
+    if (!rows.length) {
+      reportHeaders = [];
+      $("reportHead").innerHTML = "";
+      $("reportBody").innerHTML =
+        '<tr><td>No report records found.</td></tr>';
+
+      showMessage("reportsMessage", "No matching records found.", "info");
+      return;
+    }
+
+    reportHeaders = Object.keys(rows[0]);
+
+    $("reportHead").innerHTML = `
+      <tr>${reportHeaders.map(key => `<th>${escapeHTML(key)}</th>`).join("")}</tr>`;
+
+    $("reportBody").innerHTML = rows.map(row => `
+      <tr>${reportHeaders.map(key =>
+        `<td>${escapeHTML(row[key])}</td>`
+      ).join("")}</tr>
+    `).join("");
+
+    showMessage("reportsMessage", `${rows.length} report record(s) loaded.`, "success");
+  } catch (error) {
+    showMessage("reportsMessage", error.message, "error");
+  }
+}
+
+function getReportDate(row, type) {
+  if (type === "inventory") {
+    return row.created_at || row.registered_at;
+  }
+
+  if (type === "transfers") {
+    return row.requested_at || row.created_at;
+  }
+
+  if (type === "stock_counts") {
+    return row.counted_at || row.created_at;
+  }
+
+  return row.created_at || row.timestamp || row.moved_at;
+}
+
+function exportSmartStockReport() {
+  if (!reportRows.length || !reportHeaders.length) {
+    showMessage("reportsMessage", "Load a report before exporting.", "error");
+    return;
+  }
+
+  const csvCell = value => {
+    let text = String(value ?? "");
+
+    if (/^[=+\-@\t\r]/.test(text)) {
+      text = "'" + text;
+    }
+
+    return '"' + text.replace(/"/g, '""') + '"';
+  };
+
+  const lines = [
+    reportHeaders.map(csvCell).join(","),
+    ...reportRows.map(row =>
+      reportHeaders.map(key => csvCell(row[key])).join(",")
+    )
+  ];
+
+  const blob = new Blob(
+    ["\uFEFF" + lines.join("\r\n")],
+    { type: "text/csv;charset=utf-8;" }
+  );
+
+  const url = URL.createObjectURL(blob);
+  const link = document.createElement("a");
+
+  link.href = url;
+  link.download = "SmartStock_" + $("reportType").value + "_Report.csv";
+
+  document.body.appendChild(link);
+  link.click();
+  link.remove();
+
+  URL.revokeObjectURL(url);
+}
+
+/* =========================================================
+   EMPLOYEE MANAGEMENT
+========================================================= */
+
+async function loadEmployees() {
+  if (!isPrivileged()) return;
+
+  try {
+    const result = await transferApi("/api/employees");
+    const data = getResponseData(result);
+    const employees = Array.isArray(data) ? data : [];
+
+    if (!employees.length) {
+      $("employeesBody").innerHTML =
+        '<tr><td colspan="6">No employees found.</td></tr>';
+      return;
+    }
+
+    $("employeesBody").innerHTML = employees.map(employee => {
+      const id = employee.employee_id;
+      const active = String(employee.status || "").toUpperCase() === "ACTIVE";
+
+      return `
+        <tr>
+          <td>${escapeHTML(id)}</td>
+          <td>${escapeHTML(employee.employee_name || employee.name)}</td>
+          <td>${escapeHTML(employee.role)}</td>
+          <td>${escapeHTML(employee.status)}</td>
+          <td>${escapeHTML(employee.warehouse_id)}</td>
+          <td>
+            <button class="secondary"
+              onclick="changeEmployeeStatus('${escapeHTML(id)}','${active ? "INACTIVE" : "ACTIVE"}')">
+              ${active ? "Deactivate" : "Activate"}
+            </button>
+            <button class="warning"
+              onclick="resetEmployeePin('${escapeHTML(id)}')">
+              Reset PIN
+            </button>
+          </td>
+        </tr>`;
+    }).join("");
+  } catch (error) {
+    showMessage("employeesMessage", error.message, "error");
+  }
+}
+
+async function createEmployee(event) {
+  event.preventDefault();
+
+  if (!isPrivileged()) return;
+
+  const payload = {
+    employee_id: $("newEmployeeId").value.trim(),
+    employee_name: $("newEmployeeName").value.trim(),
+    pin: $("newEmployeePin").value.trim(),
+    role: $("newEmployeeRole").value,
+    warehouse_id: $("newEmployeeWarehouse").value.trim()
+  };
+
+  if (!/^\d{6}$/.test(payload.pin)) {
+    showMessage("employeeCreateMessage", "PIN must contain exactly 6 digits.", "error");
+    return;
+  }
+
+  showMessage("employeeCreateMessage", "Creating employee...", "info");
+
+  try {
+    const result = await transferApi("/api/create-employee", payload);
+
+    showMessage(
+      "employeeCreateMessage",
+      result.message || "Employee created successfully.",
+      "success"
+    );
+
+    $("employeeForm").reset();
+    await loadEmployees();
+  } catch (error) {
+    showMessage("employeeCreateMessage", error.message, "error");
+  }
+}
+
+async function changeEmployeeStatus(employeeId, status) {
+  if (!confirm(`Change ${employeeId} status to ${status}?`)) return;
+
+  try {
+    await transferApi("/api/set-employee-status", {
+      employee_id: employeeId,
+      status: status
+    });
+
+    showMessage("employeesMessage", "Employee status updated.", "success");
+    await loadEmployees();
+  } catch (error) {
+    showMessage("employeesMessage", error.message, "error");
+  }
+}
+
+async function resetEmployeePin(employeeId) {
+  const newPin = prompt("Enter a new 6-digit PIN for " + employeeId);
+
+  if (newPin === null) return;
+
+  if (!/^\d{6}$/.test(newPin)) {
+    showMessage("employeesMessage", "PIN must contain exactly 6 digits.", "error");
+    return;
+  }
+
+  try {
+    await transferApi("/api/set-employee-pin", {
+      employee_id: employeeId,
+      pin: newPin,
+      new_pin: newPin
+    });
+
+    showMessage("employeesMessage", "Employee PIN updated.", "success");
+  } catch (error) {
+    showMessage("employeesMessage", error.message, "error");
+  }
+}
+
+/* =========================================================
+   INITIALIZE
+========================================================= */
+
+document.addEventListener("DOMContentLoaded", function() {
+  restoreSession();
 });
 
-// Validate saved session after page functions and event handlers are ready.
-restoreSession();
 </script>
 </body>
+</html>
+
 </html>
