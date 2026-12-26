@@ -156,7 +156,12 @@ tr:hover td{background:#fafcff}
   padding:12px;
   border-radius:8px;
 }
-.detail span{display:block;color:var(--muted);font-size:11px;margin-bottom:5px}
+.detail span{
+  display:block;
+  color:var(--muted);
+  font-size:11px;
+  margin-bottom:5px
+}
 .detail strong{font-size:14px;overflow-wrap:anywhere}
 footer{text-align:center;color:var(--muted);font-size:12px;padding:25px}
 hr{border:0;border-top:1px solid var(--border);margin:18px 0}
@@ -189,17 +194,24 @@ hr{border:0;border-top:1px solid var(--border);margin:18px 0}
 <section class="card" id="loginCard">
   <h2>Employee Login</h2>
   <p class="muted" style="text-align:center">Sign in to access SmartStock</p>
+
   <label for="employeeId">Employee ID</label>
-  <input id="employeeId" autocomplete="username" placeholder="Enter employee ID">
+  <input id="employeeId" autocomplete="username"
+         placeholder="Enter employee ID">
+
   <label for="employeePin">6-Digit PIN</label>
-  <input id="employeePin" type="password" inputmode="numeric" maxlength="6" autocomplete="current-password" placeholder="Enter PIN">
-  <button class="block" style="width:100%" onclick="login()">Login</button>
+  <input id="employeePin" type="password" inputmode="numeric"
+         maxlength="6" autocomplete="current-password"
+         placeholder="Enter PIN">
+
+  <button style="width:100%" onclick="login()">Login</button>
   <div id="loginMessage"></div>
 </section>
 
 <!-- AUTHENTICATED APPLICATION -->
 <div id="appScreen" class="hidden">
 
+  <!-- WELCOME -->
   <section class="card">
     <div class="section-actions">
       <div>
@@ -218,11 +230,14 @@ hr{border:0;border-top:1px solid var(--border);margin:18px 0}
       <span style="flex:1"></span>
       <button onclick="loadStockSummary()">Refresh Stock</button>
     </div>
-    <p class="muted">View available inventory by company and by individual model.</p>
+
+    <p class="muted">
+      View available inventory by company and by individual model.
+    </p>
 
     <h3>Company-wise Available Stock</h3>
     <div id="companyStock" class="stat-grid">
-      <p class="muted">Click Refresh Stock to load data.</p>
+      <p class="muted">Stock data will appear here.</p>
     </div>
 
     <h3>Individual Model-wise Stock</h3>
@@ -239,7 +254,9 @@ hr{border:0;border-top:1px solid var(--border);margin:18px 0}
           </tr>
         </thead>
         <tbody id="modelStockBody">
-          <tr><td colspan="6" class="muted">No stock data loaded.</td></tr>
+          <tr>
+            <td colspan="6" class="muted">No stock data loaded.</td>
+          </tr>
         </tbody>
       </table>
     </div>
@@ -249,17 +266,23 @@ hr{border:0;border-top:1px solid var(--border);margin:18px 0}
   <!-- QR SCANNER -->
   <section class="card">
     <h2>Inventory Scanner</h2>
-    <p class="muted">Scan an inventory QR code to view its details and available actions.</p>
+    <p class="muted">
+      Scan an inventory QR code to view its details and available actions.
+    </p>
+
     <div class="section-actions">
       <button onclick="startScanner()">Start Scanner</button>
       <button class="secondary" onclick="stopScanner()">Stop Scanner</button>
     </div>
+
     <div id="reader"></div>
-    <label for="manualQr">Or enter/scan inventory QR code manually</label>
+
+    <label for="manualQr">Or enter inventory QR code manually</label>
     <div class="grid">
-      <input id="manualQr" placeholder="Enter inventory QR / serial number">
+      <input id="manualQr" placeholder="Enter inventory QR / ID">
       <button onclick="lookupManual()">Search Inventory</button>
     </div>
+
     <div id="scannerMessage"></div>
   </section>
 
@@ -272,25 +295,37 @@ hr{border:0;border-top:1px solid var(--border);margin:18px 0}
     <!-- SALE PANEL -->
     <section class="card hidden" id="sellItemPanel">
       <h2>Sell Inventory</h2>
-      <p class="muted">Record the customer purchase. The inventory unit will be marked as SOLD after successful submission.</p>
+      <p class="muted">
+        Record a customer purchase. The inventory unit will be marked as SOLD
+        after successful submission.
+      </p>
+
       <form id="saleForm" onsubmit="submitSale(event)">
         <div class="grid">
           <div>
             <label for="saleCustomer">Customer Name</label>
             <input id="saleCustomer" placeholder="Customer name">
           </div>
+
           <div>
             <label for="salePhone">Customer Phone</label>
-            <input id="salePhone" type="tel" placeholder="Customer phone number">
+            <input id="salePhone" type="tel"
+                   placeholder="Customer phone number">
           </div>
+
           <div>
-            <label for="salePrice">Selling Price</label>
-            <input id="salePrice" type="number" min="0" step="0.01" placeholder="Enter selling price">
+            <label for="salePrice">Selling Price (₹)</label>
+            <input id="salePrice" type="number" min="0" step="0.01"
+                   placeholder="Enter selling price">
           </div>
         </div>
+
         <label for="saleRemarks">Remarks</label>
         <textarea id="saleRemarks" placeholder="Optional remarks"></textarea>
-        <button type="submit" class="success" id="submitSaleButton">Confirm Sale</button>
+
+        <button type="submit" class="success" id="submitSaleButton">
+          Confirm Sale
+        </button>
       </form>
       <div id="saleMessage"></div>
     </section>
@@ -298,259 +333,426 @@ hr{border:0;border-top:1px solid var(--border);margin:18px 0}
     <!-- TRANSFER AND AUDIT -->
     <section class="card hidden" id="requestTransferPanel">
       <h2>Inventory Actions</h2>
+
       <h3>Request Warehouse Transfer</h3>
+
       <label for="transferWarehouse">Destination Warehouse ID</label>
       <input id="transferWarehouse" placeholder="Enter destination warehouse ID">
+
       <label for="transferLocation">Destination Location ID</label>
       <input id="transferLocation" placeholder="Enter destination location ID">
+
       <label for="transferRemarks">Transfer Remarks</label>
       <textarea id="transferRemarks" placeholder="Optional remarks"></textarea>
+
       <button onclick="requestTransfer()">Request Transfer</button>
       <div id="transferRequestMessage"></div>
 
       <hr>
+
       <h3>Physical Stock Audit</h3>
+
       <label for="auditStatus">Physical Condition</label>
       <select id="auditStatus">
-        <option value="AVAILABLE">Available</option>
+        <option value="PRESENT">Present</option>
         <option value="DAMAGED">Damaged</option>
         <option value="MISSING">Missing</option>
       </select>
+
       <label for="auditRemarks">Audit Remarks</label>
       <textarea id="auditRemarks" placeholder="Enter audit observations"></textarea>
-      <button class="secondary" onclick="submitStockAudit()">Submit Stock Audit</button>
+
+      <button class="secondary" onclick="submitStockAudit()">
+        Submit Stock Audit
+      </button>
       <div id="auditMessage"></div>
     </section>
   </section>
 
-  <!-- REGISTER INVENTORY -->
-  <section class="card" id="registerCard">
-    <h2>Register New Inventory</h2>
-    <p class="muted">Register a product unit and generate its inventory QR information.</p>
-    <form id="registerForm" onsubmit="registerProduct(event)">
-      <div class="grid">
-        <div>
-          <label for="regProductId">Product ID</label>
-          <input id="regProductId" required placeholder="Existing product ID">
-        </div>
-        <div>
-          <label for="regSerial">Serial Number</label>
-          <input id="regSerial" required placeholder="Unique serial number">
-        </div>
-        <div>
-          <label for="regWarehouse">Warehouse ID</label>
-          <input id="regWarehouse" required placeholder="Warehouse ID">
-        </div>
-        <div>
-          <label for="regLocation">Location ID</label>
-          <input id="regLocation" required placeholder="Location ID">
-        </div>
+  <!-- PART 2 CONTINUES BELOW -->
+</div>
+  
+<!-- REGISTER NEW INVENTORY -->
+<section class="card" id="registerSection">
+  <div class="section-heading">
+    <div>
+      <h2>Register New Inventory</h2>
+      <p>Add a product model and create its individual stock units.</p>
+    </div>
+  </div>
+
+  <form id="registerForm">
+    <div class="form-grid">
+      <div class="form-group">
+        <label for="regCategory">Category *</label>
+        <input id="regCategory" type="text" placeholder="e.g. Air Conditioner" required>
       </div>
-      <button type="submit">Register Inventory</button>
-    </form>
-    <div id="registerMessage"></div>
-  </section>
 
-  <!-- TRANSFER MANAGEMENT -->
-  <section class="card" id="transferCard">
-    <div class="section-actions">
-      <h2 style="margin:0">Transfer Management</h2>
-      <span style="flex:1"></span>
-      <button onclick="refreshTransfers()">Refresh</button>
-    </div>
-    <div class="table-wrap">
-      <table>
-        <thead>
-          <tr>
-            <th>Transfer ID</th>
-            <th>Inventory ID</th>
-            <th>From</th>
-            <th>To</th>
-            <th>Status</th>
-            <th>Actions</th>
-          </tr>
-        </thead>
-        <tbody id="transfersBody">
-          <tr><td colspan="6" class="muted">No transfer data loaded.</td></tr>
-        </tbody>
-      </table>
-    </div>
-    <div id="transferMessage"></div>
-  </section>
+      <div class="form-group">
+        <label for="regBrand">Brand *</label>
+        <input id="regBrand" type="text" placeholder="e.g. Daikin" required>
+      </div>
 
-  <!-- ALERTS -->
-  <section class="card" id="alertsCard">
-    <div class="section-actions">
-      <h2 style="margin:0">Alerts Management</h2>
-      <span style="flex:1"></span>
-      <button onclick="refreshAlerts()">Refresh Alerts</button>
-    </div>
-    <div class="table-wrap">
-      <table>
-        <thead>
-          <tr>
-            <th>Alert ID</th>
-            <th>Type</th>
-            <th>Message</th>
-            <th>Status</th>
-            <th>Action</th>
-          </tr>
-        </thead>
-        <tbody id="alertsBody">
-          <tr><td colspan="5" class="muted">No alerts loaded.</td></tr>
-        </tbody>
-      </table>
-    </div>
-    <div id="alertsMessage"></div>
-  </section>
+      <div class="form-group">
+        <label for="regModel">Model *</label>
+        <input id="regModel" type="text" placeholder="e.g. 1.5 Ton Inverter AC" required>
+      </div>
 
-  <!-- ADMIN DASHBOARD -->
-  <section class="card hidden" id="dashboardCard">
-    <div class="section-actions">
-      <h2 style="margin:0">Admin Dashboard</h2>
-      <span style="flex:1"></span>
-      <button onclick="refreshDashboard()">Refresh Dashboard</button>
-    </div>
-    <div id="dashboardStats" class="stat-grid"></div>
-    <div id="dashboardMessage"></div>
-  </section>
+      <div class="form-group">
+        <label for="regModelNumber">Model Number</label>
+        <input id="regModelNumber" type="text" placeholder="Enter model number">
+      </div>
 
-  <!-- SALES HISTORY -->
-  <section class="card hidden" id="salesCard">
-    <div class="section-actions">
-      <h2 style="margin:0">Sales History</h2>
-      <span style="flex:1"></span>
-      <button onclick="loadSalesHistory()">Refresh Sales</button>
-    </div>
-    <div class="table-wrap">
-      <table>
-        <thead>
-          <tr>
-            <th>Sale ID</th>
-            <th>Company</th>
-            <th>Model</th>
-            <th>Customer</th>
-            <th>Phone</th>
-            <th>Selling Price</th>
-            <th>Sold By</th>
-            <th>Date</th>
-            <th>Warehouse</th>
-          </tr>
-        </thead>
-        <tbody id="salesBody">
-          <tr><td colspan="9" class="muted">No sales loaded.</td></tr>
-        </tbody>
-      </table>
-    </div>
-    <div id="salesMessage"></div>
-  </section>
+      <div class="form-group">
+        <label for="regQuantity">Quantity *</label>
+        <input id="regQuantity" type="number" min="1" max="500" value="1" required>
+      </div>
 
-  <!-- REPORTS -->
-  <section class="card hidden" id="reportsCard">
-    <h2>Reports & Exports</h2>
-    <div class="grid">
-      <div>
-        <label for="reportType">Report Type</label>
-        <select id="reportType">
-          <option value="inventory">Inventory</option>
-          <option value="transfers">Transfers</option>
-          <option value="stock_counts">Stock Counts</option>
-          <option value="movements">Movement Log</option>
+      <div class="form-group">
+        <label for="regWarehouse">Warehouse *</label>
+        <select id="regWarehouse" required>
+          <option value="">Select warehouse</option>
         </select>
       </div>
-      <div>
-        <label for="reportFrom">From Date</label>
-        <input type="date" id="reportFrom">
+
+      <div class="form-group">
+        <label for="regLocation">Storage Location</label>
+        <select id="regLocation">
+          <option value="">Select location (optional)</option>
+        </select>
       </div>
-      <div>
-        <label for="reportTo">To Date</label>
-        <input type="date" id="reportTo">
+
+      <div class="form-group">
+        <label for="regCostPrice">Cost Price (₹)</label>
+        <input id="regCostPrice" type="number" min="0" step="0.01" placeholder="0.00">
+      </div>
+
+      <div class="form-group">
+        <label for="regSellingPrice">Selling Price (₹)</label>
+        <input id="regSellingPrice" type="number" min="0" step="0.01" placeholder="0.00">
+      </div>
+
+      <div class="form-group full-width">
+        <label for="regSerialNumbers">Serial Numbers</label>
+        <textarea id="regSerialNumbers" rows="3" placeholder="Enter one serial number per line, or separate them with commas."></textarea>
+        <small>Optional. If provided, enter one serial number for each unit.</small>
+      </div>
+
+      <div class="form-group full-width">
+        <label for="regDescription">Description</label>
+        <textarea id="regDescription" rows="2" placeholder="Additional product details (optional)"></textarea>
       </div>
     </div>
-    <button onclick="loadSmartStockReport()">Load Report</button>
-    <button class="secondary" onclick="exportSmartStockReport()">Export CSV</button>
-    <div id="reportsMessage"></div>
-    <div class="table-wrap">
-      <table>
-        <thead id="reportHead"></thead>
-        <tbody id="reportBody">
-          <tr><td class="muted">Choose a report and load it.</td></tr>
-        </tbody>
-      </table>
-    </div>
-  </section>
 
-  <!-- EMPLOYEE MANAGEMENT -->
-  <section class="card hidden" id="employeesCard">
-    <div class="section-actions">
-      <h2 style="margin:0">Employee Management</h2>
-      <span style="flex:1"></span>
-      <button onclick="loadEmployees()">Refresh Employees</button>
+    <div class="button-row">
+      <button type="submit" class="btn btn-primary" id="registerSubmitBtn">
+        Register Inventory
+      </button>
+      <button type="reset" class="btn btn-secondary">Clear</button>
+    </div>
+    <div id="registerMessage" class="message"></div>
+  </form>
+
+  <div id="qrLabelsContainer" class="qr-labels-container"></div>
+</section>
+
+<!-- TRANSFER MANAGEMENT -->
+<section class="card" id="transferManagementSection">
+  <div class="section-heading">
+    <div>
+      <h2>Transfer Management</h2>
+      <p>Review, approve, dispatch and receive stock transfers.</p>
+    </div>
+    <button type="button" class="btn btn-secondary" id="refreshTransfersBtn">
+      Refresh
+    </button>
+  </div>
+
+  <div class="table-wrapper">
+    <table>
+      <thead>
+        <tr>
+          <th>Transfer ID</th>
+          <th>Inventory ID</th>
+          <th>From Warehouse</th>
+          <th>To Warehouse</th>
+          <th>Status</th>
+          <th>Requested By</th>
+          <th>Date</th>
+          <th>Action</th>
+        </tr>
+      </thead>
+      <tbody id="transfersBody">
+        <tr>
+          <td colspan="8" class="empty-state">Transfer records will appear here.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  <div id="transfersMessage" class="message"></div>
+</section>
+
+<!-- ALERTS -->
+<section class="card" id="alertsSection">
+  <div class="section-heading">
+    <div>
+      <h2>Inventory Alerts</h2>
+      <p>Monitor stock-related alerts and resolve them when addressed.</p>
+    </div>
+    <button type="button" class="btn btn-secondary" id="refreshAlertsBtn">
+      Refresh
+    </button>
+  </div>
+
+  <div class="table-wrapper">
+    <table>
+      <thead>
+        <tr>
+          <th>Alert ID</th>
+          <th>Type</th>
+          <th>Message</th>
+          <th>Warehouse</th>
+          <th>Created</th>
+          <th>Status</th>
+          <th>Action</th>
+        </tr>
+      </thead>
+      <tbody id="alertsBody">
+        <tr>
+          <td colspan="7" class="empty-state">No alerts loaded.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  <div id="alertsMessage" class="message"></div>
+</section>
+
+<!-- ADMIN DASHBOARD -->
+<section class="card" id="adminDashboardSection">
+  <div class="section-heading">
+    <div>
+      <h2>Admin Dashboard</h2>
+      <p>Overall inventory and operational summary.</p>
+    </div>
+    <button type="button" class="btn btn-secondary" id="refreshDashboardBtn">
+      Refresh
+    </button>
+  </div>
+
+  <div id="dashboardStats" class="stats-grid">
+    <div class="stat-card">
+      <span>Total Products</span>
+      <strong id="dashProducts">—</strong>
+    </div>
+    <div class="stat-card">
+      <span>Available Units</span>
+      <strong id="dashAvailable">—</strong>
+    </div>
+    <div class="stat-card">
+      <span>Units Sold</span>
+      <strong id="dashSold">—</strong>
+    </div>
+    <div class="stat-card">
+      <span>Pending Transfers</span>
+      <strong id="dashTransfers">—</strong>
+    </div>
+    <div class="stat-card">
+      <span>Open Alerts</span>
+      <strong id="dashAlerts">—</strong>
+    </div>
+  </div>
+
+  <div id="dashboardMessage" class="message"></div>
+</section>
+
+<!-- SALES HISTORY -->
+<section class="card" id="salesHistorySection">
+  <div class="section-heading">
+    <div>
+      <h2>Sales History</h2>
+      <p>View recorded customer purchases and sales details.</p>
+    </div>
+    <button type="button" class="btn btn-secondary" id="refreshSalesBtn">
+      Refresh
+    </button>
+  </div>
+
+  <div class="table-wrapper">
+    <table>
+      <thead>
+        <tr>
+          <th>Sale ID</th>
+          <th>Brand</th>
+          <th>Model</th>
+          <th>Serial Number</th>
+          <th>Customer</th>
+          <th>Phone</th>
+          <th>Warehouse</th>
+          <th>Selling Price</th>
+          <th>Sold By</th>
+          <th>Sold At</th>
+        </tr>
+      </thead>
+      <tbody id="salesBody">
+        <tr>
+          <td colspan="10" class="empty-state">Sales history will appear here.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  <div id="salesMessage" class="message"></div>
+</section>
+
+<!-- REPORTS AND EXPORTS -->
+<section class="card" id="reportsSection">
+  <div class="section-heading">
+    <div>
+      <h2>Reports & Exports</h2>
+      <p>Generate reports and export records as CSV files.</p>
+    </div>
+  </div>
+
+  <div class="form-grid">
+    <div class="form-group">
+      <label for="reportType">Report Type</label>
+      <select id="reportType">
+        <option value="inventory">Inventory Report</option>
+        <option value="transfers">Transfer Report</option>
+        <option value="sales">Sales Report</option>
+        <option value="movement">Movement Log</option>
+        <option value="activity">Activity Log</option>
+        <option value="stock-counts">Stock Count Report</option>
+      </select>
     </div>
 
-    <h3>Create Employee</h3>
-    <form id="employeeForm" onsubmit="createEmployee(event)">
-      <div class="grid">
-        <div>
-          <label for="newEmployeeId">Employee ID</label>
-          <input id="newEmployeeId" required>
-        </div>
-        <div>
-          <label for="newEmployeeName">Employee Name</label>
-          <input id="newEmployeeName" required>
-        </div>
-        <div>
-          <label for="newEmployeePin">6-Digit PIN</label>
-          <input id="newEmployeePin" required maxlength="6" inputmode="numeric">
-        </div>
-        <div>
-          <label for="newEmployeeRole">Role</label>
-          <select id="newEmployeeRole">
-            <option value="EMPLOYEE">Employee</option>
-            <option value="ADMIN">Admin</option>
-          </select>
-        </div>
-        <div>
-          <label for="newEmployeeWarehouse">Warehouse ID</label>
-          <input id="newEmployeeWarehouse" placeholder="Warehouse ID">
-        </div>
+    <div class="form-group">
+      <label for="reportFromDate">From Date</label>
+      <input type="date" id="reportFromDate">
+    </div>
+
+    <div class="form-group">
+      <label for="reportToDate">To Date</label>
+      <input type="date" id="reportToDate">
+    </div>
+  </div>
+
+  <div class="button-row">
+    <button type="button" class="btn btn-primary" id="generateReportBtn">
+      Generate Report
+    </button>
+    <button type="button" class="btn btn-secondary" id="exportReportBtn">
+      Export CSV
+    </button>
+  </div>
+
+  <div id="reportsMessage" class="message"></div>
+
+  <div class="table-wrapper">
+    <table>
+      <thead id="reportTableHead">
+        <tr>
+          <th>Report</th>
+          <th>Details</th>
+        </tr>
+      </thead>
+      <tbody id="reportTableBody">
+        <tr>
+          <td colspan="2" class="empty-state">Generate a report to view records.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- EMPLOYEE MANAGEMENT -->
+<section class="card" id="employeeManagementSection">
+  <div class="section-heading">
+    <div>
+      <h2>Employee Management</h2>
+      <p>Create employees, manage access and update PINs.</p>
+    </div>
+    <button type="button" class="btn btn-secondary" id="refreshEmployeesBtn">
+      Refresh
+    </button>
+  </div>
+
+  <h3>Create Employee</h3>
+
+  <form id="createEmployeeForm">
+    <div class="form-grid">
+      <div class="form-group">
+        <label for="employeeName">Employee Name *</label>
+        <input id="employeeName" type="text" required placeholder="Full name">
       </div>
-      <button type="submit">Create Employee</button>
-    </form>
-    <div id="employeeCreateMessage"></div>
 
-    <h3>Existing Employees</h3>
-    <div class="table-wrap">
-      <table>
-        <thead>
-          <tr>
-            <th>Employee ID</th>
-            <th>Name</th>
-            <th>Role</th>
-            <th>Status</th>
-            <th>Warehouse</th>
-            <th>Actions</th>
-          </tr>
-        </thead>
-        <tbody id="employeesBody">
-          <tr><td colspan="6" class="muted">No employee data loaded.</td></tr>
-        </tbody>
-      </table>
+      <div class="form-group">
+        <label for="employeeEmail">Email</label>
+        <input id="employeeEmail" type="email" placeholder="employee@example.com">
+      </div>
+
+      <div class="form-group">
+        <label for="employeeRole">Role *</label>
+        <select id="employeeRole" required>
+          <option value="EMPLOYEE">Employee</option>
+          <option value="ADMIN">Admin</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label for="employeeWarehouse">Assigned Warehouse</label>
+        <select id="employeeWarehouse">
+          <option value="">Select warehouse</option>
+        </select>
+      </div>
     </div>
-    <div id="employeesMessage"></div>
-  </section>
 
-</div>
+    <button type="submit" class="btn btn-primary" id="createEmployeeBtn">
+      Create Employee
+    </button>
+    <div id="employeeCreateMessage" class="message"></div>
+  </form>
+
+  <div class="divider"></div>
+
+  <h3>Employee Records</h3>
+
+  <div class="table-wrapper">
+    <table>
+      <thead>
+        <tr>
+          <th>Employee ID</th>
+          <th>Name</th>
+          <th>Email</th>
+          <th>Role</th>
+          <th>Warehouse</th>
+          <th>Status</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody id="employeesBody">
+        <tr>
+          <td colspan="7" class="empty-state">Employee records will appear here.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div id="employeesMessage" class="message"></div>
+</section>
+
 </main>
 
-<footer>SmartStock Inventory Management System</footer>
+<footer class="app-footer">
+  <p>SmartStock Inventory Management System</p>
+  <small>Inventory tracking • Warehouse management • Sales monitoring</small>
+</footer>
+</div>
 
-<!-- PART 2 JAVASCRIPT WILL BE ADDED BELOW THIS LINE -->
-</body>
-  
 <script>
 /* =========================================================
-   SMARTSTOCK CONFIGURATION
+   SMARTSTOCK — COMPLETE FRONTEND JAVASCRIPT
+   Backend: Google Apps Script
+   API: Cloudflare Worker
 ========================================================= */
 
 const WORKER_URL = "https://smartstock-api.ramunishivaakiran.workers.dev";
@@ -562,6 +764,7 @@ let currentInventory = null;
 let html5QrCode = null;
 let reportRows = [];
 let reportHeaders = [];
+let cachedWarehouses = [];
 
 /* =========================================================
    COMMON HELPERS
@@ -571,16 +774,27 @@ function $(id) {
   return document.getElementById(id);
 }
 
+function firstElement(...ids) {
+  for (const id of ids) {
+    const element = $(id);
+    if (element) return element;
+  }
+  return null;
+}
+
+function setText(id, value) {
+  const element = $(id);
+  if (element) element.textContent = value ?? "";
+}
+
 function escapeHTML(value) {
-  return String(value ?? "").replace(/[&<>"']/g, function(char) {
-    return {
-      "&":"&amp;",
-      "<":"&lt;",
-      ">":"&gt;",
-      '"':"&quot;",
-      "'":"&#39;"
-    }[char];
-  });
+  return String(value ?? "").replace(/[&<>"']/g, char => ({
+    "&": "&amp;",
+    "<": "&lt;",
+    ">": "&gt;",
+    '"': "&quot;",
+    "'": "&#39;"
+  })[char]);
 }
 
 function showMessage(id, message, type = "info") {
@@ -593,6 +807,8 @@ function showMessage(id, message, type = "info") {
 }
 
 function formatCurrency(value) {
+  if (value === "" || value === null || value === undefined) return "—";
+
   const amount = Number(value);
   if (!Number.isFinite(amount)) return "—";
 
@@ -613,11 +829,7 @@ function formatDate(value) {
 }
 
 function getRole() {
-  return String(
-    currentEmployee?.role ||
-    currentEmployee?.employee_role ||
-    ""
-  ).toUpperCase();
+  return String(currentEmployee?.role || "").toUpperCase();
 }
 
 function isPrivileged() {
@@ -626,6 +838,13 @@ function isPrivileged() {
 
 function getResponseData(result) {
   return result?.data ?? result?.result ?? result;
+}
+
+function getEmployeeName(employee) {
+  return employee?.employee_name ||
+    employee?.name ||
+    employee?.employee_id ||
+    "Employee";
 }
 
 /* =========================================================
@@ -641,17 +860,18 @@ async function apiRequest(endpoint, payload = {}) {
     body: JSON.stringify(payload)
   });
 
-  const text = await response.text();
+  const responseText = await response.text();
 
   let result;
+
   try {
-    result = JSON.parse(text);
+    result = JSON.parse(responseText);
   } catch {
     throw new Error("The server returned an invalid response.");
   }
 
   if (!response.ok || result.success === false) {
-    throw new Error(result.message || "The request failed.");
+    throw new Error(result.message || "The request could not be completed.");
   }
 
   return result;
@@ -669,15 +889,15 @@ async function transferApi(endpoint, payload = {}) {
 }
 
 /* =========================================================
-   LOGIN / SESSION
+   LOGIN AND SESSION MANAGEMENT
 ========================================================= */
 
 async function login() {
-  const employeeId = $("employeeId").value.trim();
-  const pin = $("employeePin").value.trim();
+  const employeeId = firstElement("employeeId", "loginEmployeeId")?.value.trim();
+  const pin = firstElement("employeePin", "loginPin")?.value.trim();
 
   if (!employeeId || !pin) {
-    showMessage("loginMessage", "Enter your employee ID and PIN.", "error");
+    showMessage("loginMessage", "Enter your Employee ID and six-digit PIN.", "error");
     return;
   }
 
@@ -689,20 +909,11 @@ async function login() {
       pin: pin
     });
 
-    const data = getResponseData(result);
+    const token = result.token || result.data?.token;
+    const employee = result.employee || result.data?.employee;
 
-    const token =
-      data.token ||
-      result.token ||
-      data.session_token;
-
-    const employee =
-      data.employee ||
-      result.employee ||
-      data;
-
-    if (!token) {
-      throw new Error("Login succeeded but no session token was returned.");
+    if (!token || !employee) {
+      throw new Error("Login response is missing the employee session.");
     }
 
     sessionToken = token;
@@ -713,7 +924,8 @@ async function login() {
       employee: currentEmployee
     }));
 
-    showAuthenticatedScreen(currentEmployee);
+    showAuthenticatedScreen(employee);
+
   } catch (error) {
     showMessage("loginMessage", error.message, "error");
   }
@@ -722,27 +934,44 @@ async function login() {
 function showAuthenticatedScreen(employee) {
   currentEmployee = employee;
 
-  $("loginCard").classList.add("hidden");
-  $("appScreen").classList.remove("hidden");
-  $("headerUser").classList.remove("hidden");
+  const loginCard = firstElement("loginCard", "loginSection");
+  const appScreen = $("appScreen");
 
-  const name =
-    employee.employee_name ||
-    employee.name ||
-    employee.employee_id ||
-    "Employee";
+  if (loginCard) loginCard.classList.add("hidden");
+  if (appScreen) appScreen.classList.remove("hidden");
 
-  $("headerUserName").textContent = name;
-  $("welcomeName").textContent = "Welcome, " + name;
-  $("welcomeRole").textContent =
-    "Role: " + (employee.role || employee.employee_role || "EMPLOYEE");
+  const headerUser = $("headerUser");
+  if (headerUser) headerUser.classList.remove("hidden");
+
+  const name = getEmployeeName(employee);
+
+  setText("headerUserName", name);
+  setText("welcomeName", "Welcome, " + name);
+  setText("welcomeRole", "Role: " + getRole());
 
   const privileged = isPrivileged();
 
-  $("dashboardCard").classList.toggle("hidden", !privileged);
-  $("reportsCard").classList.toggle("hidden", !privileged);
-  $("employeesCard").classList.toggle("hidden", !privileged);
-  $("salesCard").classList.toggle("hidden", !privileged);
+  [
+    "adminDashboardSection",
+    "salesHistorySection",
+    "reportsSection",
+    "employeeManagementSection",
+    "dashboardCard",
+    "salesCard",
+    "reportsCard",
+    "employeesCard"
+  ].forEach(id => {
+    const element = $(id);
+    if (element) element.classList.toggle("hidden", !privileged);
+  });
+
+  [
+    "registerSection",
+    "registerCard"
+  ].forEach(id => {
+    const element = $(id);
+    if (element) element.classList.toggle("hidden", !privileged);
+  });
 
   refreshAll();
 }
@@ -763,15 +992,10 @@ async function restoreSession() {
       token: sessionToken
     });
 
-    const data = getResponseData(result);
-
-    currentEmployee =
-      data.employee ||
-      result.employee ||
-      currentEmployee;
+    currentEmployee = result.employee || result.data?.employee || currentEmployee;
 
     if (!currentEmployee) {
-      throw new Error("Employee session could not be restored.");
+      throw new Error("Employee information could not be restored.");
     }
 
     sessionStorage.setItem(SESSION_KEY, JSON.stringify({
@@ -780,6 +1004,7 @@ async function restoreSession() {
     }));
 
     showAuthenticatedScreen(currentEmployee);
+
   } catch (error) {
     sessionStorage.removeItem(SESSION_KEY);
     sessionToken = "";
@@ -795,38 +1020,126 @@ async function logout() {
       });
     }
   } catch (error) {
-    console.warn("Logout request:", error.message);
+    console.warn("Logout:", error.message);
   }
 
-  stopScanner();
+  await stopScanner();
 
   sessionStorage.removeItem(SESSION_KEY);
+
   sessionToken = "";
   currentEmployee = null;
   currentInventory = null;
 
-  $("appScreen").classList.add("hidden");
-  $("headerUser").classList.add("hidden");
-  $("loginCard").classList.remove("hidden");
-  $("employeePin").value = "";
-  $("loginMessage").innerHTML = "";
-  $("resultCard").classList.add("hidden");
+  const appScreen = $("appScreen");
+  if (appScreen) appScreen.classList.add("hidden");
+
+  const headerUser = $("headerUser");
+  if (headerUser) headerUser.classList.add("hidden");
+
+  const loginCard = firstElement("loginCard", "loginSection");
+  if (loginCard) loginCard.classList.remove("hidden");
+
+  const pinField = firstElement("employeePin", "loginPin");
+  if (pinField) pinField.value = "";
+
+  showMessage("loginMessage", "");
+  const resultCard = firstElement("resultCard", "inventoryResult");
+  if (resultCard) resultCard.classList.add("hidden");
+}
+
+/* =========================================================
+   WAREHOUSE DROPDOWNS
+========================================================= */
+
+function populateWarehouseSelect(id, warehouses, placeholder) {
+  const select = $(id);
+  if (!select) return;
+
+  const previousValue = select.value;
+
+  select.innerHTML = `<option value="">${escapeHTML(placeholder)}</option>`;
+
+  warehouses.forEach(warehouse => {
+    const warehouseId = warehouse.warehouse_id;
+    const warehouseName = warehouse.warehouse_name || warehouseId;
+
+    if (!warehouseId) return;
+
+    const option = document.createElement("option");
+    option.value = warehouseId;
+    option.textContent = warehouseName + " (" + warehouseId + ")";
+    select.appendChild(option);
+  });
+
+  if (previousValue) select.value = previousValue;
+}
+
+function loadWarehouseDropdowns() {
+  let warehouses = cachedWarehouses.slice();
+
+  // An employee can always see their own assigned warehouse.
+  if (!isPrivileged() && currentEmployee?.assigned_warehouse_id) {
+    const ownId = currentEmployee.assigned_warehouse_id;
+
+    if (!warehouses.some(w => String(w.warehouse_id) === String(ownId))) {
+      warehouses.push({
+        warehouse_id: ownId,
+        warehouse_name: ownId
+      });
+    }
+  }
+
+  populateWarehouseSelect(
+    "regWarehouse",
+    warehouses,
+    "Select warehouse"
+  );
+
+  populateWarehouseSelect(
+    "employeeWarehouse",
+    warehouses,
+    "Select warehouse"
+  );
+
+  populateWarehouseSelect(
+    "transferWarehouse",
+    warehouses,
+    "Select destination warehouse"
+  );
+}
+
+async function loadWarehouseDataFromDashboard(data) {
+  const summaries = data?.warehouse_summary;
+
+  if (Array.isArray(summaries)) {
+    cachedWarehouses = summaries.map(item => ({
+      warehouse_id: item.warehouse_id,
+      warehouse_name: item.warehouse_name
+    }));
+
+    loadWarehouseDropdowns();
+  }
 }
 
 /* =========================================================
    REFRESH ALL MODULES
 ========================================================= */
 
-function refreshAll() {
-  loadStockSummary();
-  refreshTransfers();
-  refreshAlerts();
+async function refreshAll() {
+  if (!sessionToken) return;
+
+  await loadStockSummary();
+  await refreshTransfers();
+  await refreshAlerts();
 
   if (isPrivileged()) {
-    refreshDashboard();
-    loadSalesHistory();
-    loadEmployees();
+    await refreshDashboard();
+    await loadSalesHistory();
+    await loadEmployees();
   }
+
+  loadWarehouseDropdowns();
 }
 
 /* =========================================================
@@ -849,23 +1162,25 @@ async function startScanner() {
       throw new Error("No camera was found.");
     }
 
-    const cameraId = cameras[0].id;
-
     await html5QrCode.start(
-      cameraId,
+      cameras[0].id,
       {
         fps: 10,
         qrbox: { width: 250, height: 250 }
       },
       async decodedText => {
-        stopScanner();
-        $("manualQr").value = decodedText;
+        await stopScanner();
+
+        const manualInput = firstElement("manualQr", "qrInput");
+        if (manualInput) manualInput.value = decodedText;
+
         await lookupInventory(decodedText);
       },
       () => {}
     );
 
     showMessage("scannerMessage", "Scanner started.", "success");
+
   } catch (error) {
     showMessage("scannerMessage", error.message, "error");
   }
@@ -886,10 +1201,11 @@ async function stopScanner() {
 }
 
 async function lookupManual() {
-  const value = $("manualQr").value.trim();
+  const input = firstElement("manualQr", "qrInput");
+  const value = input?.value.trim();
 
   if (!value) {
-    showMessage("scannerMessage", "Enter an inventory QR or serial number.", "error");
+    showMessage("scannerMessage", "Enter an inventory QR code or serial number.", "error");
     return;
   }
 
@@ -900,76 +1216,116 @@ async function lookupInventory(qrValue) {
   showMessage("scannerMessage", "Searching inventory...", "info");
 
   try {
+    // Backend expects the field name "qr".
     const result = await transferApi("/api/lookup", {
-      qr_code: qrValue,
-      inventory_id: qrValue,
-      serial_number: qrValue
+      qr: qrValue
     });
 
-    const data = getResponseData(result);
+    const inventory = result.inventory || {};
+    const product = result.product || {};
+    const warehouse = result.warehouse || {};
+    const location = result.location || {};
 
-    const inventory =
-      data.inventory ||
-      result.inventory ||
-      data;
+    const combined = {
+      inventory_id: inventory.inventory_id || "",
+      product_id: product.product_id || "",
+      category: product.category || "",
+      brand: product.brand || "",
+      model: product.model || "",
+      model_number: product.model_number || "",
+      description: product.description || "",
+      serial_number: inventory.serial_number || "",
+      warehouse_id: warehouse.warehouse_id || "",
+      warehouse_name: warehouse.warehouse_name || "",
+      location_id: location?.location_id || "",
+      rack_code: location?.rack_code || "",
+      shelf_code: location?.shelf_code || "",
+      status: inventory.status || "",
+      condition: inventory.condition || ""
+    };
 
-    if (!inventory || typeof inventory !== "object") {
-      throw new Error("Inventory details were not returned.");
-    }
+    displayInventory(combined);
 
-    displayInventory(inventory);
-    showMessage("scannerMessage", "Inventory found.", "success");
+    showMessage("scannerMessage", "Inventory found successfully.", "success");
+
   } catch (error) {
-    $("resultCard").classList.add("hidden");
     currentInventory = null;
+
+    const resultCard = firstElement("resultCard", "inventoryResult");
+    if (resultCard) resultCard.classList.add("hidden");
+
     showMessage("scannerMessage", error.message, "error");
   }
 }
 
 /* =========================================================
-   DISPLAY INVENTORY
+   DISPLAY INVENTORY DETAILS
 ========================================================= */
 
 function displayInventory(inventory) {
   currentInventory = inventory;
 
-  $("resultCard").classList.remove("hidden");
+  const resultCard = firstElement("resultCard", "inventoryResult");
+  if (resultCard) resultCard.classList.remove("hidden");
 
-  const fields = [
-    ["Inventory ID", inventory.inventory_id],
-    ["Product ID", inventory.product_id],
-    ["Company / Brand", inventory.brand],
-    ["Model", inventory.model],
-    ["Model Number", inventory.model_number],
-    ["Serial Number", inventory.serial_number],
-    ["Warehouse", inventory.warehouse_id],
-    ["Location", inventory.location_id],
-    ["Status", inventory.status]
-  ];
+  const details = firstElement("inventoryDetails", "inventoryInfo");
 
-  $("inventoryDetails").innerHTML = fields.map(([label, value]) => `
-    <div class="detail">
-      <span>${escapeHTML(label)}</span>
-      <strong>${escapeHTML(value || "—")}</strong>
-    </div>
-  `).join("");
+  if (details) {
+    const fields = [
+      ["Inventory ID", inventory.inventory_id],
+      ["Product ID", inventory.product_id],
+      ["Category", inventory.category],
+      ["Company / Brand", inventory.brand],
+      ["Model", inventory.model],
+      ["Model Number", inventory.model_number],
+      ["Serial Number", inventory.serial_number],
+      ["Warehouse", inventory.warehouse_name || inventory.warehouse_id],
+      ["Location", inventory.location_id],
+      ["Rack", inventory.rack_code],
+      ["Shelf", inventory.shelf_code],
+      ["Condition", inventory.condition],
+      ["Status", inventory.status]
+    ];
 
-  const status = String(inventory.status || "").toUpperCase();
+    details.innerHTML = fields.map(([label, value]) => `
+      <div class="detail">
+        <span>${escapeHTML(label)}</span>
+        <strong>${escapeHTML(value || "—")}</strong>
+      </div>
+    `).join("");
+  }
 
-  $("sellItemPanel").classList.toggle("hidden", status !== "AVAILABLE");
-  $("requestTransferPanel").classList.toggle("hidden", status !== "AVAILABLE");
+  const available = String(inventory.status || "").toUpperCase() === "AVAILABLE";
 
-  $("saleForm").reset();
+  [
+    "sellItemPanel",
+    "salePanel"
+  ].forEach(id => {
+    const element = $(id);
+    if (element) element.classList.toggle("hidden", !available);
+  });
+
+  [
+    "requestTransferPanel",
+    "inventoryActionsPanel"
+  ].forEach(id => {
+    const element = $(id);
+    if (element) element.classList.toggle("hidden", !available);
+  });
+
+  const saleForm = firstElement("saleForm");
+  if (saleForm) saleForm.reset();
+
   showMessage("saleMessage", "");
   showMessage("inventoryMessage", "");
 }
 
 /* =========================================================
-   SALES MANAGEMENT
+   SALES — RECORD CUSTOMER PURCHASE
 ========================================================= */
 
 async function submitSale(event) {
-  event.preventDefault();
+  if (event) event.preventDefault();
 
   if (!currentInventory?.inventory_id) {
     showMessage("saleMessage", "Scan an inventory item first.", "error");
@@ -981,28 +1337,30 @@ async function submitSale(event) {
     return;
   }
 
-  const button = $("submitSaleButton");
+  const customerName = firstElement("saleCustomer", "customerName")?.value.trim() || "";
+  const customerPhone = firstElement("salePhone", "customerPhone")?.value.trim() || "";
+  const priceInput = firstElement("salePrice", "sellingPrice");
+  const remarksInput = firstElement("saleRemarks", "saleNotes");
 
-  const saleData = {
-    customer_name: $("saleCustomer").value.trim(),
-    customer_phone: $("salePhone").value.trim(),
-    selling_price: $("salePrice").value.trim(),
-    remarks: $("saleRemarks").value.trim()
-  };
+  const priceText = priceInput?.value.trim() || "";
 
-  if (saleData.selling_price !== "") {
-    const price = Number(saleData.selling_price);
-
-    if (!Number.isFinite(price) || price < 0) {
-      showMessage("saleMessage", "Enter a valid selling price.", "error");
-      return;
-    }
-
-    saleData.selling_price = price;
+  if (priceText !== "" && (!Number.isFinite(Number(priceText)) || Number(priceText) < 0)) {
+    showMessage("saleMessage", "Enter a valid selling price.", "error");
+    return;
   }
 
-  button.disabled = true;
-  button.textContent = "Recording Sale...";
+  const saleData = {
+    customer_name: customerName,
+    customer_phone: customerPhone,
+    selling_price: priceText === "" ? "" : Number(priceText),
+    remarks: remarksInput?.value.trim() || ""
+  };
+
+  const button = firstElement("submitSaleButton", "confirmSaleButton");
+  if (button) {
+    button.disabled = true;
+    button.textContent = "Recording Sale...";
+  }
 
   showMessage("saleMessage", "Processing sale...", "info");
 
@@ -1012,39 +1370,37 @@ async function submitSale(event) {
       data: saleData
     });
 
-    const sale = getResponseData(result);
-
     currentInventory.status = "SOLD";
-
-    $("sellItemPanel").classList.add("hidden");
-    $("requestTransferPanel").classList.add("hidden");
 
     displayInventory(currentInventory);
 
     showMessage(
       "inventoryMessage",
-      "Sale recorded successfully. Sale ID: " +
-        (sale.sale_id || result.sale_id || "Recorded"),
+      "Sale recorded successfully. Sale ID: " + (result.sale_id || "Recorded"),
       "success"
     );
 
-    showMessage("saleMessage", "Sale completed successfully.", "success");
+    showMessage("saleMessage", "Sale completed and stock updated.", "success");
 
     await loadStockSummary();
 
     if (isPrivileged()) {
       await loadSalesHistory();
     }
+
   } catch (error) {
     showMessage("saleMessage", error.message, "error");
+
   } finally {
-    button.disabled = false;
-    button.textContent = "Confirm Sale";
+    if (button) {
+      button.disabled = false;
+      button.textContent = "Confirm Sale";
+    }
   }
 }
 
 /* =========================================================
-   SALES HISTORY - ADMIN / OWNER
+   SALES HISTORY — ADMIN / OWNER
 ========================================================= */
 
 async function loadSalesHistory() {
@@ -1057,39 +1413,41 @@ async function loadSalesHistory() {
       limit: 500
     });
 
-    const data = getResponseData(result);
-    const sales = Array.isArray(data) ? data : [];
+    const sales = Array.isArray(result.data) ? result.data : [];
+    const body = $("salesBody");
+
+    if (!body) return;
 
     if (!sales.length) {
-      $("salesBody").innerHTML =
-        '<tr><td colspan="9">No sales recorded yet.</td></tr>';
-
-      showMessage("salesMessage", "");
+      body.innerHTML = '<tr><td colspan="10">No sales recorded yet.</td></tr>';
+      showMessage("salesMessage", "No sales records found.", "info");
       return;
     }
 
-    $("salesBody").innerHTML = sales.map(sale => `
+    body.innerHTML = sales.map(sale => `
       <tr>
         <td>${escapeHTML(sale.sale_id)}</td>
         <td>${escapeHTML(sale.brand)}</td>
-        <td>${escapeHTML(sale.model || sale.model_number)}</td>
+        <td>${escapeHTML(sale.model)}</td>
+        <td>${escapeHTML(sale.serial_number)}</td>
         <td>${escapeHTML(sale.customer_name)}</td>
         <td>${escapeHTML(sale.customer_phone)}</td>
+        <td>${escapeHTML(sale.warehouse_id)}</td>
         <td>${escapeHTML(formatCurrency(sale.selling_price))}</td>
         <td>${escapeHTML(sale.sold_by)}</td>
         <td>${escapeHTML(formatDate(sale.sold_at))}</td>
-        <td>${escapeHTML(sale.warehouse_id)}</td>
       </tr>
     `).join("");
 
-    showMessage("salesMessage", `${sales.length} sales record(s) loaded.`, "success");
+    showMessage("salesMessage", sales.length + " sales record(s) loaded.", "success");
+
   } catch (error) {
     showMessage("salesMessage", error.message, "error");
   }
 }
 
 /* =========================================================
-   STOCK OVERVIEW
+   STOCK OVERVIEW — COMPANY AND MODEL-WISE
 ========================================================= */
 
 async function loadStockSummary() {
@@ -1097,22 +1455,25 @@ async function loadStockSummary() {
 
   try {
     const result = await transferApi("/api/stock-summary");
+    const rows = Array.isArray(result.data) ? result.data : [];
 
-    const data = getResponseData(result);
-    const rows = Array.isArray(data) ? data : [];
+    const companyContainer = $("companyStock");
+    const modelBody = $("modelStockBody");
 
     if (!rows.length) {
-      $("companyStock").innerHTML =
-        '<p class="muted">No stock records found.</p>';
+      if (companyContainer) {
+        companyContainer.innerHTML = '<p class="muted">No stock records found.</p>';
+      }
 
-      $("modelStockBody").innerHTML =
-        '<tr><td colspan="6">No stock records found.</td></tr>';
+      if (modelBody) {
+        modelBody.innerHTML = '<tr><td colspan="6">No stock records found.</td></tr>';
+      }
 
       showMessage("stockMessage", "No stock data found.", "info");
       return;
     }
 
-    // Aggregate model rows into company-wise totals.
+    // Group individual models into company totals.
     const companies = {};
 
     rows.forEach(item => {
@@ -1128,8 +1489,8 @@ async function loadStockSummary() {
 
       companies[brand].available += Number(item.available_units || 0);
       companies[brand].sold += Number(item.sold_units || 0);
-      companies[brand].total += Number(
-        item.total_units ??
+
+      companies[brand].total += Number(item.total_units ??
         (
           Number(item.available_units || 0) +
           Number(item.sold_units || 0) +
@@ -1140,64 +1501,153 @@ async function loadStockSummary() {
       );
     });
 
-    $("companyStock").innerHTML = Object.entries(companies).map(([brand, values]) => `
-      <div class="stat">
-        <span>${escapeHTML(brand)}</span>
-        <strong>${values.available}</strong>
-        <span>Available units</span>
-        <p class="muted">Total tracked: ${values.total} · Sold: ${values.sold}</p>
-      </div>
-    `).join("");
+    if (companyContainer) {
+      companyContainer.innerHTML = Object.entries(companies).map(([brand, values]) => `
+        <div class="stat">
+          <span>${escapeHTML(brand)}</span>
+          <strong>${values.available}</strong>
+          <span>Available units</span>
+          <p class="muted">Total tracked: ${values.total} · Sold: ${values.sold}</p>
+        </div>
+      `).join("");
+    }
 
-    // Each product model remains an individual row.
-    $("modelStockBody").innerHTML = rows.map(item => `
-      <tr>
-        <td>${escapeHTML(item.brand || "—")}</td>
-        <td>${escapeHTML(item.model || "—")}</td>
-        <td>${escapeHTML(item.model_number || "—")}</td>
-        <td><strong>${Number(item.available_units || 0)}</strong></td>
-        <td>${Number(item.sold_units || 0)}</td>
-        <td>${Number(item.in_transit_units || 0)}</td>
-      </tr>
-    `).join("");
+    // Each model stays as an individual row.
+    if (modelBody) {
+      modelBody.innerHTML = rows.map(item => `
+        <tr>
+          <td>${escapeHTML(item.brand || "—")}</td>
+          <td>${escapeHTML(item.model || "—")}</td>
+          <td>${escapeHTML(item.model_number || "—")}</td>
+          <td><strong>${Number(item.available_units || 0)}</strong></td>
+          <td>${Number(item.sold_units || 0)}</td>
+          <td>${Number(item.in_transit_units || 0)}</td>
+        </tr>
+      `).join("");
+    }
 
-    showMessage("stockMessage", "Stock summary updated.", "success");
+    showMessage("stockMessage", "Stock summary updated successfully.", "success");
+
   } catch (error) {
     showMessage("stockMessage", error.message, "error");
   }
 }
 
 /* =========================================================
-   REGISTER NEW INVENTORY
+   REGISTER NEW PRODUCT AND INVENTORY UNITS
 ========================================================= */
 
 async function registerProduct(event) {
-  event.preventDefault();
+  if (event) event.preventDefault();
+
+  if (!isPrivileged()) {
+    showMessage("registerMessage", "Only Admin or Owner can register inventory.", "error");
+    return;
+  }
+
+  const serialText = firstElement("regSerialNumbers")?.value || "";
+
+  const serialNumbers = serialText
+    .split(/[\n,]+/)
+    .map(value => value.trim())
+    .filter(Boolean);
+
+  const quantity = Number(firstElement("regQuantity")?.value || 1);
 
   const payload = {
-    product_id: $("regProductId").value.trim(),
-    serial_number: $("regSerial").value.trim(),
-    warehouse_id: $("regWarehouse").value.trim(),
-    location_id: $("regLocation").value.trim()
+    category: firstElement("regCategory")?.value.trim() || "",
+    brand: firstElement("regBrand")?.value.trim() || "",
+    model: firstElement("regModel")?.value.trim() || "",
+    model_number: firstElement("regModelNumber")?.value.trim() || "",
+    quantity: quantity,
+    warehouse_id: firstElement("regWarehouse")?.value || "",
+    location_id: firstElement("regLocation")?.value || "",
+    serial_numbers: serialNumbers,
+    description: firstElement("regDescription")?.value.trim() || "",
+    cost_price: firstElement("regCostPrice")?.value || "",
+    selling_price: firstElement("regSellingPrice")?.value || ""
   };
 
-  showMessage("registerMessage", "Registering inventory...", "info");
+  if (!payload.category || !payload.brand || !payload.model || !payload.warehouse_id) {
+    showMessage("registerMessage", "Complete all required fields.", "error");
+    return;
+  }
 
-  try {
-    const result = await transferApi("/api/register-product", payload);
+  if (!Number.isInteger(quantity) || quantity < 1 || quantity > 500) {
+    showMessage("registerMessage", "Quantity must be between 1 and 500.", "error");
+    return;
+  }
 
-    const data = getResponseData(result);
-
+  if (serialNumbers.length && serialNumbers.length !== quantity) {
     showMessage(
       "registerMessage",
-      data.message || result.message || "Inventory registered successfully.",
-      "success"
+      "If you enter serial numbers, provide exactly one for each inventory unit.",
+      "error"
     );
+    return;
+  }
 
-    $("registerForm").reset();
+  const button = firstElement("registerSubmitBtn");
+  if (button) {
+    button.disabled = true;
+    button.textContent = "Registering...";
+  }
+
+  showMessage("registerMessage", "Registering product and inventory units...", "info");
+
+  try {
+    const result = await transferApi("/api/register-product", {
+      data: payload
+    });
+
+    const details = [
+      result.message || "Inventory registered successfully.",
+      "Product ID: " + (result.product_id || "Created"),
+      "Units created: " + (result.quantity_created || quantity)
+    ].join("\n");
+
+    showMessage("registerMessage", details, "success");
+
+    const qrContainer = $("qrLabelsContainer");
+
+    if (qrContainer) {
+      const units = result.inventory_units || result.qr_labels || [];
+
+      if (units.length) {
+        qrContainer.innerHTML = `
+          <h3>Generated Inventory Units</h3>
+          <div class="table-wrapper">
+            <table>
+              <thead><tr><th>Inventory ID</th><th>QR Code ID</th></tr></thead>
+              <tbody>
+                ${units.map(unit => `
+                  <tr>
+                    <td>${escapeHTML(unit.inventory_id || unit)}</td>
+                    <td>${escapeHTML(unit.qr_code_id || unit.inventory_id || unit)}</td>
+                  </tr>
+                `).join("")}
+              </tbody>
+            </table>
+          </div>
+        `;
+      } else {
+        qrContainer.innerHTML = "";
+      }
+    }
+
+    const form = $("registerForm");
+    if (form) form.reset();
+
     await loadStockSummary();
+
   } catch (error) {
     showMessage("registerMessage", error.message, "error");
+
+  } finally {
+    if (button) {
+      button.disabled = false;
+      button.textContent = "Register Inventory";
+    }
   }
 }
 
@@ -1211,30 +1661,38 @@ async function requestTransfer() {
     return;
   }
 
-  const payload = {
-    inventory_id: currentInventory.inventory_id,
-    to_warehouse_id: $("transferWarehouse").value.trim(),
-    to_location_id: $("transferLocation").value.trim(),
-    remarks: $("transferRemarks").value.trim()
-  };
+  const destination = firstElement("transferWarehouse", "transferToWarehouse")?.value.trim();
+  const location = firstElement("transferLocation", "transferToLocation")?.value.trim() || "";
+  const remarks = firstElement("transferRemarks")?.value.trim() || "";
 
-  if (!payload.to_warehouse_id) {
-    showMessage("transferRequestMessage", "Enter the destination warehouse ID.", "error");
+  if (!destination) {
+    showMessage("transferRequestMessage", "Select or enter the destination warehouse.", "error");
+    return;
+  }
+
+  if (destination === currentInventory.warehouse_id) {
+    showMessage("transferRequestMessage", "Destination must be different from the current warehouse.", "error");
     return;
   }
 
   showMessage("transferRequestMessage", "Submitting transfer request...", "info");
 
   try {
-    const result = await transferApi("/api/request-transfer", payload);
+    const result = await transferApi("/api/request-transfer", {
+      inventory_ids: [currentInventory.inventory_id],
+      to_warehouse_id: destination,
+      to_location_id: location,
+      remarks: remarks
+    });
 
     showMessage(
       "transferRequestMessage",
-      result.message || "Transfer request submitted.",
+      result.message || "Transfer request submitted successfully.",
       "success"
     );
 
     await refreshTransfers();
+
   } catch (error) {
     showMessage("transferRequestMessage", error.message, "error");
   }
@@ -1249,55 +1707,58 @@ async function refreshTransfers() {
 
   try {
     const result = await transferApi("/api/transfers");
-    const data = getResponseData(result);
-    const transfers = Array.isArray(data) ? data : [];
+    const transfers = Array.isArray(result.data) ? result.data : [];
+    const body = $("transfersBody");
+
+    if (!body) return;
 
     if (!transfers.length) {
-      $("transfersBody").innerHTML =
-        '<tr><td colspan="6">No transfers found.</td></tr>';
+      body.innerHTML = '<tr><td colspan="8">No transfers found.</td></tr>';
       return;
     }
 
-    $("transfersBody").innerHTML = transfers.map(transfer => {
+    body.innerHTML = transfers.map(transfer => {
       const status = String(transfer.status || "").toUpperCase();
+      const id = transfer.transfer_id;
 
       let actions = "";
 
       if (isPrivileged() && status === "REQUESTED") {
         actions += `
-          <button onclick="approveTransfer('${escapeHTML(transfer.transfer_id)}')">
-            Approve
-          </button>
-          <button class="danger" onclick="cancelTransfer('${escapeHTML(transfer.transfer_id)}')">
-            Cancel
-          </button>`;
+          <button type="button" onclick="approveTransfer('${escapeHTML(id)}')">Approve</button>
+          <button type="button" class="danger" onclick="cancelTransfer('${escapeHTML(id)}')">Cancel</button>
+        `;
       }
 
       if (status === "APPROVED") {
         actions += `
-          <button onclick="dispatchTransfer('${escapeHTML(transfer.transfer_id)}')">
-            Dispatch
-          </button>`;
+          <button type="button" onclick="dispatchTransfer('${escapeHTML(id)}')">Dispatch</button>
+        `;
       }
 
-      if (status === "IN_TRANSIT") {
+      // Backend transfer status after dispatch is DISPATCHED.
+      if (status === "DISPATCHED") {
         actions += `
-          <button class="success" onclick="receiveTransfer('${escapeHTML(transfer.transfer_id)}')">
-            Receive
-          </button>`;
+          <button type="button" class="success" onclick="receiveTransfer('${escapeHTML(id)}')">Receive</button>
+        `;
       }
 
       return `
         <tr>
-          <td>${escapeHTML(transfer.transfer_id)}</td>
+          <td>${escapeHTML(id)}</td>
           <td>${escapeHTML(transfer.inventory_id)}</td>
-          <td>${escapeHTML(transfer.from_warehouse_id || transfer.source_warehouse_id)}</td>
-          <td>${escapeHTML(transfer.to_warehouse_id || transfer.destination_warehouse_id)}</td>
+          <td>${escapeHTML(transfer.from_warehouse_id)}</td>
+          <td>${escapeHTML(transfer.to_warehouse_id)}</td>
           <td><span class="status">${escapeHTML(status)}</span></td>
+          <td>${escapeHTML(transfer.initiated_by)}</td>
+          <td>${escapeHTML(formatDate(transfer.requested_at))}</td>
           <td>${actions || "—"}</td>
-        </tr>`;
+        </tr>
+      `;
     }).join("");
+
   } catch (error) {
+    showMessage("transfersMessage", error.message, "error");
     showMessage("transferMessage", error.message, "error");
   }
 }
@@ -1308,10 +1769,14 @@ async function runTransferAction(endpoint, transferId, message) {
       transfer_id: transferId
     });
 
+    showMessage("transfersMessage", message, "success");
     showMessage("transferMessage", message, "success");
+
     await refreshTransfers();
     await loadStockSummary();
+
   } catch (error) {
+    showMessage("transfersMessage", error.message, "error");
     showMessage("transferMessage", error.message, "error");
   }
 }
@@ -1344,32 +1809,34 @@ async function submitStockAudit() {
     return;
   }
 
-  const payload = {
-    inventory_id: currentInventory.inventory_id,
-    counted_status: $("auditStatus").value,
-    physical_status: $("auditStatus").value,
-    remarks: $("auditRemarks").value.trim()
-  };
+  const physicalStatus = $("auditStatus")?.value || "";
+
+  if (!["PRESENT", "DAMAGED", "MISSING"].includes(physicalStatus)) {
+    showMessage("auditMessage", "Select a valid physical stock status.", "error");
+    return;
+  }
 
   showMessage("auditMessage", "Submitting stock audit...", "info");
 
   try {
-    const result = await transferApi("/api/stock-count", payload);
+    await transferApi("/api/stock-count", {
+      inventory_id: currentInventory.inventory_id,
+      physical_status: physicalStatus,
+      remarks: $("auditRemarks")?.value.trim() || ""
+    });
 
-    showMessage(
-      "auditMessage",
-      result.message || "Stock audit submitted successfully.",
-      "success"
-    );
+    showMessage("auditMessage", "Stock audit submitted successfully.", "success");
 
     await loadStockSummary();
+    await refreshAlerts();
+
   } catch (error) {
     showMessage("auditMessage", error.message, "error");
   }
 }
 
 /* =========================================================
-   ALERTS MANAGEMENT
+   ALERT MANAGEMENT
 ========================================================= */
 
 async function refreshAlerts() {
@@ -1377,31 +1844,36 @@ async function refreshAlerts() {
 
   try {
     const result = await transferApi("/api/alerts");
-    const data = getResponseData(result);
-    const alerts = Array.isArray(data) ? data : [];
+    const alerts = Array.isArray(result.data) ? result.data : [];
+    const body = $("alertsBody");
+
+    if (!body) return;
 
     if (!alerts.length) {
-      $("alertsBody").innerHTML =
-        '<tr><td colspan="5">No alerts found.</td></tr>';
+      body.innerHTML = '<tr><td colspan="7">No open alerts found.</td></tr>';
       return;
     }
 
-    $("alertsBody").innerHTML = alerts.map(alert => {
-      const id = alert.alert_id || alert.id;
+    body.innerHTML = alerts.map(alert => {
+      const id = alert.alert_id;
 
-      const action = String(alert.status || "").toUpperCase() !== "RESOLVED"
-        ? `<button class="success" onclick="resolveAlert('${escapeHTML(id)}')">Resolve</button>`
+      const action = String(alert.status).toUpperCase() === "OPEN"
+        ? `<button type="button" class="success" onclick="resolveAlert('${escapeHTML(id)}')">Resolve</button>`
         : "—";
 
       return `
         <tr>
           <td>${escapeHTML(id)}</td>
-          <td>${escapeHTML(alert.alert_type || alert.type)}</td>
-          <td>${escapeHTML(alert.message || alert.description)}</td>
+          <td>${escapeHTML(alert.alert_type)}</td>
+          <td>${escapeHTML(alert.message)}</td>
+          <td>${escapeHTML(alert.warehouse_id)}</td>
+          <td>${escapeHTML(formatDate(alert.created_at))}</td>
           <td>${escapeHTML(alert.status)}</td>
           <td>${action}</td>
-        </tr>`;
+        </tr>
+      `;
     }).join("");
+
   } catch (error) {
     showMessage("alertsMessage", error.message, "error");
   }
@@ -1413,8 +1885,9 @@ async function resolveAlert(alertId) {
       alert_id: alertId
     });
 
-    showMessage("alertsMessage", "Alert resolved.", "success");
+    showMessage("alertsMessage", "Alert resolved successfully.", "success");
     await refreshAlerts();
+
   } catch (error) {
     showMessage("alertsMessage", error.message, "error");
   }
@@ -1431,32 +1904,40 @@ async function refreshDashboard() {
 
   try {
     const result = await transferApi("/api/dashboard");
-    const data = getResponseData(result);
+    const data = result.data || {};
 
     const stats = [
-      ["Total Inventory", data.total_inventory ?? data.total_units],
-      ["Available", data.available_units ?? data.available],
-      ["Sold", data.sold_units ?? data.sold],
-      ["In Transit", data.in_transit_units ?? data.in_transit],
-      ["Damaged", data.damaged_units ?? data.damaged],
-      ["Missing", data.missing_units ?? data.missing]
+      ["Total Products", data.total_products],
+      ["Total Inventory Units", data.total_inventory_units],
+      ["Available Units", data.available_units],
+      ["Sold Units", data.sold_units],
+      ["In Transit", data.in_transit_units],
+      ["Pending Transfers", data.pending_transfers],
+      ["Open Alerts", data.open_alerts]
     ];
 
-    $("dashboardStats").innerHTML = stats.map(([label, value]) => `
-      <div class="stat">
-        <span>${escapeHTML(label)}</span>
-        <strong>${Number(value || 0)}</strong>
-      </div>
-    `).join("");
+    const container = $("dashboardStats");
 
-    showMessage("dashboardMessage", "");
+    if (container) {
+      container.innerHTML = stats.map(([label, value]) => `
+        <div class="stat">
+          <span>${escapeHTML(label)}</span>
+          <strong>${Number(value || 0)}</strong>
+        </div>
+      `).join("");
+    }
+
+    await loadWarehouseDataFromDashboard(data);
+
+    showMessage("dashboardMessage", "Dashboard updated.", "success");
+
   } catch (error) {
     showMessage("dashboardMessage", error.message, "error");
   }
 }
 
 /* =========================================================
-   REPORTS & CSV EXPORT
+   REPORTS AND CSV EXPORT
 ========================================================= */
 
 async function loadSmartStockReport() {
@@ -1466,26 +1947,30 @@ async function loadSmartStockReport() {
 
   try {
     const result = await transferApi("/api/reports");
-    const data = getResponseData(result);
-
-    const type = $("reportType").value;
+    const data = result.data || {};
+    const type = $("reportType")?.value || "inventory";
 
     const possibleRows = {
-      inventory: data.inventory,
-      transfers: data.transfers,
-      stock_counts: data.stock_counts,
-      movements: data.movements || data.movement_log
+      inventory: data.inventory || [],
+      transfers: data.transfers || [],
+      sales: data.sales || [],
+      stock_counts: data.stock_counts || data.stockCounts || [],
+      "stock-counts": data.stock_counts || data.stockCounts || [],
+      movements: data.movements || data.movement_log || data.Movement_Log || [],
+      movement: data.movements || data.movement_log || data.Movement_Log || [],
+      activity: data.activities || data.activity_log || data.Activity_Log || []
     };
 
     let rows = possibleRows[type];
 
     if (!Array.isArray(rows)) rows = [];
 
-    const from = $("reportFrom").value;
-    const to = $("reportTo").value;
+    const from = firstElement("reportFromDate", "reportFrom")?.value || "";
+    const to = firstElement("reportToDate", "reportTo")?.value || "";
 
     rows = rows.filter(row => {
       const dateValue = getReportDate(row, type);
+
       if (!dateValue) return true;
 
       const date = new Date(dateValue);
@@ -1499,11 +1984,14 @@ async function loadSmartStockReport() {
 
     reportRows = rows;
 
+    const head = firstElement("reportTableHead", "reportHead");
+    const body = firstElement("reportTableBody", "reportBody");
+
     if (!rows.length) {
       reportHeaders = [];
-      $("reportHead").innerHTML = "";
-      $("reportBody").innerHTML =
-        '<tr><td>No report records found.</td></tr>';
+
+      if (head) head.innerHTML = "";
+      if (body) body.innerHTML = '<tr><td>No matching report records found.</td></tr>';
 
       showMessage("reportsMessage", "No matching records found.", "info");
       return;
@@ -1511,16 +1999,28 @@ async function loadSmartStockReport() {
 
     reportHeaders = Object.keys(rows[0]);
 
-    $("reportHead").innerHTML = `
-      <tr>${reportHeaders.map(key => `<th>${escapeHTML(key)}</th>`).join("")}</tr>`;
+    if (head) {
+      head.innerHTML = `
+        <tr>${reportHeaders.map(key => `<th>${escapeHTML(key)}</th>`).join("")}</tr>
+      `;
+    }
 
-    $("reportBody").innerHTML = rows.map(row => `
-      <tr>${reportHeaders.map(key =>
-        `<td>${escapeHTML(row[key])}</td>`
-      ).join("")}</tr>
-    `).join("");
+    if (body) {
+      body.innerHTML = rows.map(row => `
+        <tr>
+          ${reportHeaders.map(key => `
+            <td>${escapeHTML(
+              typeof row[key] === "object" && row[key] !== null
+                ? JSON.stringify(row[key])
+                : row[key]
+            )}</td>
+          `).join("")}
+        </tr>
+      `).join("");
+    }
 
-    showMessage("reportsMessage", `${rows.length} report record(s) loaded.`, "success");
+    showMessage("reportsMessage", rows.length + " report record(s) loaded.", "success");
+
   } catch (error) {
     showMessage("reportsMessage", error.message, "error");
   }
@@ -1535,16 +2035,24 @@ function getReportDate(row, type) {
     return row.requested_at || row.created_at;
   }
 
-  if (type === "stock_counts") {
+  if (type === "sales") {
+    return row.sold_at;
+  }
+
+  if (type === "stock_counts" || type === "stock-counts") {
     return row.counted_at || row.created_at;
   }
 
-  return row.created_at || row.timestamp || row.moved_at;
+  if (type === "movements" || type === "movement") {
+    return row.timestamp || row.moved_at;
+  }
+
+  return row.timestamp || row.created_at;
 }
 
 function exportSmartStockReport() {
   if (!reportRows.length || !reportHeaders.length) {
-    showMessage("reportsMessage", "Load a report before exporting.", "error");
+    showMessage("reportsMessage", "Generate a report before exporting.", "error");
     return;
   }
 
@@ -1561,7 +2069,11 @@ function exportSmartStockReport() {
   const lines = [
     reportHeaders.map(csvCell).join(","),
     ...reportRows.map(row =>
-      reportHeaders.map(key => csvCell(row[key])).join(",")
+      reportHeaders.map(key => csvCell(
+        typeof row[key] === "object" && row[key] !== null
+          ? JSON.stringify(row[key])
+          : row[key]
+      )).join(",")
     )
   ];
 
@@ -1574,7 +2086,7 @@ function exportSmartStockReport() {
   const link = document.createElement("a");
 
   link.href = url;
-  link.download = "SmartStock_" + $("reportType").value + "_Report.csv";
+  link.download = "SmartStock_" + ($("reportType")?.value || "Report") + ".csv";
 
   document.body.appendChild(link);
   link.click();
@@ -1590,130 +2102,223 @@ function exportSmartStockReport() {
 async function loadEmployees() {
   if (!isPrivileged()) return;
 
+  showMessage("employeesMessage", "Loading employees...", "info");
+
   try {
     const result = await transferApi("/api/employees");
-    const data = getResponseData(result);
-    const employees = Array.isArray(data) ? data : [];
+    const employees = Array.isArray(result.data) ? result.data : [];
+    const body = $("employeesBody");
+
+    if (!body) return;
 
     if (!employees.length) {
-      $("employeesBody").innerHTML =
-        '<tr><td colspan="6">No employees found.</td></tr>';
+      body.innerHTML = '<tr><td colspan="7">No employees found.</td></tr>';
+      showMessage("employeesMessage", "No employee records found.", "info");
       return;
     }
 
-    $("employeesBody").innerHTML = employees.map(employee => {
+    body.innerHTML = employees.map(employee => {
       const id = employee.employee_id;
-      const active = String(employee.status || "").toUpperCase() === "ACTIVE";
+      const active = employee.is_active === true ||
+        String(employee.is_active).toLowerCase() === "true";
 
       return `
         <tr>
           <td>${escapeHTML(id)}</td>
-          <td>${escapeHTML(employee.employee_name || employee.name)}</td>
+          <td>${escapeHTML(employee.employee_name)}</td>
+          <td>${escapeHTML(employee.email)}</td>
           <td>${escapeHTML(employee.role)}</td>
-          <td>${escapeHTML(employee.status)}</td>
-          <td>${escapeHTML(employee.warehouse_id)}</td>
+          <td>${escapeHTML(employee.assigned_warehouse_id)}</td>
+          <td>${active ? "Active" : "Inactive"}</td>
           <td>
-            <button class="secondary"
-              onclick="changeEmployeeStatus('${escapeHTML(id)}','${active ? "INACTIVE" : "ACTIVE"}')">
+            <button type="button" class="secondary"
+              onclick="changeEmployeeStatus('${escapeHTML(id)}', ${!active})">
               ${active ? "Deactivate" : "Activate"}
             </button>
-            <button class="warning"
+            <button type="button" class="warning"
               onclick="resetEmployeePin('${escapeHTML(id)}')">
-              Reset PIN
+              Set / Reset PIN
             </button>
           </td>
-        </tr>`;
+        </tr>
+      `;
     }).join("");
+
+    showMessage("employeesMessage", employees.length + " employee record(s) loaded.", "success");
+
   } catch (error) {
     showMessage("employeesMessage", error.message, "error");
   }
 }
 
 async function createEmployee(event) {
-  event.preventDefault();
+  if (event) event.preventDefault();
 
   if (!isPrivileged()) return;
 
   const payload = {
-    employee_id: $("newEmployeeId").value.trim(),
-    employee_name: $("newEmployeeName").value.trim(),
-    pin: $("newEmployeePin").value.trim(),
-    role: $("newEmployeeRole").value,
-    warehouse_id: $("newEmployeeWarehouse").value.trim()
+    employee_name: firstElement("employeeName", "newEmployeeName")?.value.trim() || "",
+    email: firstElement("employeeEmail")?.value.trim() || "",
+    role: firstElement("employeeRole", "newEmployeeRole")?.value || "EMPLOYEE",
+    assigned_warehouse_id: firstElement("employeeWarehouse", "newEmployeeWarehouse")?.value || ""
   };
 
-  if (!/^\d{6}$/.test(payload.pin)) {
-    showMessage("employeeCreateMessage", "PIN must contain exactly 6 digits.", "error");
+  if (!payload.employee_name || !payload.email || !payload.assigned_warehouse_id) {
+    showMessage("employeeCreateMessage", "Enter the employee name, valid email and assigned warehouse.", "error");
     return;
   }
 
-  showMessage("employeeCreateMessage", "Creating employee...", "info");
+  showMessage("employeeCreateMessage", "Creating employee account...", "info");
 
   try {
-    const result = await transferApi("/api/create-employee", payload);
+    const result = await transferApi("/api/create-employee", {
+      data: payload
+    });
 
-    showMessage(
-      "employeeCreateMessage",
-      result.message || "Employee created successfully.",
-      "success"
+    const employeeId = result.employee_id;
+
+    let message = result.message || "Employee account created.";
+
+    // PIN is configured separately by the privileged user.
+    const newPin = prompt(
+      "Employee account created.\nEmployee ID: " + employeeId +
+      "\n\nEnter a six-digit PIN for this employee.\nLeave blank to set it later."
     );
 
-    $("employeeForm").reset();
+    if (newPin !== null && newPin.trim() !== "") {
+      if (!/^\d{6}$/.test(newPin.trim())) {
+        message += "\nPIN was not set because it must contain exactly six digits. Use Set / Reset PIN in the employee list.";
+      } else {
+        await transferApi("/api/set-employee-pin", {
+          employee_id: employeeId,
+          pin: newPin.trim()
+        });
+
+        message += "\nEmployee PIN configured successfully.";
+      }
+    } else {
+      message += "\nSet the employee PIN using the employee list before the employee logs in.";
+    }
+
+    showMessage("employeeCreateMessage", message, "success");
+
+    const form = firstElement("createEmployeeForm", "employeeForm");
+    if (form) form.reset();
+
     await loadEmployees();
+
   } catch (error) {
     showMessage("employeeCreateMessage", error.message, "error");
   }
 }
 
-async function changeEmployeeStatus(employeeId, status) {
-  if (!confirm(`Change ${employeeId} status to ${status}?`)) return;
+async function changeEmployeeStatus(employeeId, isActive) {
+  const action = isActive ? "activate" : "deactivate";
+
+  if (!confirm("Are you sure you want to " + action + " " + employeeId + "?")) {
+    return;
+  }
 
   try {
     await transferApi("/api/set-employee-status", {
-      employee_id: employeeId,
-      status: status
+      data: {
+        employee_id: employeeId,
+        is_active: isActive
+      }
     });
 
     showMessage("employeesMessage", "Employee status updated.", "success");
     await loadEmployees();
+
   } catch (error) {
     showMessage("employeesMessage", error.message, "error");
   }
 }
 
 async function resetEmployeePin(employeeId) {
-  const newPin = prompt("Enter a new 6-digit PIN for " + employeeId);
+  const newPin = prompt("Enter a new six-digit PIN for " + employeeId + ":");
 
   if (newPin === null) return;
 
-  if (!/^\d{6}$/.test(newPin)) {
-    showMessage("employeesMessage", "PIN must contain exactly 6 digits.", "error");
+  if (!/^\d{6}$/.test(newPin.trim())) {
+    showMessage("employeesMessage", "PIN must contain exactly six digits.", "error");
     return;
   }
 
   try {
     await transferApi("/api/set-employee-pin", {
       employee_id: employeeId,
-      pin: newPin,
-      new_pin: newPin
+      pin: newPin.trim()
     });
 
-    showMessage("employeesMessage", "Employee PIN updated.", "success");
+    showMessage("employeesMessage", "Employee PIN configured successfully.", "success");
+
   } catch (error) {
     showMessage("employeesMessage", error.message, "error");
   }
 }
 
 /* =========================================================
-   INITIALIZE
+   EVENT LISTENERS
 ========================================================= */
 
 document.addEventListener("DOMContentLoaded", function() {
+  // Support form submission without requiring inline HTML handlers.
+  const registerForm = $("registerForm");
+  if (registerForm) {
+    registerForm.addEventListener("submit", registerProduct);
+  }
+
+  const createEmployeeForm = firstElement("createEmployeeForm", "employeeForm");
+  if (createEmployeeForm) {
+    createEmployeeForm.addEventListener("submit", createEmployee);
+  }
+
+  const saleForm = $("saleForm");
+  if (saleForm) {
+    saleForm.addEventListener("submit", submitSale);
+  }
+
+  const generateReportButton = $("generateReportBtn");
+  if (generateReportButton) {
+    generateReportButton.addEventListener("click", loadSmartStockReport);
+  }
+
+  const exportReportButton = $("exportReportBtn");
+  if (exportReportButton) {
+    exportReportButton.addEventListener("click", exportSmartStockReport);
+  }
+
+  const refreshTransfersButton = $("refreshTransfersBtn");
+  if (refreshTransfersButton) {
+    refreshTransfersButton.addEventListener("click", refreshTransfers);
+  }
+
+  const refreshAlertsButton = $("refreshAlertsBtn");
+  if (refreshAlertsButton) {
+    refreshAlertsButton.addEventListener("click", refreshAlerts);
+  }
+
+  const refreshDashboardButton = $("refreshDashboardBtn");
+  if (refreshDashboardButton) {
+    refreshDashboardButton.addEventListener("click", refreshDashboard);
+  }
+
+  const refreshSalesButton = $("refreshSalesBtn");
+  if (refreshSalesButton) {
+    refreshSalesButton.addEventListener("click", loadSalesHistory);
+  }
+
+  const refreshEmployeesButton = $("refreshEmployeesBtn");
+  if (refreshEmployeesButton) {
+    refreshEmployeesButton.addEventListener("click", loadEmployees);
+  }
+
   restoreSession();
 });
-
 </script>
+
 </body>
 </html>
 
-</html>
+</main>
