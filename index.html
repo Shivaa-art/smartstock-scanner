@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -7,1755 +8,733 @@
 <script src="https://unpkg.com/html5-qrcode@2.3.8/html5-qrcode.min.js"></script>
 
 <style>
-
-/* =========================================================
-   SMARTSTOCK — PROFESSIONAL ENTERPRISE DESIGN SYSTEM
-   Stage 1: Visual redesign
-========================================================= */
-
 :root {
-  --primary: #2459a6;
-  --primary-dark: #19457f;
-  --primary-light: #eaf1fc;
-
-  --navy: #172b4d;
-  --navy-light: #263e61;
-
-  --bg: #f4f6fa;
-  --surface: #ffffff;
-  --surface-soft: #f8fafd;
-
-  --text: #1d2939;
-  --muted: #667085;
-  --border: #e4e9f0;
-
-  --success: #16845b;
-  --success-bg: #e8f6ef;
-
-  --danger: #c43d45;
-  --danger-bg: #fcebec;
-
-  --warning: #a96c13;
-  --warning-bg: #fff4df;
-
-  --info: #2863a6;
-  --info-bg: #eaf2fc;
-
-  --radius: 12px;
-  --radius-lg: 16px;
-
-  --shadow:
-    0 2px 8px rgba(16, 35, 65, 0.04),
-    0 8px 24px rgba(16, 35, 65, 0.035);
-
-  --transition: 180ms ease;
+  --primary:#2459a6;
+  --primary-dark:#19457f;
+  --primary-light:#eaf1fc;
+  --navy:#172b4d;
+  --navy-light:#263e61;
+  --bg:#f3f5f9;
+  --surface:#fff;
+  --surface-soft:#f8fafd;
+  --text:#1d2939;
+  --muted:#667085;
+  --border:#e4e9f0;
+  --success:#16845b;
+  --success-bg:#e8f6ef;
+  --danger:#c43d45;
+  --danger-bg:#fcebec;
+  --warning:#a96c13;
+  --warning-bg:#fff4df;
+  --info:#2863a6;
+  --info-bg:#eaf2fc;
+  --radius:12px;
+  --shadow:0 2px 8px rgba(16,35,65,.04),0 8px 24px rgba(16,35,65,.035);
+  --transition:180ms ease;
 }
 
-/* RESET */
-
-* {
-  box-sizing: border-box;
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;min-height:100vh;
+  font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;
+  background:var(--bg);color:var(--text);font-size:14px;line-height:1.55
 }
-
-html {
-  scroll-behavior: smooth;
-}
-
-body {
-  margin: 0;
-  min-height: 100vh;
-  font-family:
-    Inter,
-    -apple-system,
-    BlinkMacSystemFont,
-    "Segoe UI",
-    Arial,
-    sans-serif;
-  background: var(--bg);
-  color: var(--text);
-  font-size: 14px;
-  line-height: 1.55;
-}
-
-button,
-input,
-select,
-textarea {
-  font: inherit;
-}
-
-button {
-  -webkit-tap-highlight-color: transparent;
-}
+button,input,select,textarea{font:inherit}
+button{-webkit-tap-highlight-color:transparent}
 
 /* HEADER */
-
-header {
-  min-height: 76px;
-  background: var(--navy);
-  color: #ffffff;
-  padding: 14px 32px;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  flex-wrap: wrap;
-  gap: 15px;
-  box-shadow: 0 3px 12px rgba(15, 35, 65, 0.12);
-}
-
-header h1 {
-  margin: 0;
-  font-size: 23px;
-  font-weight: 750;
-  letter-spacing: -0.5px;
-}
-
-header p {
-  margin: 3px 0 0;
-  color: #bdcbe0;
-  font-size: 12px;
-  letter-spacing: 0.2px;
-}
-
-#headerUser {
-  display: flex;
-  align-items: center;
-  gap: 14px;
-  font-size: 13px;
-  font-weight: 600;
-}
-
-/* MAIN CONTAINER */
-
-.container {
-  width: 100%;
-  max-width: 1450px;
-  margin: 28px auto;
-  padding: 0 30px;
-}
-
-/* CARDS AND SECTIONS */
-
-.card {
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: var(--radius-lg);
-  padding: 25px;
-  margin-bottom: 22px;
-  box-shadow: var(--shadow);
-  min-width: 0;
-}
-
-.card h2 {
-  color: var(--navy);
-  font-size: 19px;
-  font-weight: 700;
-  letter-spacing: -0.35px;
-  margin: 0 0 16px;
-}
-
-.card h3 {
-  color: #34445c;
-  font-size: 14px;
-  font-weight: 700;
-  margin: 24px 0 12px;
-}
-
-.card p {
-  line-height: 1.6;
-}
-
-.section-heading {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 15px;
-  flex-wrap: wrap;
-  margin-bottom: 20px;
-}
-
-.section-heading h2 {
-  margin: 0;
-}
-
-.section-heading p {
-  margin: 5px 0 0;
-  color: var(--muted);
-  font-size: 13px;
-}
-
-.section-actions {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  flex-wrap: wrap;
-}
-
-/* TYPOGRAPHY */
-
-.muted {
-  color: var(--muted);
-  font-size: 13px;
-}
-
-small {
-  color: var(--muted);
-  font-size: 12px;
-}
-
-strong {
-  font-weight: 700;
-}
-
-/* FORMS */
-
-label {
-  display: block;
-  color: #344054;
-  font-size: 12px;
-  font-weight: 650;
-  margin: 15px 0 7px;
-}
-
-input,
-select,
-textarea {
-  width: 100%;
-  min-height: 43px;
-  padding: 11px 13px;
-  border: 1px solid #d5dce6;
-  border-radius: 9px;
-  background: #ffffff;
-  color: var(--text);
-  font-size: 13px;
-  outline: none;
-  transition:
-    border-color var(--transition),
-    box-shadow var(--transition),
-    background var(--transition);
-}
-
-input::placeholder,
-textarea::placeholder {
-  color: #98a2b3;
-}
-
-input:hover,
-select:hover,
-textarea:hover {
-  border-color: #aebdd0;
-}
-
-input:focus,
-select:focus,
-textarea:focus {
-  border-color: var(--primary);
-  box-shadow: 0 0 0 3px rgba(36, 89, 166, 0.12);
-}
-
-input:disabled,
-select:disabled,
-textarea:disabled {
-  background: #f2f4f7;
-  cursor: not-allowed;
-}
-
-textarea {
-  min-height: 85px;
-  resize: vertical;
-}
-
-input[type="checkbox"],
-input[type="radio"] {
-  width: auto;
-  min-height: auto;
-}
-
-input[type="date"] {
-  cursor: pointer;
-}
-
-.grid,
-.form-grid {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 16px;
-}
-
-.form-group {
-  min-width: 0;
-}
-
-.form-group label {
-  margin-top: 0;
-}
-
-.full-width {
-  grid-column: 1 / -1;
-}
-
-.form-grid textarea {
-  width: 100%;
-}
-
-/* BUTTONS */
-
-button,
-.btn {
-  display: inline-flex;
-  justify-content: center;
-  align-items: center;
-  gap: 7px;
-  min-height: 39px;
-  padding: 9px 16px;
-  margin: 5px 5px 0 0;
-  border: 1px solid transparent;
-  border-radius: 8px;
-  background: var(--primary);
-  color: #ffffff;
-  font-size: 12px;
-  font-weight: 650;
-  cursor: pointer;
-  transition:
-    background var(--transition),
-    border-color var(--transition),
-    transform var(--transition),
-    box-shadow var(--transition);
-}
-
-button:hover,
-.btn:hover {
-  background: var(--primary-dark);
-  box-shadow: 0 3px 9px rgba(36, 89, 166, 0.16);
-}
-
-button:active {
-  transform: translateY(1px);
-}
-
-button.secondary,
-.btn-secondary {
-  background: #eef2f7;
-  border-color: #e0e6ef;
-  color: #34445c;
-}
-
-button.secondary:hover,
-.btn-secondary:hover {
-  background: #e2e9f2;
-  color: var(--navy);
-}
-
-button.success {
-  background: var(--success);
-}
-
-button.success:hover {
-  background: #116c49;
-}
-
-button.danger {
-  background: var(--danger);
-}
-
-button.danger:hover {
-  background: #a82e36;
-}
-
-button.warning {
-  background: var(--warning);
-}
-
-button:disabled {
-  opacity: 0.55;
-  cursor: not-allowed;
-  box-shadow: none;
-  transform: none;
-}
-
-.button-row {
-  display: flex;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 8px;
-  margin-top: 18px;
-}
-
-/* STATUS BADGES */
-
-.status {
-  display: inline-flex;
-  align-items: center;
-  padding: 5px 10px;
-  border-radius: 20px;
-  background: #edf0f5;
-  color: #475467;
-  font-size: 10px;
-  font-weight: 750;
-  letter-spacing: 0.3px;
-  white-space: nowrap;
-}
-
-.status.available {
-  background: var(--success-bg);
-  color: var(--success);
-}
-
-.status.sold {
-  background: var(--danger-bg);
-  color: var(--danger);
-}
-
-.status.in_transit {
-  background: var(--warning-bg);
-  color: var(--warning);
-}
-
-.status.damaged,
-.status.missing {
-  background: var(--danger-bg);
-  color: var(--danger);
-}
-
-/* MESSAGES */
-
-.message {
-  padding: 12px 15px;
-  border: 1px solid transparent;
-  border-radius: 9px;
-  margin: 13px 0;
-  font-size: 12px;
-  line-height: 1.6;
-  white-space: pre-wrap;
-}
-
-.message.success {
-  background: var(--success-bg);
-  border-color: #ccebd9;
-  color: #126644;
-}
-
-.message.error {
-  background: var(--danger-bg);
-  border-color: #f5d0d2;
-  color: #a52c34;
-}
-
-.message.info {
-  background: var(--info-bg);
-  border-color: #d5e5fa;
-  color: #24558e;
-}
-
-/* TABLES */
-
-.table-wrap,
-.table-wrapper {
-  width: 100%;
-  overflow-x: auto;
-  border: 1px solid var(--border);
-  border-radius: 10px;
-  margin-top: 12px;
-  background: #ffffff;
-}
-
-table {
-  width: 100%;
-  min-width: 680px;
-  border-collapse: separate;
-  border-spacing: 0;
-  font-size: 12px;
-}
-
-th,
-td {
-  padding: 13px 14px;
-  border-bottom: 1px solid var(--border);
-  text-align: left;
-  vertical-align: middle;
-}
-
-th {
-  background: #f5f7fa;
-  color: #475467;
-  font-size: 10px;
-  font-weight: 750;
-  letter-spacing: 0.55px;
-  text-transform: uppercase;
-  white-space: nowrap;
-}
-
-td {
-  color: #344054;
-}
-
-tbody tr:last-child td {
-  border-bottom: 0;
-}
-
-tbody tr:hover td {
-  background: #f8fafd;
-}
-
-.empty-state {
-  color: var(--muted);
-  text-align: center;
-  padding: 24px;
-}
-
-/* DASHBOARD STATISTICS */
-
-.stat-grid,
-.stats-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(155px, 1fr));
-  gap: 14px;
-}
-
-.stat,
-.stat-card {
-  position: relative;
-  min-width: 0;
-  padding: 19px;
-  border: 1px solid var(--border);
-  border-radius: 12px;
-  background: #ffffff;
-  transition:
-    transform var(--transition),
-    box-shadow var(--transition),
-    border-color var(--transition);
-}
-
-.stat:hover,
-.stat-card:hover {
-  transform: translateY(-2px);
-  border-color: #c8d7ec;
-  box-shadow: var(--shadow);
-}
-
-.stat span,
-.stat-card span {
-  display: block;
-  color: var(--muted);
-  font-size: 11px;
-  font-weight: 600;
-}
-
-.stat strong,
-.stat-card strong {
-  display: block;
-  margin-top: 9px;
-  color: var(--navy);
-  font-size: 27px;
-  line-height: 1.2;
-  font-weight: 750;
-  letter-spacing: -0.8px;
-}
-
-.stat p {
-  margin: 9px 0 0;
-  font-size: 11px;
-}
-
-/* INVENTORY DETAILS */
-
-.inventory-details {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 12px;
-}
-
-.detail {
-  min-width: 0;
-  padding: 14px;
-  border: 1px solid var(--border);
-  border-radius: 10px;
-  background: var(--surface-soft);
-}
-
-.detail span {
-  display: block;
-  margin-bottom: 6px;
-  color: var(--muted);
-  font-size: 10px;
-  font-weight: 650;
-  text-transform: uppercase;
-  letter-spacing: 0.4px;
-}
-
-.detail strong {
-  display: block;
-  color: var(--text);
-  font-size: 13px;
-  overflow-wrap: anywhere;
-}
+header{
+  min-height:76px;background:var(--navy);color:#fff;padding:13px 30px;
+  display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;
+  gap:15px;box-shadow:0 3px 12px rgba(15,35,65,.12)
+}
+.header-brand{display:flex;align-items:center;gap:12px}
+.brand-mark{
+  width:42px;height:42px;border-radius:12px;background:#2c5fa8;
+  display:grid;place-items:center;font-size:21px;font-weight:800;color:#fff
+}
+header h1{margin:0;font-size:22px;font-weight:750;letter-spacing:-.5px}
+header p{margin:2px 0 0;color:#bdcbe0;font-size:11px}
+#headerUser{display:flex;align-items:center;gap:13px;font-size:13px;font-weight:600}
+#headerUser button{margin:0}
 
 /* LOGIN */
-
-#loginCard {
-  width: 100%;
-  max-width: 430px;
-  margin: 75px auto;
-  padding: 36px;
-  border-radius: 18px;
-  box-shadow:
-    0 12px 40px rgba(16, 35, 65, 0.07),
-    0 2px 8px rgba(16, 35, 65, 0.04);
+#loginCard{
+  width:calc(100% - 30px);max-width:430px;margin:75px auto;padding:35px;
+  border-radius:18px;box-shadow:0 12px 40px rgba(16,35,65,.07),0 2px 8px rgba(16,35,65,.04)
 }
+.login-logo{text-align:center;margin-bottom:22px}
+.login-logo .brand-mark{margin:0 auto 13px;width:52px;height:52px;font-size:25px}
+#loginCard h2{margin:0 0 5px;text-align:center;font-size:23px;color:var(--navy)}
+#loginCard>p{text-align:center;margin:0 0 24px}
 
-#loginCard h2 {
-  margin-bottom: 5px;
-  text-align: center;
-  font-size: 23px;
+/* APP LAYOUT */
+#appScreen{width:100%}
+.app-layout{
+  display:grid;grid-template-columns:245px minmax(0,1fr);gap:24px;
+  align-items:start;max-width:1650px;margin:25px auto;padding:0 28px
 }
-
-#loginCard > p {
-  margin-bottom: 26px;
-  text-align: center;
+.app-sidebar{
+  position:sticky;top:18px;min-height:calc(100vh - 36px);
+  padding:19px 13px;background:var(--navy);border-radius:16px;color:#fff;
+  box-shadow:0 8px 25px rgba(16,35,65,.12)
 }
-
-#loginCard label {
-  margin-top: 17px;
+.sidebar-brand{
+  display:flex;align-items:center;gap:10px;padding:5px 10px 19px;
+  border-bottom:1px solid rgba(255,255,255,.13);margin-bottom:18px
 }
-
-#loginCard button {
-  width: 100%;
-  min-height: 45px;
-  margin: 22px 0 0;
-  font-size: 13px;
+.sidebar-brand .brand-mark{width:36px;height:36px;font-size:17px;border-radius:10px}
+.sidebar-brand strong{display:block;font-size:17px;letter-spacing:-.3px}
+.sidebar-brand span{display:block;color:#b9c8dc;font-size:10px;margin-top:1px}
+.sidebar-label{
+  padding:0 11px;margin:19px 0 8px;color:#91a6c2;font-size:9px;
+  font-weight:800;letter-spacing:1.2px;text-transform:uppercase
 }
-
-/* SCANNER */
-
-#reader {
-  width: 100%;
-  max-width: 500px;
-  margin: 18px auto;
-  overflow: hidden;
-  border-radius: 12px;
+.sidebar-nav{display:flex;flex-direction:column;gap:4px}
+.sidebar-link{
+  display:flex;align-items:center;width:100%;min-height:43px;padding:9px 11px;
+  margin:0;border:0;border-radius:9px;background:transparent;color:#d5deeb;
+  text-align:left;font-size:12px;font-weight:600;cursor:pointer;
+  transition:background var(--transition),color var(--transition)
 }
-
-#reader video {
-  border-radius: 12px;
+.sidebar-link:hover{background:rgba(255,255,255,.09);color:#fff;box-shadow:none}
+.sidebar-link.active{background:#2c5fa8;color:#fff;box-shadow:0 4px 12px rgba(0,0,0,.12)}
+.nav-icon{display:inline-grid;place-items:center;width:25px;margin-right:8px;font-size:16px}
+.sidebar-bottom{
+  border-top:1px solid rgba(255,255,255,.13);margin-top:25px;padding:15px 10px 0;
+  color:#9fb1ca;font-size:10px;line-height:1.6
 }
-
-#reader button {
-  margin: 8px;
+.app-content{min-width:0}
+.page-heading{
+  display:flex;align-items:center;justify-content:space-between;gap:15px;
+  flex-wrap:wrap;margin-bottom:18px
 }
+.page-heading h2{margin:0;color:var(--navy);font-size:22px;letter-spacing:-.5px}
+.page-heading p{margin:4px 0 0;color:var(--muted);font-size:12px}
 
-#resultCard {
-  border-left: 4px solid var(--primary);
+/* CARDS */
+.card{
+  min-width:0;background:var(--surface);border:1px solid var(--border);
+  border-radius:15px;padding:23px;margin-bottom:19px;box-shadow:var(--shadow)
 }
-
-/* NESTED PANELS */
-
-#sellItemPanel,
-#requestTransferPanel {
-  margin-top: 22px;
-  background: #fbfcfe;
-  box-shadow: none;
+.card h2{color:var(--navy);font-size:18px;font-weight:700;letter-spacing:-.3px;margin:0 0 13px}
+.card h3{color:#34445c;font-size:13px;font-weight:700;margin:22px 0 11px}
+.card p{line-height:1.6}
+.section-heading{
+  display:flex;align-items:center;justify-content:space-between;gap:15px;
+  flex-wrap:wrap;margin-bottom:17px
 }
+.section-heading h2{margin:0}
+.section-heading p{margin:4px 0 0;color:var(--muted);font-size:12px}
+.section-actions{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.muted{color:var(--muted);font-size:12px}
+small{color:var(--muted);font-size:11px}
 
-#sellItemPanel {
-  border-left: 3px solid var(--success);
+/* FORMS */
+label{display:block;color:#344054;font-size:11px;font-weight:650;margin:14px 0 6px}
+input,select,textarea{
+  width:100%;min-height:42px;padding:10px 12px;border:1px solid #d5dce6;
+  border-radius:8px;background:#fff;color:var(--text);font-size:12px;outline:none;
+  transition:border-color var(--transition),box-shadow var(--transition)
 }
-
-#requestTransferPanel {
-  border-left: 3px solid var(--primary);
+input::placeholder,textarea::placeholder{color:#98a2b3}
+input:hover,select:hover,textarea:hover{border-color:#aebdd0}
+input:focus,select:focus,textarea:focus{
+  border-color:var(--primary);box-shadow:0 0 0 3px rgba(36,89,166,.12)
 }
+input:disabled,select:disabled,textarea:disabled{background:#f2f4f7;cursor:not-allowed}
+textarea{min-height:80px;resize:vertical}
+input[type=checkbox],input[type=radio]{width:auto;min-height:auto}
+input[type=date]{cursor:pointer}
+.grid,.form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.form-group{min-width:0}
+.form-group label{margin-top:0}
+.full-width{grid-column:1/-1}
 
-/* QR LABELS */
-
-.qr-labels-container {
-  margin-top: 22px;
+/* BUTTONS */
+button,.btn{
+  display:inline-flex;justify-content:center;align-items:center;gap:7px;
+  min-height:38px;padding:9px 15px;margin:4px 4px 0 0;border:1px solid transparent;
+  border-radius:8px;background:var(--primary);color:#fff;font-size:11px;
+  font-weight:650;cursor:pointer;transition:background var(--transition),transform var(--transition),box-shadow var(--transition)
 }
+button:hover,.btn:hover{background:var(--primary-dark);box-shadow:0 3px 9px rgba(36,89,166,.16)}
+button:active{transform:translateY(1px)}
+button.secondary,.btn-secondary{background:#eef2f7;border-color:#e0e6ef;color:#34445c}
+button.secondary:hover,.btn-secondary:hover{background:#e2e9f2;color:var(--navy)}
+button.success{background:var(--success)}
+button.success:hover{background:#116c49}
+button.danger{background:var(--danger)}
+button.danger:hover{background:#a82e36}
+button.warning{background:var(--warning)}
+button:disabled{opacity:.55;cursor:not-allowed;box-shadow:none;transform:none}
+.button-row{display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin-top:17px}
 
-.qr-labels-container h3 {
-  margin-bottom: 12px;
+/* MESSAGES */
+.message{
+  padding:11px 14px;border:1px solid transparent;border-radius:8px;
+  margin:12px 0;font-size:11px;line-height:1.6;white-space:pre-wrap
 }
-
-/* DIVIDERS */
-
-hr,
-.divider {
-  border: 0;
-  border-top: 1px solid var(--border);
-  margin: 23px 0;
-}
-
-/* FOOTER */
-
-footer,
-.app-footer {
-  padding: 25px 15px 30px;
-  color: var(--muted);
-  text-align: center;
-  font-size: 12px;
-}
-
-footer p {
-  margin: 0 0 4px;
-  font-weight: 650;
-}
-
-footer small {
-  color: #98a2b3;
-}
-
-/* HIDDEN ELEMENTS — KEEP THIS RULE */
-
-.hidden {
-  display: none !important;
-}
-
-/* RESPONSIVE TABLET */
-
-@media (max-width: 900px) {
-  .container {
-    padding: 0 20px;
-  }
-
-  .card {
-    padding: 20px;
-  }
-
-  .inventory-details {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-
-  .stat-grid,
-  .stats-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-}
-
-/* RESPONSIVE MOBILE */
-
-@media (max-width: 600px) {
-  body {
-    font-size: 13px;
-  }
-
-  header {
-    min-height: 68px;
-    padding: 13px 16px;
-  }
-
-  header h1 {
-    font-size: 20px;
-  }
-
-  header p {
-    font-size: 11px;
-  }
-
-  #headerUser {
-    width: 100%;
-    justify-content: space-between;
-  }
-
-  .container {
-    padding: 0 11px;
-    margin: 14px auto;
-  }
-
-  .card {
-    padding: 16px;
-    margin-bottom: 14px;
-    border-radius: 12px;
-  }
-
-  .card h2 {
-    font-size: 17px;
-  }
-
-  .card h3 {
-    font-size: 13px;
-  }
-
-  .grid,
-  .form-grid {
-    grid-template-columns: 1fr;
-    gap: 8px;
-  }
-
-  .full-width {
-    grid-column: auto;
-  }
-
-  .section-heading {
-    align-items: flex-start;
-  }
-
-  .section-actions {
-    gap: 7px;
-  }
-
-  button,
-  .btn {
-    min-height: 39px;
-    padding: 9px 12px;
-    font-size: 11px;
-  }
-
-  .inventory-details {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 8px;
-  }
-
-  .detail {
-    padding: 11px;
-  }
-
-  .stat-grid,
-  .stats-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 9px;
-  }
-
-  .stat,
-  .stat-card {
-    padding: 13px;
-  }
-
-  .stat strong,
-  .stat-card strong {
-    font-size: 22px;
-  }
-
-  #loginCard {
-    margin: 35px auto;
-    padding: 25px 19px;
-  }
-
-  .table-wrap,
-  .table-wrapper {
-    margin-top: 10px;
-  }
-
-  th,
-  td {
-    padding: 11px 10px;
-  }
-
-  footer {
-    padding: 20px 12px;
-  }
-}
-
-/* SMALL MOBILE */
-
-@media (max-width: 360px) {
-  .inventory-details,
-  .stat-grid,
-  .stats-grid {
-    grid-template-columns: 1fr;
-  }
-}
-
-/* =========================================================
-   SMARTSTOCK — STAGE 2 PROFESSIONAL DASHBOARD
-========================================================= */
-
-#appScreen {
-  width: 100%;
-  background: #f4f7fb;
-}
-
-.app-layout {
-  display: grid;
-  grid-template-columns: 258px minmax(0, 1fr);
-  gap: 26px;
-  align-items: start;
-  width: 100%;
-  max-width: 1600px;
-  margin: 0 auto;
-  padding: 28px 30px;
-}
-
-/* SIDEBAR */
-
-.app-sidebar {
-  position: sticky;
-  top: 20px;
-  min-height: calc(100vh - 40px);
-  padding: 22px 15px;
-  background: linear-gradient(180deg, #142744 0%, #1c3558 100%);
-  border: 1px solid rgba(255,255,255,.08);
-  border-radius: 18px;
-  color: #fff;
-  box-shadow: 0 12px 32px rgba(20,39,68,.12);
-}
-
-.sidebar-brand {
-  padding: 8px 12px 24px;
-  margin-bottom: 24px;
-  border-bottom: 1px solid rgba(255,255,255,.12);
-}
-
-.sidebar-brand strong {
-  display: block;
-  color: #fff;
-  font-size: 22px;
-  font-weight: 800;
-  letter-spacing: -.7px;
-}
-
-.sidebar-brand span {
-  display: block;
-  margin-top: 6px;
-  color: #aebed3;
-  font-size: 11px;
-  letter-spacing: .4px;
-}
-
-.sidebar-label {
-  padding: 0 12px;
-  margin: 22px 0 10px;
-  color: #91a8c5;
-  font-size: 10px;
-  font-weight: 800;
-  letter-spacing: 1.3px;
-  text-transform: uppercase;
-}
-
-.sidebar-nav {
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-}
-
-.sidebar-link {
-  display: flex;
-  align-items: center;
-  width: 100%;
-  min-height: 46px;
-  padding: 11px 13px;
-  margin: 0;
-  border: 1px solid transparent;
-  border-radius: 10px;
-  background: transparent;
-  color: #cbd6e5;
-  text-align: left;
-  font-size: 12px;
-  font-weight: 650;
-  cursor: pointer;
-  transition: all .2s ease;
-}
-
-.sidebar-link:hover {
-  background: rgba(255,255,255,.08);
-  color: #fff;
-  transform: translateX(2px);
-  box-shadow: none;
-}
-
-.sidebar-link.active {
-  background: #3269b5;
-  border-color: rgba(255,255,255,.12);
-  color: #fff;
-  box-shadow: 0 5px 14px rgba(0,0,0,.14);
-}
-
-.sidebar-link .nav-icon {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  flex: 0 0 26px;
-  width: 26px;
-  margin-right: 10px;
-  font-size: 16px;
-}
-
-/* MAIN CONTENT */
-
-.app-content {
-  min-width: 0;
-  width: 100%;
-}
-
-.app-content > .card {
-  width: 100%;
-  margin: 0 0 22px;
-  padding: 25px;
-  border: 1px solid #e8edf4;
-  border-radius: 15px;
-  background: #fff;
-  box-shadow: 0 4px 16px rgba(25,42,70,.035);
-}
-
-.app-content > .card h2,
-.app-content > .card h3 {
-  color: #172b4d;
-  letter-spacing: -.35px;
-}
-
-.app-content > .card h2 {
-  margin-top: 0;
-  margin-bottom: 18px;
-  font-size: 19px;
-  font-weight: 750;
-}
-
-.app-content > .card h3 {
-  font-size: 15px;
-  font-weight: 700;
-}
-
-/* CONSISTENT FORM ALIGNMENT */
-
-.app-content input,
-.app-content select,
-.app-content textarea {
-  width: 100%;
-  max-width: 100%;
-  min-height: 43px;
-  border: 1px solid #dce4ee;
-  border-radius: 8px;
-  background: #fbfcfe;
-  color: #24364b;
-  font-size: 13px;
-}
-
-.app-content input:focus,
-.app-content select:focus,
-.app-content textarea:focus {
-  border-color: #3978c9;
-  outline: none;
-  box-shadow: 0 0 0 3px rgba(57,120,201,.10);
-}
-
-.app-content label {
-  color: #52647a;
-  font-size: 12px;
-  font-weight: 650;
-}
+.message.success{background:var(--success-bg);border-color:#ccebd9;color:#126644}
+.message.error{background:var(--danger-bg);border-color:#f5d0d2;color:#a52c34}
+.message.info{background:var(--info-bg);border-color:#d5e5fa;color:#24558e}
 
 /* TABLES */
-
-.app-content table {
-  width: 100%;
-  border-collapse: separate;
-  border-spacing: 0;
-  font-size: 12px;
+.table-wrap,.table-wrapper{
+  width:100%;overflow-x:auto;border:1px solid var(--border);
+  border-radius:10px;margin-top:12px;background:#fff
 }
-
-.app-content th {
-  padding: 13px 14px;
-  background: #f3f6fa;
-  color: #52647a;
-  font-size: 10px;
-  font-weight: 800;
-  letter-spacing: .55px;
-  text-align: left;
-  text-transform: uppercase;
+table{width:100%;min-width:650px;border-collapse:separate;border-spacing:0;font-size:11px}
+th,td{padding:12px 13px;border-bottom:1px solid var(--border);text-align:left;vertical-align:middle}
+th{
+  background:#f5f7fa;color:#475467;font-size:9px;font-weight:750;
+  letter-spacing:.5px;text-transform:uppercase;white-space:nowrap
 }
+td{color:#344054}
+tbody tr:last-child td{border-bottom:0}
+tbody tr:hover td{background:#f8fafd}
+.empty-state{text-align:center;color:var(--muted);padding:22px}
 
-.app-content td {
-  padding: 13px 14px;
-  border-bottom: 1px solid #edf1f6;
-  color: #35465b;
-  vertical-align: middle;
+/* DASHBOARD STATS */
+.stat-grid,.stats-grid{
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:12px
 }
-
-.app-content tr:last-child td {
-  border-bottom: 0;
+.stat,.stat-card{
+  min-width:0;padding:17px;border:1px solid var(--border);border-radius:11px;
+  background:#fff;transition:transform var(--transition),box-shadow var(--transition)
 }
-
-/* MOBILE RESPONSIVENESS */
-
-@media (max-width: 1000px) {
-  .app-layout {
-    grid-template-columns: 215px minmax(0, 1fr);
-    gap: 17px;
-    padding: 20px 16px;
-  }
-
-  .app-content > .card {
-    padding: 19px;
-  }
+.stat:hover,.stat-card:hover{transform:translateY(-2px);box-shadow:var(--shadow)}
+.stat span,.stat-card span{display:block;color:var(--muted);font-size:10px;font-weight:600}
+.stat strong,.stat-card strong{
+  display:block;margin-top:8px;color:var(--navy);font-size:25px;
+  line-height:1.2;font-weight:750;letter-spacing:-.7px
 }
+.stat p{margin:8px 0 0;font-size:10px}
 
-@media (max-width: 700px) {
-  .app-layout {
-    display: block;
-    padding: 14px 11px;
-  }
+/* INVENTORY DETAILS */
+.inventory-details{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.detail{min-width:0;padding:13px;border:1px solid var(--border);border-radius:9px;background:var(--surface-soft)}
+.detail span{display:block;margin-bottom:5px;color:var(--muted);font-size:9px;font-weight:700;text-transform:uppercase;letter-spacing:.4px}
+.detail strong{display:block;color:var(--text);font-size:12px;overflow-wrap:anywhere}
 
-  .app-sidebar {
-    position: static;
-    min-height: auto;
-    margin-bottom: 16px;
-    padding: 14px;
-  }
-
-  .sidebar-brand {
-    padding: 4px 8px 14px;
-    margin-bottom: 12px;
-  }
-
-  .sidebar-nav {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 7px;
-  }
-
-  .sidebar-label {
-    margin: 14px 8px 8px;
-  }
-
-  .sidebar-link {
-    min-height: 42px;
-    padding: 9px;
-    font-size: 11px;
-  }
-
-  .sidebar-link .nav-icon {
-    flex-basis: 21px;
-    width: 21px;
-    margin-right: 6px;
-  }
-
-  .app-content > .card {
-    padding: 17px;
-    margin-bottom: 15px;
-  }
+/* STATUS */
+.status{
+  display:inline-flex;align-items:center;padding:5px 9px;border-radius:20px;
+  background:#edf0f5;color:#475467;font-size:9px;font-weight:750;letter-spacing:.3px;white-space:nowrap
 }
+.status.available{background:var(--success-bg);color:var(--success)}
+.status.sold{background:var(--danger-bg);color:var(--danger)}
+.status.in_transit{background:var(--warning-bg);color:var(--warning)}
+.status.damaged,.status.missing{background:var(--danger-bg);color:var(--danger)}
 
+/* MODULE DETAILS */
+#reader{width:100%;max-width:500px;margin:18px auto;overflow:hidden;border-radius:12px}
+#reader video{border-radius:12px}
+#reader button{margin:8px}
+#resultCard{border-left:4px solid var(--primary)}
+#sellItemPanel,#requestTransferPanel{margin-top:20px;background:#fbfcfe;box-shadow:none}
+#sellItemPanel{border-left:3px solid var(--success)}
+#requestTransferPanel{border-left:3px solid var(--primary)}
+.qr-labels-container{margin-top:20px}
+hr,.divider{border:0;border-top:1px solid var(--border);margin:22px 0}
+footer{padding:24px 15px 30px;color:var(--muted);text-align:center;font-size:11px}
+footer p{margin:0 0 4px;font-weight:650}
+footer small{color:#98a2b3}
+.hidden{display:none!important}
+
+/* MOBILE */
+@media(max-width:1000px){
+  .app-layout{grid-template-columns:215px minmax(0,1fr);gap:16px;padding:0 17px}
+  .app-sidebar{padding:16px 10px}
+  .inventory-details{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:700px){
+  header{padding:12px 15px;min-height:66px}
+  header h1{font-size:19px}
+  #headerUser{width:100%;justify-content:space-between}
+  .app-layout{display:block;margin:14px auto;padding:0 11px}
+  .app-sidebar{position:static;min-height:auto;margin-bottom:14px;padding:12px;border-radius:12px}
+  .sidebar-brand{padding:3px 6px 11px;margin-bottom:10px}
+  .sidebar-brand strong{font-size:16px}
+  .sidebar-label{margin:12px 6px 6px}
+  .sidebar-nav{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px}
+  .sidebar-link{min-height:38px;padding:7px;font-size:10px}
+  .nav-icon{width:20px;margin-right:4px}
+  .sidebar-bottom{display:none}
+  .card{padding:16px;margin-bottom:13px;border-radius:12px}
+  .card h2{font-size:16px}
+  .grid,.form-grid{grid-template-columns:1fr;gap:8px}
+  .full-width{grid-column:auto}
+  .section-heading{align-items:flex-start}
+  .stat-grid,.stats-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+  .stat,.stat-card{padding:12px}
+  .stat strong,.stat-card strong{font-size:21px}
+  .inventory-details{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+  .detail{padding:10px}
+  #loginCard{margin:35px auto;padding:25px 19px}
+  button,.btn{padding:8px 11px;font-size:10px}
+}
+@media(max-width:360px){
+  .inventory-details,.stat-grid,.stats-grid{grid-template-columns:1fr}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="header-brand">
+    <div class="brand-mark">S</div>
+    <div>
+      <h1>SmartStock</h1>
+      <p>Inventory, Warehouse &amp; Sales Management</p>
+    </div>
+  </div>
+  <div id="headerUser" class="hidden">
+    <span id="headerUserName"></span>
+    <button class="secondary" onclick="logout()">Logout</button>
+  </div>
+</header>
 
 <!-- LOGIN -->
 <section class="card" id="loginCard">
-  <h2>Employee Login</h2>
-  <p class="muted" style="text-align:center">Sign in to access SmartStock</p>
+  <div class="login-logo">
+    <div class="brand-mark">S</div>
+    <h2>Welcome Back</h2>
+  </div>
+  <p class="muted">Sign in to access your SmartStock workspace.</p>
 
   <label for="employeeId">Employee ID</label>
-  <input id="employeeId" autocomplete="username"
-         placeholder="Enter employee ID">
+  <input id="employeeId" autocomplete="username" placeholder="Enter employee ID">
 
   <label for="employeePin">6-Digit PIN</label>
-  <input id="employeePin" type="password" inputmode="numeric"
-         maxlength="6" autocomplete="current-password"
-         placeholder="Enter PIN">
+  <input id="employeePin" type="password" inputmode="numeric" maxlength="6"
+         autocomplete="current-password" placeholder="Enter your PIN">
 
-  <button style="width:100%" onclick="login()">Login</button>
+  <button style="width:100%;margin-top:20px" onclick="login()">Sign In</button>
   <div id="loginMessage"></div>
 </section>
 
-<!-- AUTHENTICATED APPLICATION -->
+<!-- APPLICATION -->
 <div id="appScreen" class="hidden">
-<div class="app-layout">
+  <div class="app-layout">
 
-  <!-- SIDEBAR NAVIGATION -->
-  <aside class="app-sidebar">
-
-    <div class="sidebar-brand">
-      <strong>SmartStock</strong>
-      <span>Inventory Management</span>
-    </div>
-
-    <div class="sidebar-label">Workspace</div>
-
-    <nav class="sidebar-nav">
-
-      <button type="button" class="sidebar-link active"
-              data-module="overview" onclick="showModule('overview')">
-        <span class="nav-icon">▦</span> Overview
-      </button>
-
-      <button type="button" class="sidebar-link"
-              data-module="scanner" onclick="showModule('scanner')">
-        <span class="nav-icon">▣</span> Inventory Scanner
-      </button>
-
-      <button type="button" class="sidebar-link"
-              data-module="register" onclick="showModule('register')">
-        <span class="nav-icon">＋</span> Register Stock
-      </button>
-
-      <button type="button" class="sidebar-link"
-              data-module="sales" onclick="showModule('sales')">
-        <span class="nav-icon">₹</span> Sales History
-      </button>
-
-      <button type="button" class="sidebar-link"
-              data-module="transfers" onclick="showModule('transfers')">
-        <span class="nav-icon">⇄</span> Transfers
-      </button>
-
-      <button type="button" class="sidebar-link"
-              data-module="alerts" onclick="showModule('alerts')">
-        <span class="nav-icon">⚑</span> Alerts
-      </button>
-
-    </nav>
-
-    <div class="sidebar-label">Management</div>
-
-    <nav class="sidebar-nav">
-
-      <button type="button" class="sidebar-link"
-              data-module="reports" onclick="showModule('reports')">
-        <span class="nav-icon">▤</span> Reports
-      </button>
-
-      <button type="button" class="sidebar-link"
-              data-module="employees" onclick="showModule('employees')">
-        <span class="nav-icon">♙</span> Employees
-      </button>
-
-    </nav>
-
-  </aside>
-
-  <!-- MAIN DASHBOARD CONTENT -->
-  <div class="app-content" id="appContent">
-  <!-- WELCOME -->
-  <section class="card" id="welcomeSection">
-    <div class="section-actions">
-      <div>
-        <strong id="welcomeName">Welcome</strong>
-        <div class="muted" id="welcomeRole"></div>
+    <!-- SIDEBAR -->
+    <aside class="app-sidebar">
+      <div class="sidebar-brand">
+        <div class="brand-mark">S</div>
+        <div>
+          <strong>SmartStock</strong>
+          <span>Management Workspace</span>
+        </div>
       </div>
-      <span style="flex:1"></span>
-      <button class="secondary" onclick="refreshAll()">Refresh Data</button>
-    </div>
-  </section>
 
-  <!-- STOCK OVERVIEW -->
-  <section class="card" id="stockSummaryCard">
-    <div class="section-actions">
-      <h2 style="margin:0">Stock Overview</h2>
-      <span style="flex:1"></span>
-      <button onclick="loadStockSummary()">Refresh Stock</button>
-    </div>
+      <div class="sidebar-label">Workspace</div>
+      <nav class="sidebar-nav">
+        <button type="button" class="sidebar-link active" data-module="overview" onclick="showModule('overview')">
+          <span class="nav-icon">▦</span> Overview
+        </button>
+        <button type="button" class="sidebar-link" data-module="scanner" onclick="showModule('scanner')">
+          <span class="nav-icon">▣</span> Inventory Scanner
+        </button>
+        <button type="button" class="sidebar-link admin-nav" data-module="register" onclick="showModule('register')">
+          <span class="nav-icon">＋</span> Register Stock
+        </button>
+        <button type="button" class="sidebar-link admin-nav" data-module="sales" onclick="showModule('sales')">
+          <span class="nav-icon">₹</span> Sales History
+        </button>
+        <button type="button" class="sidebar-link" data-module="transfers" onclick="showModule('transfers')">
+          <span class="nav-icon">⇄</span> Transfers
+        </button>
+        <button type="button" class="sidebar-link" data-module="alerts" onclick="showModule('alerts')">
+          <span class="nav-icon">⚑</span> Alerts
+        </button>
+      </nav>
 
-    <p class="muted">
-      View available inventory by company and by individual model.
-    </p>
+      <div class="sidebar-label admin-nav">Management</div>
+      <nav class="sidebar-nav">
+        <button type="button" class="sidebar-link admin-nav" data-module="reports" onclick="showModule('reports')">
+          <span class="nav-icon">▤</span> Reports &amp; Exports
+        </button>
+        <button type="button" class="sidebar-link admin-nav" data-module="employees" onclick="showModule('employees')">
+          <span class="nav-icon">♙</span> Employees
+        </button>
+      </nav>
 
-    <h3>Company-wise Available Stock</h3>
-    <div id="companyStock" class="stat-grid">
-      <p class="muted">Stock data will appear here.</p>
-    </div>
+      <div class="sidebar-bottom">
+        SmartStock Inventory Management<br>
+        Secure operational workspace
+      </div>
+    </aside>
 
-    <h3>Individual Model-wise Stock</h3>
-    <div class="table-wrap">
-      <table>
-        <thead>
-          <tr>
-            <th>Company</th>
-            <th>Model</th>
-            <th>Model Number</th>
-            <th>Available</th>
-            <th>Sold</th>
-            <th>In Transit</th>
-          </tr>
-        </thead>
-        <tbody id="modelStockBody">
-          <tr>
-            <td colspan="6" class="muted">No stock data loaded.</td>
-          </tr>
-        </tbody>
-      </table>
-    </div>
-    <div id="stockMessage"></div>
-  </section>
+    <!-- MAIN CONTENT -->
+    <main class="app-content">
 
-  <!-- QR SCANNER -->
-  <section class="card" id="welcomeSection">
-    <h2>Inventory Scanner</h2>
-    <p class="muted">
-      Scan an inventory QR code to view its details and available actions.
-    </p>
-
-    <div class="section-actions">
-      <button onclick="startScanner()">Start Scanner</button>
-      <button class="secondary" onclick="stopScanner()">Stop Scanner</button>
-    </div>
-
-    <div id="reader"></div>
-
-    <label for="manualQr">Or enter inventory QR code manually</label>
-    <div class="grid">
-      <input id="manualQr" placeholder="Enter inventory QR / ID">
-      <button onclick="lookupManual()">Search Inventory</button>
-    </div>
-
-    <div id="scannerMessage"></div>
-  </section>
-
-  <!-- INVENTORY RESULT -->
-  <section class="card hidden" id="resultCard">
-    <h2>Inventory Details</h2>
-    <div id="inventoryDetails" class="inventory-details"></div>
-    <div id="inventoryMessage"></div>
-
-    <!-- SALE PANEL -->
-    <section class="card hidden" id="sellItemPanel">
-      <h2>Sell Inventory</h2>
-      <p class="muted">
-        Record a customer purchase. The inventory unit will be marked as SOLD
-        after successful submission.
-      </p>
-
-      <form id="saleForm" onsubmit="submitSale(event)">
-        <div class="grid">
+      <!-- OVERVIEW MODULE -->
+      <section id="overviewModule" class="app-module">
+        <div class="page-heading">
           <div>
-            <label for="saleCustomer">Customer Name</label>
-            <input id="saleCustomer" placeholder="Customer name">
+            <h2>Overview</h2>
+            <p>Your inventory and warehouse operations at a glance.</p>
+          </div>
+          <button class="secondary" onclick="refreshAll()">↻ Refresh Data</button>
+        </div>
+
+        <section class="card" id="welcomeSection">
+          <strong id="welcomeName">Welcome</strong>
+          <div class="muted" id="welcomeRole"></div>
+        </section>
+
+        <section class="card" id="stockSummaryCard">
+          <div class="section-heading">
+            <div>
+              <h2>Stock Overview</h2>
+              <p>Available inventory by company and individual model.</p>
+            </div>
+            <button class="secondary" onclick="loadStockSummary()">Refresh Stock</button>
           </div>
 
-          <div>
-            <label for="salePhone">Customer Phone</label>
-            <input id="salePhone" type="tel"
-                   placeholder="Customer phone number">
+          <h3>Company-wise Available Stock</h3>
+          <div id="companyStock" class="stat-grid">
+            <p class="muted">Stock data will appear here.</p>
           </div>
 
+          <h3>Individual Model-wise Stock</h3>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Company</th><th>Model</th><th>Model Number</th>
+                  <th>Available</th><th>Sold</th><th>In Transit</th>
+                </tr>
+              </thead>
+              <tbody id="modelStockBody">
+                <tr><td colspan="6" class="empty-state">No stock data loaded.</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div id="stockMessage"></div>
+        </section>
+
+        <section class="card" id="adminDashboardSection">
+          <div class="section-heading">
+            <div>
+              <h2>Operational Summary</h2>
+              <p>Overall inventory and operational performance.</p>
+            </div>
+            <button class="secondary" id="refreshDashboardBtn">Refresh</button>
+          </div>
+          <div id="dashboardStats" class="stats-grid">
+            <div class="stat-card"><span>Total Products</span><strong id="dashProducts">—</strong></div>
+            <div class="stat-card"><span>Available Units</span><strong id="dashAvailable">—</strong></div>
+            <div class="stat-card"><span>Units Sold</span><strong id="dashSold">—</strong></div>
+            <div class="stat-card"><span>Pending Transfers</span><strong id="dashTransfers">—</strong></div>
+            <div class="stat-card"><span>Open Alerts</span><strong id="dashAlerts">—</strong></div>
+          </div>
+          <div id="dashboardMessage"></div>
+        </section>
+      </section>
+
+      <!-- SCANNER MODULE -->
+      <section id="scannerModule" class="app-module hidden">
+        <div class="page-heading">
           <div>
-            <label for="salePrice">Selling Price (₹)</label>
-            <input id="salePrice" type="number" min="0" step="0.01"
-                   placeholder="Enter selling price">
+            <h2>Inventory Scanner</h2>
+            <p>Scan a QR code to view stock details and perform inventory actions.</p>
           </div>
         </div>
 
-        <label for="saleRemarks">Remarks</label>
-        <textarea id="saleRemarks" placeholder="Optional remarks"></textarea>
+        <section class="card" id="scannerSection">
+          <h2>Scan Inventory</h2>
+          <p class="muted">Use your device camera or enter an inventory QR code manually.</p>
+          <div class="section-actions">
+            <button onclick="startScanner()">Start Scanner</button>
+            <button class="secondary" onclick="stopScanner()">Stop Scanner</button>
+          </div>
+          <div id="reader"></div>
+          <label for="manualQr">Inventory QR Code / ID</label>
+          <div class="grid">
+            <input id="manualQr" placeholder="Enter inventory QR / ID">
+            <button onclick="lookupManual()">Search Inventory</button>
+          </div>
+          <div id="scannerMessage"></div>
+        </section>
 
-        <button type="submit" class="success" id="submitSaleButton">
-          Confirm Sale
-        </button>
-      </form>
-      <div id="saleMessage"></div>
-    </section>
+        <section class="card hidden" id="resultCard">
+          <h2>Inventory Details</h2>
+          <div id="inventoryDetails" class="inventory-details"></div>
+          <div id="inventoryMessage"></div>
 
-    <!-- TRANSFER AND AUDIT -->
-    <section class="card hidden" id="requestTransferPanel">
-      <h2>Inventory Actions</h2>
+          <section class="card hidden" id="sellItemPanel">
+            <h2>Record a Sale</h2>
+            <p class="muted">Record the customer purchase. The inventory unit will be marked SOLD after successful submission.</p>
+            <form id="saleForm">
+              <div class="grid">
+                <div>
+                  <label for="saleCustomer">Customer Name</label>
+                  <input id="saleCustomer" placeholder="Customer name">
+                </div>
+                <div>
+                  <label for="salePhone">Customer Phone</label>
+                  <input id="salePhone" type="tel" placeholder="Customer phone number">
+                </div>
+                <div>
+                  <label for="salePrice">Selling Price (₹)</label>
+                  <input id="salePrice" type="number" min="0" step="0.01" placeholder="Enter selling price">
+                </div>
+              </div>
+              <label for="saleRemarks">Remarks</label>
+              <textarea id="saleRemarks" placeholder="Optional remarks"></textarea>
+              <button type="submit" class="success" id="submitSaleButton">Confirm Sale</button>
+            </form>
+            <div id="saleMessage"></div>
+          </section>
 
-      <h3>Request Warehouse Transfer</h3>
+          <section class="card hidden" id="requestTransferPanel">
+            <h2>Inventory Actions</h2>
+            <h3>Request Warehouse Transfer</h3>
+            <label for="transferWarehouse">Destination Warehouse ID</label>
+            <input id="transferWarehouse" placeholder="Enter destination warehouse ID">
+            <label for="transferLocation">Destination Location ID</label>
+            <input id="transferLocation" placeholder="Enter destination location ID">
+            <label for="transferRemarks">Transfer Remarks</label>
+            <textarea id="transferRemarks" placeholder="Optional remarks"></textarea>
+            <button onclick="requestTransfer()">Request Transfer</button>
+            <div id="transferRequestMessage"></div>
+            <hr>
+            <h3>Physical Stock Audit</h3>
+            <label for="auditStatus">Physical Condition</label>
+            <select id="auditStatus">
+              <option value="PRESENT">Present</option>
+              <option value="DAMAGED">Damaged</option>
+              <option value="MISSING">Missing</option>
+            </select>
+            <label for="auditRemarks">Audit Remarks</label>
+            <textarea id="auditRemarks" placeholder="Enter audit observations"></textarea>
+            <button class="secondary" onclick="submitStockAudit()">Submit Stock Audit</button>
+            <div id="auditMessage"></div>
+          </section>
+        </section>
+      </section>
 
-      <label for="transferWarehouse">Destination Warehouse ID</label>
-      <input id="transferWarehouse" placeholder="Enter destination warehouse ID">
+      <!-- REGISTER MODULE -->
+      <section id="registerModule" class="app-module hidden">
+        <div class="page-heading">
+          <div><h2>Register Stock</h2><p>Add a product model and create its individual inventory units.</p></div>
+        </div>
+        <section class="card" id="registerSection">
+          <form id="registerForm">
+            <div class="form-grid">
+              <div class="form-group">
+                <label for="regCategory">Category *</label>
+                <input id="regCategory" placeholder="e.g. Air Conditioner" required>
+              </div>
+              <div class="form-group">
+                <label for="regBrand">Brand *</label>
+                <input id="regBrand" placeholder="e.g. Daikin" required>
+              </div>
+              <div class="form-group">
+                <label for="regModel">Model *</label>
+                <input id="regModel" placeholder="e.g. 1.5 Ton Inverter AC" required>
+              </div>
+              <div class="form-group">
+                <label for="regModelNumber">Model Number</label>
+                <input id="regModelNumber" placeholder="Enter model number">
+              </div>
+              <div class="form-group">
+                <label for="regQuantity">Quantity *</label>
+                <input id="regQuantity" type="number" min="1" max="500" value="1" required>
+              </div>
+              <div class="form-group">
+                <label for="regWarehouse">Warehouse *</label>
+                <select id="regWarehouse" required><option value="">Select warehouse</option></select>
+              </div>
+              <div class="form-group">
+                <label for="regLocation">Storage Location</label>
+                <select id="regLocation"><option value="">Select location (optional)</option></select>
+              </div>
+              <div class="form-group">
+                <label for="regCostPrice">Cost Price (₹)</label>
+                <input id="regCostPrice" type="number" min="0" step="0.01" placeholder="0.00">
+              </div>
+              <div class="form-group">
+                <label for="regSellingPrice">Selling Price (₹)</label>
+                <input id="regSellingPrice" type="number" min="0" step="0.01" placeholder="0.00">
+              </div>
+              <div class="form-group full-width">
+                <label for="regSerialNumbers">Serial Numbers</label>
+                <textarea id="regSerialNumbers" rows="3" placeholder="Enter one serial number per line, or separate them with commas."></textarea>
+                <small>If provided, enter one serial number for each unit.</small>
+              </div>
+              <div class="form-group full-width">
+                <label for="regDescription">Description</label>
+                <textarea id="regDescription" rows="2" placeholder="Additional product details (optional)"></textarea>
+              </div>
+            </div>
+            <div class="button-row">
+              <button type="submit" id="registerSubmitBtn">Register Inventory</button>
+              <button type="reset" class="secondary">Clear</button>
+            </div>
+            <div id="registerMessage"></div>
+          </form>
+          <div id="qrLabelsContainer" class="qr-labels-container"></div>
+        </section>
+      </section>
 
-      <label for="transferLocation">Destination Location ID</label>
-      <input id="transferLocation" placeholder="Enter destination location ID">
+      <!-- SALES MODULE -->
+      <section id="salesModule" class="app-module hidden">
+        <div class="page-heading">
+          <div><h2>Sales History</h2><p>Review recorded customer purchases and sales details.</p></div>
+          <button class="secondary" id="refreshSalesBtn">Refresh Sales</button>
+        </div>
+        <section class="card" id="salesHistorySection">
+          <div class="table-wrapper">
+            <table>
+              <thead>
+                <tr>
+                  <th>Sale ID</th><th>Brand</th><th>Model</th><th>Serial Number</th>
+                  <th>Customer</th><th>Phone</th><th>Warehouse</th>
+                  <th>Selling Price</th><th>Sold By</th><th>Sold At</th>
+                </tr>
+              </thead>
+              <tbody id="salesBody"><tr><td colspan="10" class="empty-state">Sales history will appear here.</td></tr></tbody>
+            </table>
+          </div>
+          <div id="salesMessage"></div>
+        </section>
+      </section>
 
-      <label for="transferRemarks">Transfer Remarks</label>
-      <textarea id="transferRemarks" placeholder="Optional remarks"></textarea>
+      <!-- TRANSFERS MODULE -->
+      <section id="transfersModule" class="app-module hidden">
+        <div class="page-heading">
+          <div><h2>Transfer Management</h2><p>Review, approve, dispatch and receive stock transfers.</p></div>
+          <button class="secondary" id="refreshTransfersBtn">Refresh Transfers</button>
+        </div>
+        <section class="card" id="transferManagementSection">
+          <div class="table-wrapper">
+            <table>
+              <thead>
+                <tr>
+                  <th>Transfer ID</th><th>Inventory ID</th><th>From Warehouse</th>
+                  <th>To Warehouse</th><th>Status</th><th>Requested By</th><th>Date</th><th>Action</th>
+                </tr>
+              </thead>
+              <tbody id="transfersBody"><tr><td colspan="8" class="empty-state">Transfer records will appear here.</td></tr></tbody>
+            </table>
+          </div>
+          <div id="transfersMessage"></div>
+        </section>
+      </section>
 
-      <button onclick="requestTransfer()">Request Transfer</button>
-      <div id="transferRequestMessage"></div>
+      <!-- ALERTS MODULE -->
+      <section id="alertsModule" class="app-module hidden">
+        <div class="page-heading">
+          <div><h2>Inventory Alerts</h2><p>Monitor stock-related alerts and resolve them when addressed.</p></div>
+          <button class="secondary" id="refreshAlertsBtn">Refresh Alerts</button>
+        </div>
+        <section class="card" id="alertsSection">
+          <div class="table-wrapper">
+            <table>
+              <thead>
+                <tr>
+                  <th>Alert ID</th><th>Type</th><th>Message</th><th>Warehouse</th>
+                  <th>Created</th><th>Status</th><th>Action</th>
+                </tr>
+              </thead>
+              <tbody id="alertsBody"><tr><td colspan="7" class="empty-state">No alerts loaded.</td></tr></tbody>
+            </table>
+          </div>
+          <div id="alertsMessage"></div>
+        </section>
+      </section>
 
-      <hr>
+      <!-- REPORTS MODULE -->
+      <section id="reportsModule" class="app-module hidden">
+        <div class="page-heading">
+          <div><h2>Reports &amp; Exports</h2><p>Generate reports and export records as CSV files.</p></div>
+        </div>
+        <section class="card" id="reportsSection">
+          <div class="form-grid">
+            <div class="form-group">
+              <label for="reportType">Report Type</label>
+              <select id="reportType">
+                <option value="inventory">Inventory Report</option>
+                <option value="transfers">Transfer Report</option>
+                <option value="sales">Sales Report</option>
+                <option value="movement">Movement Log</option>
+                <option value="activity">Activity Log</option>
+                <option value="stock-counts">Stock Count Report</option>
+              </select>
+            </div>
+            <div class="form-group"><label for="reportFromDate">From Date</label><input type="date" id="reportFromDate"></div>
+            <div class="form-group"><label for="reportToDate">To Date</label><input type="date" id="reportToDate"></div>
+          </div>
+          <div class="button-row">
+            <button id="generateReportBtn">Generate Report</button>
+            <button class="secondary" id="exportReportBtn">Export CSV</button>
+          </div>
+          <div id="reportsMessage"></div>
+          <div class="table-wrapper">
+            <table>
+              <thead id="reportTableHead"><tr><th>Report</th><th>Details</th></tr></thead>
+              <tbody id="reportTableBody"><tr><td colspan="2" class="empty-state">Generate a report to view records.</td></tr></tbody>
+            </table>
+          </div>
+        </section>
+      </section>
 
-      <h3>Physical Stock Audit</h3>
+      <!-- EMPLOYEES MODULE -->
+      <section id="employeesModule" class="app-module hidden">
+        <div class="page-heading">
+          <div><h2>Employee Management</h2><p>Create employees, manage access and update PINs.</p></div>
+          <button class="secondary" id="refreshEmployeesBtn">Refresh Employees</button>
+        </div>
+        <section class="card" id="employeeManagementSection">
+          <h3>Create Employee</h3>
+          <form id="createEmployeeForm">
+            <div class="form-grid">
+              <div class="form-group"><label for="employeeName">Employee Name *</label><input id="employeeName" required placeholder="Full name"></div>
+              <div class="form-group"><label for="employeeEmail">Email *</label><input id="employeeEmail" type="email" required placeholder="employee@example.com"></div>
+              <div class="form-group">
+                <label for="employeeRole">Role *</label>
+                <select id="employeeRole" required><option value="EMPLOYEE">Employee</option><option value="ADMIN">Admin</option></select>
+              </div>
+              <div class="form-group">
+                <label for="employeeWarehouse">Assigned Warehouse *</label>
+                <select id="employeeWarehouse" required><option value="">Select warehouse</option></select>
+              </div>
+            </div>
+            <button type="submit" id="createEmployeeBtn">Create Employee</button>
+            <div id="employeeCreateMessage"></div>
+          </form>
+          <hr>
+          <h3>Employee Records</h3>
+          <div class="table-wrapper">
+            <table>
+              <thead>
+                <tr><th>Employee ID</th><th>Name</th><th>Email</th><th>Role</th><th>Warehouse</th><th>Status</th><th>Actions</th></tr>
+              </thead>
+              <tbody id="employeesBody"><tr><td colspan="7" class="empty-state">Employee records will appear here.</td></tr></tbody>
+            </table>
+          </div>
+          <div id="employeesMessage"></div>
+        </section>
+      </section>
 
-      <label for="auditStatus">Physical Condition</label>
-      <select id="auditStatus">
-        <option value="PRESENT">Present</option>
-        <option value="DAMAGED">Damaged</option>
-        <option value="MISSING">Missing</option>
-      </select>
+      <footer>
+        <p>SmartStock Inventory Management System</p>
+        <small>Inventory tracking • Warehouse management • Sales monitoring</small>
+      </footer>
 
-      <label for="auditRemarks">Audit Remarks</label>
-      <textarea id="auditRemarks" placeholder="Enter audit observations"></textarea>
-
-      <button class="secondary" onclick="submitStockAudit()">
-        Submit Stock Audit
-      </button>
-      <div id="auditMessage"></div>
-    </section>
-  </section>
-
-  <!-- PART 2 CONTINUES BELOW -->
-
-<!-- REGISTER NEW INVENTORY -->
-<section class="card" id="registerSection">
-  <div class="section-heading">
-    <div>
-      <h2>Register New Inventory</h2>
-      <p>Add a product model and create its individual stock units.</p>
-    </div>
+    </main>
   </div>
-
-  <form id="registerForm">
-    <div class="form-grid">
-      <div class="form-group">
-        <label for="regCategory">Category *</label>
-        <input id="regCategory" type="text" placeholder="e.g. Air Conditioner" required>
-      </div>
-
-      <div class="form-group">
-        <label for="regBrand">Brand *</label>
-        <input id="regBrand" type="text" placeholder="e.g. Daikin" required>
-      </div>
-
-      <div class="form-group">
-        <label for="regModel">Model *</label>
-        <input id="regModel" type="text" placeholder="e.g. 1.5 Ton Inverter AC" required>
-      </div>
-
-      <div class="form-group">
-        <label for="regModelNumber">Model Number</label>
-        <input id="regModelNumber" type="text" placeholder="Enter model number">
-      </div>
-
-      <div class="form-group">
-        <label for="regQuantity">Quantity *</label>
-        <input id="regQuantity" type="number" min="1" max="500" value="1" required>
-      </div>
-
-      <div class="form-group">
-        <label for="regWarehouse">Warehouse *</label>
-        <select id="regWarehouse" required>
-          <option value="">Select warehouse</option>
-        </select>
-      </div>
-
-      <div class="form-group">
-        <label for="regLocation">Storage Location</label>
-        <select id="regLocation">
-          <option value="">Select location (optional)</option>
-        </select>
-      </div>
-
-      <div class="form-group">
-        <label for="regCostPrice">Cost Price (₹)</label>
-        <input id="regCostPrice" type="number" min="0" step="0.01" placeholder="0.00">
-      </div>
-
-      <div class="form-group">
-        <label for="regSellingPrice">Selling Price (₹)</label>
-        <input id="regSellingPrice" type="number" min="0" step="0.01" placeholder="0.00">
-      </div>
-
-      <div class="form-group full-width">
-        <label for="regSerialNumbers">Serial Numbers</label>
-        <textarea id="regSerialNumbers" rows="3" placeholder="Enter one serial number per line, or separate them with commas."></textarea>
-        <small>Optional. If provided, enter one serial number for each unit.</small>
-      </div>
-
-      <div class="form-group full-width">
-        <label for="regDescription">Description</label>
-        <textarea id="regDescription" rows="2" placeholder="Additional product details (optional)"></textarea>
-      </div>
-    </div>
-
-    <div class="button-row">
-      <button type="submit" class="btn btn-primary" id="registerSubmitBtn">
-        Register Inventory
-      </button>
-      <button type="reset" class="btn btn-secondary">Clear</button>
-    </div>
-    <div id="registerMessage" class="message"></div>
-  </form>
-
-  <div id="qrLabelsContainer" class="qr-labels-container"></div>
-</section>
-<!-- TRANSFER MANAGEMENT -->
-<section class="card" id="transferManagementSection">
-  <div class="section-heading">
-    <div>
-      <h2>Transfer Management</h2>
-      <p>Review, approve, dispatch and receive stock transfers.</p>
-    </div>
-    <button type="button" class="btn btn-secondary" id="refreshTransfersBtn">
-      Refresh
-    </button>
-  </div>
-
-  <div class="table-wrapper">
-    <table>
-      <thead>
-        <tr>
-          <th>Transfer ID</th>
-          <th>Inventory ID</th>
-          <th>From Warehouse</th>
-          <th>To Warehouse</th>
-          <th>Status</th>
-          <th>Requested By</th>
-          <th>Date</th>
-          <th>Action</th>
-        </tr>
-      </thead>
-      <tbody id="transfersBody">
-        <tr>
-          <td colspan="8" class="empty-state">Transfer records will appear here.</td>
-        </tr>
-      </tbody>
-    </table>
-  </div>
-  <div id="transfersMessage" class="message"></div>
-</section>
-
-<!-- ALERTS -->
-<section class="card" id="alertsSection">
-  <div class="section-heading">
-    <div>
-      <h2>Inventory Alerts</h2>
-      <p>Monitor stock-related alerts and resolve them when addressed.</p>
-    </div>
-    <button type="button" class="btn btn-secondary" id="refreshAlertsBtn">
-      Refresh
-    </button>
-  </div>
-
-  <div class="table-wrapper">
-    <table>
-      <thead>
-        <tr>
-          <th>Alert ID</th>
-          <th>Type</th>
-          <th>Message</th>
-          <th>Warehouse</th>
-          <th>Created</th>
-          <th>Status</th>
-          <th>Action</th>
-        </tr>
-      </thead>
-      <tbody id="alertsBody">
-        <tr>
-          <td colspan="7" class="empty-state">No alerts loaded.</td>
-        </tr>
-      </tbody>
-    </table>
-  </div>
-  <div id="alertsMessage" class="message"></div>
-</section>
-
-<!-- ADMIN DASHBOARD -->
-<section class="card" id="adminDashboardSection">
-  <div class="section-heading">
-    <div>
-      <h2>Admin Dashboard</h2>
-      <p>Overall inventory and operational summary.</p>
-    </div>
-    <button type="button" class="btn btn-secondary" id="refreshDashboardBtn">
-      Refresh
-    </button>
-  </div>
-
-  <div id="dashboardStats" class="stats-grid">
-    <div class="stat-card">
-      <span>Total Products</span>
-      <strong id="dashProducts">—</strong>
-    </div>
-    <div class="stat-card">
-      <span>Available Units</span>
-      <strong id="dashAvailable">—</strong>
-    </div>
-    <div class="stat-card">
-      <span>Units Sold</span>
-      <strong id="dashSold">—</strong>
-    </div>
-    <div class="stat-card">
-      <span>Pending Transfers</span>
-      <strong id="dashTransfers">—</strong>
-    </div>
-    <div class="stat-card">
-      <span>Open Alerts</span>
-      <strong id="dashAlerts">—</strong>
-    </div>
-  </div>
-
-  <div id="dashboardMessage" class="message"></div>
-</section>
-
-<!-- SALES HISTORY -->
-<section class="card" id="salesHistorySection">
-  <div class="section-heading">
-    <div>
-      <h2>Sales History</h2>
-      <p>View recorded customer purchases and sales details.</p>
-    </div>
-    <button type="button" class="btn btn-secondary" id="refreshSalesBtn">
-      Refresh
-    </button>
-  </div>
-
-  <div class="table-wrapper">
-    <table>
-      <thead>
-        <tr>
-          <th>Sale ID</th>
-          <th>Brand</th>
-          <th>Model</th>
-          <th>Serial Number</th>
-          <th>Customer</th>
-          <th>Phone</th>
-          <th>Warehouse</th>
-          <th>Selling Price</th>
-          <th>Sold By</th>
-          <th>Sold At</th>
-        </tr>
-      </thead>
-      <tbody id="salesBody">
-        <tr>
-          <td colspan="10" class="empty-state">Sales history will appear here.</td>
-        </tr>
-      </tbody>
-    </table>
-  </div>
-  <div id="salesMessage" class="message"></div>
-</section>
-
-<!-- REPORTS AND EXPORTS -->
-<section class="card" id="reportsSection">
-  <div class="section-heading">
-    <div>
-      <h2>Reports & Exports</h2>
-      <p>Generate reports and export records as CSV files.</p>
-    </div>
-  </div>
-
-  <div class="form-grid">
-    <div class="form-group">
-      <label for="reportType">Report Type</label>
-      <select id="reportType">
-        <option value="inventory">Inventory Report</option>
-        <option value="transfers">Transfer Report</option>
-        <option value="sales">Sales Report</option>
-        <option value="movement">Movement Log</option>
-        <option value="activity">Activity Log</option>
-        <option value="stock-counts">Stock Count Report</option>
-      </select>
-    </div>
-
-    <div class="form-group">
-      <label for="reportFromDate">From Date</label>
-      <input type="date" id="reportFromDate">
-    </div>
-
-    <div class="form-group">
-      <label for="reportToDate">To Date</label>
-      <input type="date" id="reportToDate">
-    </div>
-  </div>
-
-  <div class="button-row">
-    <button type="button" class="btn btn-primary" id="generateReportBtn">
-      Generate Report
-    </button>
-    <button type="button" class="btn btn-secondary" id="exportReportBtn">
-      Export CSV
-    </button>
-  </div>
-
-  <div id="reportsMessage" class="message"></div>
-
-  <div class="table-wrapper">
-    <table>
-      <thead id="reportTableHead">
-        <tr>
-          <th>Report</th>
-          <th>Details</th>
-        </tr>
-      </thead>
-      <tbody id="reportTableBody">
-        <tr>
-          <td colspan="2" class="empty-state">Generate a report to view records.</td>
-        </tr>
-      </tbody>
-    </table>
-  </div>
-</section>
-
-<!-- EMPLOYEE MANAGEMENT -->
-<section class="card" id="employeeManagementSection">
-  <div class="section-heading">
-    <div>
-      <h2>Employee Management</h2>
-      <p>Create employees, manage access and update PINs.</p>
-    </div>
-    <button type="button" class="btn btn-secondary" id="refreshEmployeesBtn">
-      Refresh
-    </button>
-  </div>
-
-  <h3>Create Employee</h3>
-
-  <form id="createEmployeeForm">
-    <div class="form-grid">
-      <div class="form-group">
-        <label for="employeeName">Employee Name *</label>
-        <input id="employeeName" type="text" required placeholder="Full name">
-      </div>
-
-      <div class="form-group">
-        <label for="employeeEmail">Email</label>
-        <input id="employeeEmail" type="email" placeholder="employee@example.com">
-      </div>
-
-      <div class="form-group">
-        <label for="employeeRole">Role *</label>
-        <select id="employeeRole" required>
-          <option value="EMPLOYEE">Employee</option>
-          <option value="ADMIN">Admin</option>
-        </select>
-      </div>
-
-      <div class="form-group">
-        <label for="employeeWarehouse">Assigned Warehouse</label>
-        <select id="employeeWarehouse">
-          <option value="">Select warehouse</option>
-        </select>
-      </div>
-    </div>
-
-    <button type="submit" class="btn btn-primary" id="createEmployeeBtn">
-      Create Employee
-    </button>
-    <div id="employeeCreateMessage" class="message"></div>
-  </form>
-
-  <div class="divider"></div>
-
-  <h3>Employee Records</h3>
-
-  <div class="table-wrapper">
-    <table>
-      <thead>
-        <tr>
-          <th>Employee ID</th>
-          <th>Name</th>
-          <th>Email</th>
-          <th>Role</th>
-          <th>Warehouse</th>
-          <th>Status</th>
-          <th>Actions</th>
-        </tr>
-      </thead>
-      <tbody id="employeesBody">
-        <tr>
-          <td colspan="7" class="empty-state">Employee records will appear here.</td>
-        </tr>
-      </tbody>
-    </table>
-  </div>
-
-  <div id="employeesMessage" class="message"></div>
-</section>
-
-</main>
-
-<footer class="app-footer">
-  <p>SmartStock Inventory Management System</p>
-  <small>Inventory tracking • Warehouse management • Sales monitoring</small>
-</footer>
-
-  </div>
-  <!-- END MAIN DASHBOARD CONTENT -->
-
 </div>
-<!-- END APP LAYOUT -->
-</div>
-<!-- END APP SCREEN -->
 
 <script>
 /* =========================================================
-   SMARTSTOCK — COMPLETE FRONTEND JAVASCRIPT
-   Backend: Google Apps Script
-   API: Cloudflare Worker
+   SMARTSTOCK — FRONTEND APPLICATION
+   Existing Cloudflare Worker API preserved
 ========================================================= */
 
 const WORKER_URL = "https://smartstock-api.ramunishivaakiran.workers.dev";
@@ -1768,374 +747,308 @@ let html5QrCode = null;
 let reportRows = [];
 let reportHeaders = [];
 let cachedWarehouses = [];
+let activeModule = "overview";
 
-/* =========================================================
-   COMMON HELPERS
-========================================================= */
+/* COMMON HELPERS */
 
-function $(id) {
-  return document.getElementById(id);
-}
+function $(id){return document.getElementById(id)}
 
-function firstElement(...ids) {
-  for (const id of ids) {
-    const element = $(id);
-    if (element) return element;
-  }
+function firstElement(...ids){
+  for(const id of ids){const element=$(id);if(element)return element}
   return null;
 }
 
-function setText(id, value) {
-  const element = $(id);
-  if (element) element.textContent = value ?? "";
+function setText(id,value){
+  const element=$(id);
+  if(element)element.textContent=value??"";
 }
 
-function escapeHTML(value) {
-  return String(value ?? "").replace(/[&<>"']/g, char => ({
-    "&": "&amp;",
-    "<": "&lt;",
-    ">": "&gt;",
-    '"': "&quot;",
-    "'": "&#39;"
+function escapeHTML(value){
+  return String(value??"").replace(/[&<>"']/g,char=>({
+    "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
   })[char]);
 }
 
-function showMessage(id, message, type = "info") {
-  const element = $(id);
-  if (!element) return;
-
-  element.innerHTML = message
-    ? `<div class="message ${type}">${escapeHTML(message)}</div>`
-    : "";
+function showMessage(id,message,type="info"){
+  const element=$(id);
+  if(!element)return;
+  element.innerHTML=message?`<div class="message ${type}">${escapeHTML(message)}</div>`:"";
 }
 
-function formatCurrency(value) {
-  if (value === "" || value === null || value === undefined) return "—";
-
-  const amount = Number(value);
-  if (!Number.isFinite(amount)) return "—";
-
-  return new Intl.NumberFormat("en-IN", {
-    style: "currency",
-    currency: "INR",
-    maximumFractionDigits: 2
+function formatCurrency(value){
+  if(value===""||value===null||value===undefined)return "—";
+  const amount=Number(value);
+  if(!Number.isFinite(amount))return "—";
+  return new Intl.NumberFormat("en-IN",{
+    style:"currency",currency:"INR",maximumFractionDigits:2
   }).format(amount);
 }
 
-function formatDate(value) {
-  if (!value) return "—";
-
-  const date = new Date(value);
-  if (Number.isNaN(date.getTime())) return String(value);
-
+function formatDate(value){
+  if(!value)return "—";
+  const date=new Date(value);
+  if(Number.isNaN(date.getTime()))return String(value);
   return date.toLocaleString("en-IN");
 }
 
-function getRole() {
-  return String(currentEmployee?.role || "").toUpperCase();
+function getRole(){
+  return String(currentEmployee?.role||"").toUpperCase();
 }
 
-function isPrivileged() {
-  return ["ADMIN", "OWNER"].includes(getRole());
+function isPrivileged(){
+  return ["ADMIN","OWNER"].includes(getRole());
 }
 
-function getResponseData(result) {
-  return result?.data ?? result?.result ?? result;
+function getEmployeeName(employee){
+  return employee?.employee_name||employee?.name||employee?.employee_id||"Employee";
 }
 
-function getEmployeeName(employee) {
-  return employee?.employee_name ||
-    employee?.name ||
-    employee?.employee_id ||
-    "Employee";
-}
+/* API CONNECTION */
 
-/* =========================================================
-   API CONNECTION
-========================================================= */
-
-async function apiRequest(endpoint, payload = {}) {
-  const response = await fetch(WORKER_URL + endpoint, {
-    method: "POST",
-    headers: {
-      "Content-Type": "application/json"
-    },
-    body: JSON.stringify(payload)
+async function apiRequest(endpoint,payload={}){
+  const response=await fetch(WORKER_URL+endpoint,{
+    method:"POST",
+    headers:{"Content-Type":"application/json"},
+    body:JSON.stringify(payload)
   });
 
-  const responseText = await response.text();
-
+  const responseText=await response.text();
   let result;
 
-  try {
-    result = JSON.parse(responseText);
-  } catch {
-    throw new Error("The server returned an invalid response.");
-  }
+  try{result=JSON.parse(responseText)}
+  catch{throw new Error("The server returned an invalid response.")}
 
-  if (!response.ok || result.success === false) {
-    throw new Error(result.message || "The request could not be completed.");
+  if(!response.ok||result.success===false){
+    throw new Error(result.message||"The request could not be completed.");
   }
-
   return result;
 }
 
-async function transferApi(endpoint, payload = {}) {
-  if (!sessionToken) {
-    throw new Error("Your session has expired. Please log in again.");
-  }
-
-  return apiRequest(endpoint, {
-    ...payload,
-    token: sessionToken
-  });
+async function transferApi(endpoint,payload={}){
+  if(!sessionToken)throw new Error("Your session has expired. Please log in again.");
+  return apiRequest(endpoint,{...payload,token:sessionToken});
 }
 
-/* =========================================================
-   LOGIN AND SESSION MANAGEMENT
-========================================================= */
+/* LOGIN AND SESSION */
 
-async function login() {
-  const employeeId = firstElement("employeeId", "loginEmployeeId")?.value.trim();
-  const pin = firstElement("employeePin", "loginPin")?.value.trim();
+async function login(){
+  const employeeId=$("employeeId")?.value.trim();
+  const pin=$("employeePin")?.value.trim();
 
-  if (!employeeId || !pin) {
-    showMessage("loginMessage", "Enter your Employee ID and six-digit PIN.", "error");
+  if(!employeeId||!pin){
+    showMessage("loginMessage","Enter your Employee ID and six-digit PIN.","error");
     return;
   }
 
-  showMessage("loginMessage", "Signing in...", "info");
+  showMessage("loginMessage","Signing in...","info");
 
-  try {
-    const result = await apiRequest("/api/login", {
-      employee_id: employeeId,
-      pin: pin
-    });
+  try{
+    const result=await apiRequest("/api/login",{employee_id:employeeId,pin});
+    const token=result.token||result.data?.token;
+    const employee=result.employee||result.data?.employee;
 
-    const token = result.token || result.data?.token;
-    const employee = result.employee || result.data?.employee;
+    if(!token||!employee)throw new Error("Login response is missing the employee session.");
 
-    if (!token || !employee) {
-      throw new Error("Login response is missing the employee session.");
-    }
+    sessionToken=token;
+    currentEmployee=employee;
 
-    sessionToken = token;
-    currentEmployee = employee;
-
-    sessionStorage.setItem(SESSION_KEY, JSON.stringify({
-      token: sessionToken,
-      employee: currentEmployee
+    sessionStorage.setItem(SESSION_KEY,JSON.stringify({
+      token:sessionToken,employee:currentEmployee
     }));
 
     showAuthenticatedScreen(employee);
-
-  } catch (error) {
-    showMessage("loginMessage", error.message, "error");
+  }catch(error){
+    showMessage("loginMessage",error.message,"error");
   }
 }
 
-function showAuthenticatedScreen(employee) {
-  currentEmployee = employee;
+function showAuthenticatedScreen(employee){
+  currentEmployee=employee;
 
-  const loginCard = firstElement("loginCard", "loginSection");
-  const appScreen = $("appScreen");
+  $("loginCard")?.classList.add("hidden");
+  $("appScreen")?.classList.remove("hidden");
+  $("headerUser")?.classList.remove("hidden");
 
-  if (loginCard) loginCard.classList.add("hidden");
-  if (appScreen) appScreen.classList.remove("hidden");
+  const name=getEmployeeName(employee);
+  setText("headerUserName",name);
+  setText("welcomeName","Welcome, "+name);
+  setText("welcomeRole","Role: "+getRole());
 
-  const headerUser = $("headerUser");
-  if (headerUser) headerUser.classList.remove("hidden");
-
-  const name = getEmployeeName(employee);
-
-  setText("headerUserName", name);
-  setText("welcomeName", "Welcome, " + name);
-  setText("welcomeRole", "Role: " + getRole());
-
-  const privileged = isPrivileged();
-
-  [
-    "adminDashboardSection",
-    "salesHistorySection",
-    "reportsSection",
-    "employeeManagementSection",
-    "dashboardCard",
-    "salesCard",
-    "reportsCard",
-    "employeesCard"
-  ].forEach(id => {
-    const element = $(id);
-    if (element) element.classList.toggle("hidden", !privileged);
+  document.querySelectorAll(".admin-nav").forEach(element=>{
+    element.classList.toggle("hidden",!isPrivileged());
   });
 
-  [
-    "registerSection",
-    "registerCard"
-  ].forEach(id => {
-    const element = $(id);
-    if (element) element.classList.toggle("hidden", !privileged);
-  });
+  $("adminDashboardSection")?.classList.toggle("hidden",!isPrivileged());
 
-  refreshAll(); showModule("overview");
+  refreshAll();
+  showModule("overview");
 }
 
-async function restoreSession() {
-  const saved = sessionStorage.getItem(SESSION_KEY);
-  if (!saved) return;
+async function restoreSession(){
+  const saved=sessionStorage.getItem(SESSION_KEY);
+  if(!saved)return;
 
-  try {
-    const parsed = JSON.parse(saved);
+  try{
+    const parsed=JSON.parse(saved);
+    sessionToken=parsed.token||"";
+    currentEmployee=parsed.employee||null;
 
-    sessionToken = parsed.token || "";
-    currentEmployee = parsed.employee || null;
+    if(!sessionToken)throw new Error("No saved session.");
 
-    if (!sessionToken) throw new Error("No saved session.");
+    const result=await apiRequest("/api/validate",{token:sessionToken});
+    currentEmployee=result.employee||result.data?.employee||currentEmployee;
 
-    const result = await apiRequest("/api/validate", {
-      token: sessionToken
-    });
+    if(!currentEmployee)throw new Error("Employee information could not be restored.");
 
-    currentEmployee = result.employee || result.data?.employee || currentEmployee;
-
-    if (!currentEmployee) {
-      throw new Error("Employee information could not be restored.");
-    }
-        sessionStorage.setItem(SESSION_KEY, JSON.stringify({
-      token: sessionToken,
-      employee: currentEmployee
+    sessionStorage.setItem(SESSION_KEY,JSON.stringify({
+      token:sessionToken,employee:currentEmployee
     }));
 
     showAuthenticatedScreen(currentEmployee);
-
-  } catch (error) {
+  }catch(error){
     sessionStorage.removeItem(SESSION_KEY);
-    sessionToken = "";
-    currentEmployee = null;
+    sessionToken="";
+    currentEmployee=null;
   }
 }
 
-async function logout() {
-  try {
-    if (sessionToken) {
-      await apiRequest("/api/logout", {
-        token: sessionToken
-      });
-    }
-  } catch (error) {
-    console.warn("Logout:", error.message);
+async function logout(){
+  try{
+    if(sessionToken)await apiRequest("/api/logout",{token:sessionToken});
+  }catch(error){
+    console.warn("Logout:",error.message);
   }
 
   await stopScanner();
-
   sessionStorage.removeItem(SESSION_KEY);
 
-  sessionToken = "";
-  currentEmployee = null;
-  currentInventory = null;
+  sessionToken="";
+  currentEmployee=null;
+  currentInventory=null;
+  activeModule="overview";
 
-  const appScreen = $("appScreen");
-  if (appScreen) appScreen.classList.add("hidden");
+  $("appScreen")?.classList.add("hidden");
+  $("headerUser")?.classList.add("hidden");
+  $("loginCard")?.classList.remove("hidden");
 
-  const headerUser = $("headerUser");
-  if (headerUser) headerUser.classList.add("hidden");
+  if($("employeePin"))$("employeePin").value="";
+  if($("employeeId"))$("employeeId").value="";
 
-  const loginCard = firstElement("loginCard", "loginSection");
-  if (loginCard) loginCard.classList.remove("hidden");
+  const resultCard=$("resultCard");
+  if(resultCard)resultCard.classList.add("hidden");
 
-  const pinField = firstElement("employeePin", "loginPin");
-  if (pinField) pinField.value = "";
-
-  showMessage("loginMessage", "");
-  const resultCard = firstElement("resultCard", "inventoryResult");
-  if (resultCard) resultCard.classList.add("hidden");
+  showMessage("loginMessage","");
 }
 
-/* =========================================================
-   WAREHOUSE DROPDOWNS
-========================================================= */
+/* MODULE NAVIGATION */
 
-function populateWarehouseSelect(id, warehouses, placeholder) {
-  const select = $(id);
-  if (!select) return;
+async function showModule(moduleName){
+  if(!sessionToken||!currentEmployee)return;
 
-  const previousValue = select.value;
+  const privileged=isPrivileged();
+  const privilegedModules=["register","sales","reports","employees"];
 
-  select.innerHTML = `<option value="">${escapeHTML(placeholder)}</option>`;
+  if(privilegedModules.includes(moduleName)&&!privileged)return;
 
-  warehouses.forEach(warehouse => {
-    const warehouseId = warehouse.warehouse_id;
-    const warehouseName = warehouse.warehouse_name || warehouseId;
+  const modules={
+    overview:"overviewModule",
+    scanner:"scannerModule",
+    register:"registerModule",
+    sales:"salesModule",
+    transfers:"transfersModule",
+    alerts:"alertsModule",
+    reports:"reportsModule",
+    employees:"employeesModule"
+  };
 
-    if (!warehouseId) return;
+  if(!modules[moduleName])moduleName="overview";
 
-    const option = document.createElement("option");
-    option.value = warehouseId;
-    option.textContent = warehouseName + " (" + warehouseId + ")";
+  if(activeModule==="scanner"&&moduleName!=="scanner"){
+    await stopScanner();
+  }
+
+  Object.values(modules).forEach(id=>{
+    $(id)?.classList.add("hidden");
+  });
+
+  $(modules[moduleName])?.classList.remove("hidden");
+  activeModule=moduleName;
+
+  document.querySelectorAll(".sidebar-link").forEach(button=>{
+    button.classList.toggle("active",button.dataset.module===moduleName);
+  });
+
+  if(moduleName==="overview"){
+    loadStockSummary();
+    if(privileged)refreshDashboard();
+  }
+
+  if(moduleName==="transfers")refreshTransfers();
+  if(moduleName==="alerts")refreshAlerts();
+  if(moduleName==="sales")loadSalesHistory();
+  if(moduleName==="employees")loadEmployees();
+
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+
+/* WAREHOUSE DROPDOWNS */
+
+function populateWarehouseSelect(id,warehouses,placeholder){
+  const select=$(id);
+  if(!select)return;
+
+  const previousValue=select.value;
+  select.innerHTML=`<option value="">${escapeHTML(placeholder)}</option>`;
+
+  warehouses.forEach(warehouse=>{
+    const warehouseId=warehouse.warehouse_id;
+    const warehouseName=warehouse.warehouse_name||warehouseId;
+    if(!warehouseId)return;
+
+    const option=document.createElement("option");
+    option.value=warehouseId;
+    option.textContent=warehouseName+" ("+warehouseId+")";
     select.appendChild(option);
   });
 
-  if (previousValue) select.value = previousValue;
+  if(previousValue)select.value=previousValue;
 }
 
-function loadWarehouseDropdowns() {
-  let warehouses = cachedWarehouses.slice();
+function loadWarehouseDropdowns(){
+  let warehouses=cachedWarehouses.slice();
 
-  // An employee can always see their own assigned warehouse.
-  if (!isPrivileged() && currentEmployee?.assigned_warehouse_id) {
-    const ownId = currentEmployee.assigned_warehouse_id;
-
-    if (!warehouses.some(w => String(w.warehouse_id) === String(ownId))) {
-      warehouses.push({
-        warehouse_id: ownId,
-        warehouse_name: ownId
-      });
+  if(!isPrivileged()&&currentEmployee?.assigned_warehouse_id){
+    const ownId=currentEmployee.assigned_warehouse_id;
+    if(!warehouses.some(w=>String(w.warehouse_id)===String(ownId))){
+      warehouses.push({warehouse_id:ownId,warehouse_name:ownId});
     }
   }
 
-  populateWarehouseSelect(
-    "regWarehouse",
-    warehouses,
-    "Select warehouse"
-  );
-
-  populateWarehouseSelect(
-    "employeeWarehouse",
-    warehouses,
-    "Select warehouse"
-  );
-
-  populateWarehouseSelect(
-    "transferWarehouse",
-    warehouses,
-    "Select destination warehouse"
-  );
+  populateWarehouseSelect("regWarehouse",warehouses,"Select warehouse");
+  populateWarehouseSelect("employeeWarehouse",warehouses,"Select warehouse");
 }
 
-async function loadWarehouseDataFromDashboard(data) {
-  const summaries = data?.warehouse_summary;
-
-  if (Array.isArray(summaries)) {
-    cachedWarehouses = summaries.map(item => ({
-      warehouse_id: item.warehouse_id,
-      warehouse_name: item.warehouse_name
+async function loadWarehouseDataFromDashboard(data){
+  const summaries=data?.warehouse_summary;
+  if(Array.isArray(summaries)){
+    cachedWarehouses=summaries.map(item=>({
+      warehouse_id:item.warehouse_id,
+      warehouse_name:item.warehouse_name
     }));
-
     loadWarehouseDropdowns();
   }
 }
 
-/* =========================================================
-   REFRESH ALL MODULES
-========================================================= */
+/* REFRESH ALL */
 
-async function refreshAll() {
-  if (!sessionToken) return;
+async function refreshAll(){
+  if(!sessionToken)return;
 
   await loadStockSummary();
   await refreshTransfers();
   await refreshAlerts();
 
-  if (isPrivileged()) {
+  if(isPrivileged()){
     await refreshDashboard();
     await loadSalesHistory();
     await loadEmployees();
@@ -2144,289 +1057,218 @@ async function refreshAll() {
   loadWarehouseDropdowns();
 }
 
-/* =========================================================
-   QR SCANNER
-========================================================= */
+/* QR SCANNER */
 
-async function startScanner() {
-  try {
-    if (!window.Html5Qrcode) {
-      throw new Error("QR scanner library could not be loaded.");
-    }
+async function startScanner(){
+  try{
+    if(!window.Html5Qrcode)throw new Error("QR scanner library could not be loaded.");
 
-    if (!html5QrCode) {
-      html5QrCode = new Html5Qrcode("reader");
-    }
+    if(!html5QrCode)html5QrCode=new Html5Qrcode("reader");
 
-    const cameras = await Html5Qrcode.getCameras();
-
-    if (!cameras || cameras.length === 0) {
-      throw new Error("No camera was found.");
-    }
+    const cameras=await Html5Qrcode.getCameras();
+    if(!cameras||!cameras.length)throw new Error("No camera was found.");
 
     await html5QrCode.start(
       cameras[0].id,
-      {
-        fps: 10,
-        qrbox: { width: 250, height: 250 }
-      },
-      async decodedText => {
+      {fps:10,qrbox:{width:250,height:250}},
+      async decodedText=>{
         await stopScanner();
-
-        const manualInput = firstElement("manualQr", "qrInput");
-        if (manualInput) manualInput.value = decodedText;
-
+        if($("manualQr"))$("manualQr").value=decodedText;
         await lookupInventory(decodedText);
       },
-      () => {}
+      ()=>{}
     );
 
-    showMessage("scannerMessage", "Scanner started.", "success");
-
-  } catch (error) {
-    showMessage("scannerMessage", error.message, "error");
+    showMessage("scannerMessage","Scanner started.","success");
+  }catch(error){
+    showMessage("scannerMessage",error.message,"error");
   }
 }
 
-async function stopScanner() {
-  if (!html5QrCode) return;
+async function stopScanner(){
+  if(!html5QrCode)return;
 
-  try {
-    const state = html5QrCode.getState();
-
-    if (state === 2) {
+  try{
+    if(html5QrCode.isScanning){
       await html5QrCode.stop();
     }
-  } catch (error) {
-    console.warn("Scanner stop:", error.message);
+  }catch(error){
+    console.warn("Scanner stop:",error.message);
   }
 }
 
-async function lookupManual() {
-  const input = firstElement("manualQr", "qrInput");
-  const value = input?.value.trim();
+async function lookupManual(){
+  const value=$("manualQr")?.value.trim();
 
-  if (!value) {
-    showMessage("scannerMessage", "Enter an inventory QR code or serial number.", "error");
+  if(!value){
+    showMessage("scannerMessage","Enter an inventory QR code or serial number.","error");
     return;
   }
-
   await lookupInventory(value);
 }
 
-async function lookupInventory(qrValue) {
-  showMessage("scannerMessage", "Searching inventory...", "info");
+async function lookupInventory(qrValue){
+  showMessage("scannerMessage","Searching inventory...","info");
 
-  try {
-    // Backend expects the field name "qr".
-    const result = await transferApi("/api/lookup", {
-      qr: qrValue
-    });
+  try{
+    const result=await transferApi("/api/lookup",{qr:qrValue});
 
-    const inventory = result.inventory || {};
-    const product = result.product || {};
-    const warehouse = result.warehouse || {};
-    const location = result.location || {};
+    const inventory=result.inventory||{};
+    const product=result.product||{};
+    const warehouse=result.warehouse||{};
+    const location=result.location||{};
 
-    const combined = {
-      inventory_id: inventory.inventory_id || "",
-      product_id: product.product_id || "",
-      category: product.category || "",
-      brand: product.brand || "",
-      model: product.model || "",
-      model_number: product.model_number || "",
-      description: product.description || "",
-      serial_number: inventory.serial_number || "",
-      warehouse_id: warehouse.warehouse_id || "",
-      warehouse_name: warehouse.warehouse_name || "",
-      location_id: location?.location_id || "",
-      rack_code: location?.rack_code || "",
-      shelf_code: location?.shelf_code || "",
-      status: inventory.status || "",
-      condition: inventory.condition || ""
+    const combined={
+      inventory_id:inventory.inventory_id||"",
+      product_id:product.product_id||"",
+      category:product.category||"",
+      brand:product.brand||"",
+      model:product.model||"",
+      model_number:product.model_number||"",
+      description:product.description||"",
+      serial_number:inventory.serial_number||"",
+      warehouse_id:warehouse.warehouse_id||"",
+      warehouse_name:warehouse.warehouse_name||"",
+      location_id:location?.location_id||"",
+      rack_code:location?.rack_code||"",
+      shelf_code:location?.shelf_code||"",
+      status:inventory.status||"",
+      condition:inventory.condition||""
     };
 
     displayInventory(combined);
-
-    showMessage("scannerMessage", "Inventory found successfully.", "success");
-
-  } catch (error) {
-    currentInventory = null;
-
-    const resultCard = firstElement("resultCard", "inventoryResult");
-    if (resultCard) resultCard.classList.add("hidden");
-
-    showMessage("scannerMessage", error.message, "error");
+    showMessage("scannerMessage","Inventory found successfully.","success");
+  }catch(error){
+    currentInventory=null;
+    $("resultCard")?.classList.add("hidden");
+    showMessage("scannerMessage",error.message,"error");
   }
 }
 
-/* =========================================================
-   DISPLAY INVENTORY DETAILS
-========================================================= */
+/* INVENTORY DETAILS */
 
-function displayInventory(inventory) {
-  currentInventory = inventory;
+function displayInventory(inventory){
+  currentInventory=inventory;
+  $("resultCard")?.classList.remove("hidden");
 
-  const resultCard = firstElement("resultCard", "inventoryResult");
-  if (resultCard) resultCard.classList.remove("hidden");
-
-  const details = firstElement("inventoryDetails", "inventoryInfo");
-
-  if (details) {
-    const fields = [
-      ["Inventory ID", inventory.inventory_id],
-      ["Product ID", inventory.product_id],
-      ["Category", inventory.category],
-      ["Company / Brand", inventory.brand],
-      ["Model", inventory.model],
-      ["Model Number", inventory.model_number],
-      ["Serial Number", inventory.serial_number],
-      ["Warehouse", inventory.warehouse_name || inventory.warehouse_id],
-      ["Location", inventory.location_id],
-      ["Rack", inventory.rack_code],
-      ["Shelf", inventory.shelf_code],
-      ["Condition", inventory.condition],
-      ["Status", inventory.status]
+  const details=$("inventoryDetails");
+  if(details){
+    const fields=[
+      ["Inventory ID",inventory.inventory_id],
+      ["Product ID",inventory.product_id],
+      ["Category",inventory.category],
+      ["Company / Brand",inventory.brand],
+      ["Model",inventory.model],
+      ["Model Number",inventory.model_number],
+      ["Serial Number",inventory.serial_number],
+      ["Warehouse",inventory.warehouse_name||inventory.warehouse_id],
+      ["Location",inventory.location_id],
+      ["Rack",inventory.rack_code],
+      ["Shelf",inventory.shelf_code],
+      ["Condition",inventory.condition],
+      ["Status",inventory.status]
     ];
 
-    details.innerHTML = fields.map(([label, value]) => `
+    details.innerHTML=fields.map(([label,value])=>`
       <div class="detail">
         <span>${escapeHTML(label)}</span>
-        <strong>${escapeHTML(value || "—")}</strong>
+        <strong>${escapeHTML(value||"—")}</strong>
       </div>
     `).join("");
   }
 
-  const available = String(inventory.status || "").toUpperCase() === "AVAILABLE";
+  const available=String(inventory.status||"").toUpperCase()==="AVAILABLE";
+  $("sellItemPanel")?.classList.toggle("hidden",!available);
+  $("requestTransferPanel")?.classList.toggle("hidden",!available);
 
-  [
-    "sellItemPanel",
-    "salePanel"
-  ].forEach(id => {
-    const element = $(id);
-    if (element) element.classList.toggle("hidden", !available);
-  });
-
-  [
-    "requestTransferPanel",
-    "inventoryActionsPanel"
-  ].forEach(id => {
-    const element = $(id);
-    if (element) element.classList.toggle("hidden", !available);
-  });
-
-  const saleForm = firstElement("saleForm");
-  if (saleForm) saleForm.reset();
-
-  showMessage("saleMessage", "");
-  showMessage("inventoryMessage", "");
+  $("saleForm")?.reset();
+  showMessage("saleMessage","");
+  showMessage("inventoryMessage","");
+  showMessage("transferRequestMessage","");
+  showMessage("auditMessage","");
 }
 
-/* =========================================================
-   SALES — RECORD CUSTOMER PURCHASE
-========================================================= */
+/* SALES — MARK ITEM SOLD */
 
-async function submitSale(event) {
-  if (event) event.preventDefault();
+async function submitSale(event){
+  if(event)event.preventDefault();
 
-  if (!currentInventory?.inventory_id) {
-    showMessage("saleMessage", "Scan an inventory item first.", "error");
+  if(!currentInventory?.inventory_id){
+    showMessage("saleMessage","Scan an inventory item first.","error");
     return;
   }
 
-  if (String(currentInventory.status).toUpperCase() !== "AVAILABLE") {
-    showMessage("saleMessage", "Only available inventory can be sold.", "error");
+  if(String(currentInventory.status).toUpperCase()!=="AVAILABLE"){
+    showMessage("saleMessage","Only available inventory can be sold.","error");
     return;
   }
 
-  const customerName = firstElement("saleCustomer", "customerName")?.value.trim() || "";
-  const customerPhone = firstElement("salePhone", "customerPhone")?.value.trim() || "";
-  const priceInput = firstElement("salePrice", "sellingPrice");
-  const remarksInput = firstElement("saleRemarks", "saleNotes");
+  const customerName=$("saleCustomer")?.value.trim()||"";
+  const customerPhone=$("salePhone")?.value.trim()||"";
+  const priceText=$("salePrice")?.value.trim()||"";
 
-  const priceText = priceInput?.value.trim() || "";
-
-  if (priceText !== "" && (!Number.isFinite(Number(priceText)) || Number(priceText) < 0)) {
-    showMessage("saleMessage", "Enter a valid selling price.", "error");
+  if(priceText!==""&&(!Number.isFinite(Number(priceText))||Number(priceText)<0)){
+    showMessage("saleMessage","Enter a valid selling price.","error");
     return;
   }
 
-  const saleData = {
-    customer_name: customerName,
-    customer_phone: customerPhone,
-    selling_price: priceText === "" ? "" : Number(priceText),
-    remarks: remarksInput?.value.trim() || ""
+  const saleData={
+    customer_name:customerName,
+    customer_phone:customerPhone,
+    selling_price:priceText===""?"":Number(priceText),
+    remarks:$("saleRemarks")?.value.trim()||""
   };
 
-  const button = firstElement("submitSaleButton", "confirmSaleButton");
-  if (button) {
-    button.disabled = true;
-    button.textContent = "Recording Sale...";
-  }
+  const button=$("submitSaleButton");
+  if(button){button.disabled=true;button.textContent="Recording Sale..."}
 
-  showMessage("saleMessage", "Processing sale...", "info");
+  showMessage("saleMessage","Processing sale...","info");
 
-  try {
-    const result = await transferApi("/api/mark-sold", {
-      inventory_id: currentInventory.inventory_id,
-      data: saleData
+  try{
+    const result=await transferApi("/api/mark-sold",{
+      inventory_id:currentInventory.inventory_id,
+      data:saleData
     });
 
-    currentInventory.status = "SOLD";
-
+    currentInventory.status="SOLD";
     displayInventory(currentInventory);
 
     showMessage(
       "inventoryMessage",
-      "Sale recorded successfully. Sale ID: " + (result.sale_id || "Recorded"),
+      "Sale recorded successfully. Sale ID: "+(result.sale_id||"Recorded"),
       "success"
     );
-
-    showMessage("saleMessage", "Sale completed and stock updated.", "success");
+    showMessage("saleMessage","Sale completed and stock updated.","success");
 
     await loadStockSummary();
-
-    if (isPrivileged()) {
-      await loadSalesHistory();
-    }
-
-  } catch (error) {
-    showMessage("saleMessage", error.message, "error");
-
-  } finally {
-    if (button) {
-      button.disabled = false;
-      button.textContent = "Confirm Sale";
-    }
+    if(isPrivileged())await loadSalesHistory();
+  }catch(error){
+    showMessage("saleMessage",error.message,"error");
+  }finally{
+    if(button){button.disabled=false;button.textContent="Confirm Sale"}
   }
 }
 
-/* =========================================================
-   SALES HISTORY — ADMIN / OWNER
-========================================================= */
+/* SALES HISTORY */
 
-async function loadSalesHistory() {
-  if (!isPrivileged()) return;
+async function loadSalesHistory(){
+  if(!isPrivileged())return;
 
-  showMessage("salesMessage", "Loading sales history...", "info");
+  showMessage("salesMessage","Loading sales history...","info");
 
-  try {
-    const result = await transferApi("/api/sales", {
-      limit: 500
-    });
+  try{
+    const result=await transferApi("/api/sales",{limit:500});
+    const sales=Array.isArray(result.data)?result.data:[];
+    const body=$("salesBody");
+    if(!body)return;
 
-    const sales = Array.isArray(result.data) ? result.data : [];
-    const body = $("salesBody");
-
-    if (!body) return;
-
-    if (!sales.length) {
-      body.innerHTML = '<tr><td colspan="10">No sales recorded yet.</td></tr>';
-      showMessage("salesMessage", "No sales records found.", "info");
+    if(!sales.length){
+      body.innerHTML='<tr><td colspan="10" class="empty-state">No sales recorded yet.</td></tr>';
+      showMessage("salesMessage","No sales records found.","info");
       return;
     }
 
-    body.innerHTML = sales.map(sale => `
+    body.innerHTML=sales.map(sale=>`
       <tr>
         <td>${escapeHTML(sale.sale_id)}</td>
         <td>${escapeHTML(sale.brand)}</td>
@@ -2441,70 +1283,53 @@ async function loadSalesHistory() {
       </tr>
     `).join("");
 
-    showMessage("salesMessage", sales.length + " sales record(s) loaded.", "success");
-
-  } catch (error) {
-    showMessage("salesMessage", error.message, "error");
+    showMessage("salesMessage",sales.length+" sales record(s) loaded.","success");
+  }catch(error){
+    showMessage("salesMessage",error.message,"error");
   }
 }
 
-/* =========================================================
-   STOCK OVERVIEW — COMPANY AND MODEL-WISE
-========================================================= */
+/* STOCK SUMMARY */
 
-async function loadStockSummary() {
-  showMessage("stockMessage", "Loading stock summary...", "info");
+async function loadStockSummary(){
+  showMessage("stockMessage","Loading stock summary...","info");
 
-  try {
-    const result = await transferApi("/api/stock-summary");
-    const rows = Array.isArray(result.data) ? result.data : [];
+  try{
+    const result=await transferApi("/api/stock-summary");
+    const rows=Array.isArray(result.data)?result.data:[];
+    const companyContainer=$("companyStock");
+    const modelBody=$("modelStockBody");
 
-    const companyContainer = $("companyStock");
-    const modelBody = $("modelStockBody");
-
-    if (!rows.length) {
-      if (companyContainer) {
-        companyContainer.innerHTML = '<p class="muted">No stock records found.</p>';
-      }
-
-      if (modelBody) {
-        modelBody.innerHTML = '<tr><td colspan="6">No stock records found.</td></tr>';
-      }
-
-      showMessage("stockMessage", "No stock data found.", "info");
+    if(!rows.length){
+      if(companyContainer)companyContainer.innerHTML='<p class="muted">No stock records found.</p>';
+      if(modelBody)modelBody.innerHTML='<tr><td colspan="6" class="empty-state">No stock records found.</td></tr>';
+      showMessage("stockMessage","No stock data found.","info");
       return;
     }
 
-    // Group individual models into company totals.
-    const companies = {};
+    const companies={};
 
-    rows.forEach(item => {
-      const brand = item.brand || "Unspecified";
+    rows.forEach(item=>{
+      const brand=item.brand||"Unspecified";
 
-      if (!companies[brand]) {
-        companies[brand] = {
-          available: 0,
-          sold: 0,
-          total: 0
-        };
+      if(!companies[brand]){
+        companies[brand]={available:0,sold:0,total:0};
       }
 
-      companies[brand].available += Number(item.available_units || 0);
-      companies[brand].sold += Number(item.sold_units || 0);
+      companies[brand].available+=Number(item.available_units||0);
+      companies[brand].sold+=Number(item.sold_units||0);
 
-      companies[brand].total += Number(item.total_units ??
-        (
-          Number(item.available_units || 0) +
-          Number(item.sold_units || 0) +
-          Number(item.in_transit_units || 0) +
-          Number(item.damaged_units || 0) +
-          Number(item.missing_units || 0)
-        )
-      );
+      companies[brand].total+=Number(item.total_units??(
+        Number(item.available_units||0)+
+        Number(item.sold_units||0)+
+        Number(item.in_transit_units||0)+
+        Number(item.damaged_units||0)+
+        Number(item.missing_units||0)
+      ));
     });
 
-    if (companyContainer) {
-      companyContainer.innerHTML = Object.entries(companies).map(([brand, values]) => `
+    if(companyContainer){
+      companyContainer.innerHTML=Object.entries(companies).map(([brand,values])=>`
         <div class="stat">
           <span>${escapeHTML(brand)}</span>
           <strong>${values.available}</strong>
@@ -2514,940 +1339,617 @@ async function loadStockSummary() {
       `).join("");
     }
 
-    // Each model stays as an individual row.
-    if (modelBody) {
-      modelBody.innerHTML = rows.map(item => `
+    if(modelBody){
+      modelBody.innerHTML=rows.map(item=>`
         <tr>
-          <td>${escapeHTML(item.brand || "—")}</td>
-          <td>${escapeHTML(item.model || "—")}</td>
-          <td>${escapeHTML(item.model_number || "—")}</td>
-          <td><strong>${Number(item.available_units || 0)}</strong></td>
-          <td>${Number(item.sold_units || 0)}</td>
-          <td>${Number(item.in_transit_units || 0)}</td>
+          <td>${escapeHTML(item.brand||"—")}</td>
+          <td>${escapeHTML(item.model||"—")}</td>
+          <td>${escapeHTML(item.model_number||"—")}</td>
+          <td><strong>${Number(item.available_units||0)}</strong></td>
+          <td>${Number(item.sold_units||0)}</td>
+          <td>${Number(item.in_transit_units||0)}</td>
         </tr>
       `).join("");
     }
 
-    showMessage("stockMessage", "Stock summary updated successfully.", "success");
-
-  } catch (error) {
-    showMessage("stockMessage", error.message, "error");
+    showMessage("stockMessage","Stock summary updated successfully.","success");
+  }catch(error){
+    showMessage("stockMessage",error.message,"error");
   }
 }
 
-/* =========================================================
-   REGISTER NEW PRODUCT AND INVENTORY UNITS
-========================================================= */
+/* REGISTER INVENTORY */
 
-async function registerProduct(event) {
-  if (event) event.preventDefault();
+async function registerProduct(event){
+  if(event)event.preventDefault();
 
-  if (!isPrivileged()) {
-    showMessage("registerMessage", "Only Admin or Owner can register inventory.", "error");
+  if(!isPrivileged()){
+    showMessage("registerMessage","Only Admin or Owner can register inventory.","error");
     return;
   }
 
-  const serialText = firstElement("regSerialNumbers")?.value || "";
+  const serialText=$("regSerialNumbers")?.value||"";
+  const serialNumbers=serialText.split(/[\n,]+/).map(v=>v.trim()).filter(Boolean);
+  const quantity=Number($("regQuantity")?.value||1);
 
-  const serialNumbers = serialText
-    .split(/[\n,]+/)
-    .map(value => value.trim())
-    .filter(Boolean);
-
-  const quantity = Number(firstElement("regQuantity")?.value || 1);
-
-  const payload = {
-    category: firstElement("regCategory")?.value.trim() || "",
-    brand: firstElement("regBrand")?.value.trim() || "",
-    model: firstElement("regModel")?.value.trim() || "",
-    model_number: firstElement("regModelNumber")?.value.trim() || "",
-    quantity: quantity,
-    warehouse_id: firstElement("regWarehouse")?.value || "",
-    location_id: firstElement("regLocation")?.value || "",
-    serial_numbers: serialNumbers,
-    description: firstElement("regDescription")?.value.trim() || "",
-    cost_price: firstElement("regCostPrice")?.value || "",
-    selling_price: firstElement("regSellingPrice")?.value || ""
+  const payload={
+    category:$("regCategory")?.value.trim()||"",
+    brand:$("regBrand")?.value.trim()||"",
+    model:$("regModel")?.value.trim()||"",
+    model_number:$("regModelNumber")?.value.trim()||"",
+    quantity,
+    warehouse_id:$("regWarehouse")?.value||"",
+    location_id:$("regLocation")?.value||"",
+    serial_numbers:serialNumbers,
+    description:$("regDescription")?.value.trim()||"",
+    cost_price:$("regCostPrice")?.value||"",
+    selling_price:$("regSellingPrice")?.value||""
   };
 
-  if (!payload.category || !payload.brand || !payload.model || !payload.warehouse_id) {
-    showMessage("registerMessage", "Complete all required fields.", "error");
+  if(!payload.category||!payload.brand||!payload.model||!payload.warehouse_id){
+    showMessage("registerMessage","Complete all required fields.","error");
     return;
   }
 
-  if (!Number.isInteger(quantity) || quantity < 1 || quantity > 500) {
-    showMessage("registerMessage", "Quantity must be between 1 and 500.", "error");
+  if(!Number.isInteger(quantity)||quantity<1||quantity>500){
+    showMessage("registerMessage","Quantity must be between 1 and 500.","error");
     return;
   }
 
-  if (serialNumbers.length && serialNumbers.length !== quantity) {
-    showMessage(
-      "registerMessage",
-      "If you enter serial numbers, provide exactly one for each inventory unit.",
-      "error"
-    );
+  if(serialNumbers.length&&serialNumbers.length!==quantity){
+    showMessage("registerMessage","If you enter serial numbers, provide exactly one for each inventory unit.","error");
     return;
   }
 
-  const button = firstElement("registerSubmitBtn");
-  if (button) {
-    button.disabled = true;
-    button.textContent = "Registering...";
-  }
+  const button=$("registerSubmitBtn");
+  if(button){button.disabled=true;button.textContent="Registering..."}
 
-  showMessage("registerMessage", "Registering product and inventory units...", "info");
+  showMessage("registerMessage","Registering product and inventory units...","info");
 
-  try {
-    const result = await transferApi("/api/register-product", {
-      data: payload
-    });
+  try{
+    const result=await transferApi("/api/register-product",{data:payload});
 
-    const details = [
-      result.message || "Inventory registered successfully.",
-      "Product ID: " + (result.product_id || "Created"),
-      "Units created: " + (result.quantity_created || quantity)
+    const details=[
+      result.message||"Inventory registered successfully.",
+      "Product ID: "+(result.product_id||"Created"),
+      "Units created: "+(result.quantity_created||quantity)
     ].join("\n");
 
-    showMessage("registerMessage", details, "success");
+    showMessage("registerMessage",details,"success");
 
-    const qrContainer = $("qrLabelsContainer");
+    const qrContainer=$("qrLabelsContainer");
+    if(qrContainer){
+      const units=result.inventory_units||result.qr_labels||[];
 
-    if (qrContainer) {
-      const units = result.inventory_units || result.qr_labels || [];
-
-      if (units.length) {
-        qrContainer.innerHTML = `
+      if(units.length){
+        qrContainer.innerHTML=`
           <h3>Generated Inventory Units</h3>
           <div class="table-wrapper">
             <table>
               <thead><tr><th>Inventory ID</th><th>QR Code ID</th></tr></thead>
-              <tbody>
-                ${units.map(unit => `
-                  <tr>
-                    <td>${escapeHTML(unit.inventory_id || unit)}</td>
-                    <td>${escapeHTML(unit.qr_code_id || unit.inventory_id || unit)}</td>
-                  </tr>
-                `).join("")}
-              </tbody>
+              <tbody>${units.map(unit=>`
+                <tr>
+                  <td>${escapeHTML(unit.inventory_id||unit)}</td>
+                  <td>${escapeHTML(unit.qr_code_id||unit.inventory_id||unit)}</td>
+                </tr>
+              `).join("")}</tbody>
             </table>
-          </div>
-        `;
-      } else {
-        qrContainer.innerHTML = "";
+          </div>`;
+      }else{
+        qrContainer.innerHTML="";
       }
     }
 
-    const form = $("registerForm");
-    if (form) form.reset();
-
+    $("registerForm")?.reset();
     await loadStockSummary();
-
-  } catch (error) {
-    showMessage("registerMessage", error.message, "error");
-
-  } finally {
-    if (button) {
-      button.disabled = false;
-      button.textContent = "Register Inventory";
-    }
+  }catch(error){
+    showMessage("registerMessage",error.message,"error");
+  }finally{
+    if(button){button.disabled=false;button.textContent="Register Inventory"}
   }
 }
 
-/* =========================================================
-   TRANSFER REQUEST
-========================================================= */
+/* TRANSFER REQUEST */
 
-async function requestTransfer() {
-  if (!currentInventory?.inventory_id) {
-    showMessage("transferRequestMessage", "Scan an inventory item first.", "error");
+async function requestTransfer(){
+  if(!currentInventory?.inventory_id){
+    showMessage("transferRequestMessage","Scan an inventory item first.","error");
     return;
   }
 
-  const destination = firstElement("transferWarehouse", "transferToWarehouse")?.value.trim();
-  const location = firstElement("transferLocation", "transferToLocation")?.value.trim() || "";
-  const remarks = firstElement("transferRemarks")?.value.trim() || "";
+  const destination=$("transferWarehouse")?.value.trim();
+  const location=$("transferLocation")?.value.trim()||"";
+  const remarks=$("transferRemarks")?.value.trim()||"";
 
-  if (!destination) {
-    showMessage("transferRequestMessage", "Select or enter the destination warehouse.", "error");
+  if(!destination){
+    showMessage("transferRequestMessage","Enter the destination warehouse ID.","error");
     return;
   }
 
-  if (destination === currentInventory.warehouse_id) {
-    showMessage("transferRequestMessage", "Destination must be different from the current warehouse.", "error");
+  if(destination===currentInventory.warehouse_id){
+    showMessage("transferRequestMessage","Destination must be different from the current warehouse.","error");
     return;
   }
 
-  showMessage("transferRequestMessage", "Submitting transfer request...", "info");
+  showMessage("transferRequestMessage","Submitting transfer request...","info");
 
-  try {
-    const result = await transferApi("/api/request-transfer", {
-      inventory_ids: [currentInventory.inventory_id],
-      to_warehouse_id: destination,
-      to_location_id: location,
-      remarks: remarks
+  try{
+    const result=await transferApi("/api/request-transfer",{
+      inventory_ids:[currentInventory.inventory_id],
+      to_warehouse_id:destination,
+      to_location_id:location,
+      remarks
     });
 
-    showMessage(
-      "transferRequestMessage",
-      result.message || "Transfer request submitted successfully.",
-      "success"
-    );
-
+    showMessage("transferRequestMessage",result.message||"Transfer request submitted successfully.","success");
     await refreshTransfers();
-
-  } catch (error) {
-    showMessage("transferRequestMessage", error.message, "error");
+  }catch(error){
+    showMessage("transferRequestMessage",error.message,"error");
   }
 }
 
-/* =========================================================
-   TRANSFER MANAGEMENT
-========================================================= */
+/* TRANSFER MANAGEMENT */
 
-async function refreshTransfers() {
-  if (!sessionToken) return;
+async function refreshTransfers(){
+  if(!sessionToken)return;
 
-  try {
-    const result = await transferApi("/api/transfers");
-    const transfers = Array.isArray(result.data) ? result.data : [];
-    const body = $("transfersBody");
+  try{
+    const result=await transferApi("/api/transfers");
+    const transfers=Array.isArray(result.data)?result.data:[];
+    const body=$("transfersBody");
+    if(!body)return;
 
-    if (!body) return;
-
-    if (!transfers.length) {
-      body.innerHTML = '<tr><td colspan="8">No transfers found.</td></tr>';
+    if(!transfers.length){
+      body.innerHTML='<tr><td colspan="8" class="empty-state">No transfers found.</td></tr>';
       return;
     }
 
-    body.innerHTML = transfers.map(transfer => {
-      const status = String(transfer.status || "").toUpperCase();
-      const id = transfer.transfer_id;
+    body.innerHTML=transfers.map(transfer=>{
+      const status=String(transfer.status||"").toUpperCase();
+      const id=transfer.transfer_id;
+      let actions="";
 
-      let actions = "";
-
-      if (isPrivileged() && status === "REQUESTED") {
-        actions += `
-          <button type="button" onclick="approveTransfer('${escapeHTML(id)}')">Approve</button>
-          <button type="button" class="danger" onclick="cancelTransfer('${escapeHTML(id)}')">Cancel</button>
-        `;
+      if(isPrivileged()&&status==="REQUESTED"){
+        actions+=`<button type="button" onclick="approveTransfer('${escapeHTML(id)}')">Approve</button>
+          <button type="button" class="danger" onclick="cancelTransfer('${escapeHTML(id)}')">Cancel</button>`;
       }
 
-      if (status === "APPROVED") {
-        actions += `
-          <button type="button" onclick="dispatchTransfer('${escapeHTML(id)}')">Dispatch</button>
-        `;
+      if(status==="APPROVED"){
+        actions+=`<button type="button" onclick="dispatchTransfer('${escapeHTML(id)}')">Dispatch</button>`;
       }
 
-      // Backend transfer status after dispatch is DISPATCHED.
-      if (status === "DISPATCHED") {
-        actions += `
-          <button type="button" class="success" onclick="receiveTransfer('${escapeHTML(id)}')">Receive</button>
-        `;
+      if(status==="DISPATCHED"){
+        actions+=`<button type="button" class="success" onclick="receiveTransfer('${escapeHTML(id)}')">Receive</button>`;
       }
 
-      return `
-        <tr>
-          <td>${escapeHTML(id)}</td>
-          <td>${escapeHTML(transfer.inventory_id)}</td>
-          <td>${escapeHTML(transfer.from_warehouse_id)}</td>
-          <td>${escapeHTML(transfer.to_warehouse_id)}</td>
-          <td><span class="status">${escapeHTML(status)}</span></td>
-          <td>${escapeHTML(transfer.initiated_by)}</td>
-          <td>${escapeHTML(formatDate(transfer.requested_at))}</td>
-          <td>${actions || "—"}</td>
-        </tr>
-      `;
+      return `<tr>
+        <td>${escapeHTML(id)}</td>
+        <td>${escapeHTML(transfer.inventory_id)}</td>
+        <td>${escapeHTML(transfer.from_warehouse_id)}</td>
+        <td>${escapeHTML(transfer.to_warehouse_id)}</td>
+        <td><span class="status">${escapeHTML(status)}</span></td>
+        <td>${escapeHTML(transfer.initiated_by)}</td>
+        <td>${escapeHTML(formatDate(transfer.requested_at))}</td>
+        <td>${actions||"—"}</td>
+      </tr>`;
     }).join("");
-
-  } catch (error) {
-    showMessage("transfersMessage", error.message, "error");
-    showMessage("transferMessage", error.message, "error");
+  }catch(error){
+    showMessage("transfersMessage",error.message,"error");
   }
 }
 
-async function runTransferAction(endpoint, transferId, message) {
-  try {
-    await transferApi(endpoint, {
-      transfer_id: transferId
-    });
-
-    showMessage("transfersMessage", message, "success");
-    showMessage("transferMessage", message, "success");
-
+async function runTransferAction(endpoint,transferId,message){
+  try{
+    await transferApi(endpoint,{transfer_id:transferId});
+    showMessage("transfersMessage",message,"success");
     await refreshTransfers();
     await loadStockSummary();
-
-  } catch (error) {
-    showMessage("transfersMessage", error.message, "error");
-    showMessage("transferMessage", error.message, "error");
+  }catch(error){
+    showMessage("transfersMessage",error.message,"error");
   }
 }
 
-function approveTransfer(id) {
-  runTransferAction("/api/approve-transfer", id, "Transfer approved.");
+function approveTransfer(id){runTransferAction("/api/approve-transfer",id,"Transfer approved.")}
+function dispatchTransfer(id){runTransferAction("/api/dispatch-transfer",id,"Transfer dispatched.")}
+function receiveTransfer(id){runTransferAction("/api/receive-transfer",id,"Transfer received.")}
+
+function cancelTransfer(id){
+  if(!confirm("Are you sure you want to cancel this transfer?"))return;
+  runTransferAction("/api/cancel-transfer",id,"Transfer cancelled.");
 }
 
-function dispatchTransfer(id) {
-  runTransferAction("/api/dispatch-transfer", id, "Transfer dispatched.");
-}
+/* STOCK AUDIT */
 
-function receiveTransfer(id) {
-  runTransferAction("/api/receive-transfer", id, "Transfer received.");
-}
-
-function cancelTransfer(id) {
-  if (!confirm("Are you sure you want to cancel this transfer?")) return;
-
-  runTransferAction("/api/cancel-transfer", id, "Transfer cancelled.");
-}
-
-/* =========================================================
-   PHYSICAL STOCK AUDIT
-========================================================= */
-
-async function submitStockAudit() {
-  if (!currentInventory?.inventory_id) {
-    showMessage("auditMessage", "Scan an inventory item first.", "error");
+async function submitStockAudit(){
+  if(!currentInventory?.inventory_id){
+    showMessage("auditMessage","Scan an inventory item first.","error");
     return;
   }
 
-  const physicalStatus = $("auditStatus")?.value || "";
+  const physicalStatus=$("auditStatus")?.value||"";
 
-  if (!["PRESENT", "DAMAGED", "MISSING"].includes(physicalStatus)) {
-    showMessage("auditMessage", "Select a valid physical stock status.", "error");
+  if(!["PRESENT","DAMAGED","MISSING"].includes(physicalStatus)){
+    showMessage("auditMessage","Select a valid physical stock status.","error");
     return;
   }
 
-  showMessage("auditMessage", "Submitting stock audit...", "info");
+  showMessage("auditMessage","Submitting stock audit...","info");
 
-  try {
-    await transferApi("/api/stock-count", {
-      inventory_id: currentInventory.inventory_id,
-      physical_status: physicalStatus,
-      remarks: $("auditRemarks")?.value.trim() || ""
+  try{
+    await transferApi("/api/stock-count",{
+      inventory_id:currentInventory.inventory_id,
+      physical_status:physicalStatus,
+      remarks:$("auditRemarks")?.value.trim()||""
     });
 
-    showMessage("auditMessage", "Stock audit submitted successfully.", "success");
-
+    showMessage("auditMessage","Stock audit submitted successfully.","success");
     await loadStockSummary();
     await refreshAlerts();
-
-  } catch (error) {
-    showMessage("auditMessage", error.message, "error");
+  }catch(error){
+    showMessage("auditMessage",error.message,"error");
   }
 }
 
-/* =========================================================
-   ALERT MANAGEMENT
-========================================================= */
+/* ALERT MANAGEMENT */
 
-async function refreshAlerts() {
-  if (!sessionToken) return;
+async function refreshAlerts(){
+  if(!sessionToken)return;
 
-  try {
-    const result = await transferApi("/api/alerts");
-    const alerts = Array.isArray(result.data) ? result.data : [];
-    const body = $("alertsBody");
+  try{
+    const result=await transferApi("/api/alerts");
+    const alerts=Array.isArray(result.data)?result.data:[];
+    const body=$("alertsBody");
+    if(!body)return;
 
-    if (!body) return;
-
-    if (!alerts.length) {
-      body.innerHTML = '<tr><td colspan="7">No open alerts found.</td></tr>';
+    if(!alerts.length){
+      body.innerHTML='<tr><td colspan="7" class="empty-state">No open alerts found.</td></tr>';
       return;
     }
 
-    body.innerHTML = alerts.map(alert => {
-      const id = alert.alert_id;
+    body.innerHTML=alerts.map(alert=>{
+      const id=alert.alert_id;
+      const action=String(alert.status).toUpperCase()==="OPEN"
+        ?`<button type="button" class="success" onclick="resolveAlert('${escapeHTML(id)}')">Resolve</button>`
+        :"—";
 
-      const action = String(alert.status).toUpperCase() === "OPEN"
-        ? `<button type="button" class="success" onclick="resolveAlert('${escapeHTML(id)}')">Resolve</button>`
-        : "—";
-
-      return `
-        <tr>
-          <td>${escapeHTML(id)}</td>
-          <td>${escapeHTML(alert.alert_type)}</td>
-          <td>${escapeHTML(alert.message)}</td>
-          <td>${escapeHTML(alert.warehouse_id)}</td>
-          <td>${escapeHTML(formatDate(alert.created_at))}</td>
-          <td>${escapeHTML(alert.status)}</td>
-          <td>${action}</td>
-        </tr>
-      `;
+      return `<tr>
+        <td>${escapeHTML(id)}</td>
+        <td>${escapeHTML(alert.alert_type)}</td>
+        <td>${escapeHTML(alert.message)}</td>
+        <td>${escapeHTML(alert.warehouse_id)}</td>
+        <td>${escapeHTML(formatDate(alert.created_at))}</td>
+        <td>${escapeHTML(alert.status)}</td>
+        <td>${action}</td>
+      </tr>`;
     }).join("");
-
-  } catch (error) {
-    showMessage("alertsMessage", error.message, "error");
+  }catch(error){
+    showMessage("alertsMessage",error.message,"error");
   }
 }
 
-async function resolveAlert(alertId) {
-  try {
-    await transferApi("/api/resolve-alert", {
-      alert_id: alertId
-    });
-
-    showMessage("alertsMessage", "Alert resolved successfully.", "success");
+async function resolveAlert(alertId){
+  try{
+    await transferApi("/api/resolve-alert",{alert_id:alertId});
+    showMessage("alertsMessage","Alert resolved successfully.","success");
     await refreshAlerts();
-
-  } catch (error) {
-    showMessage("alertsMessage", error.message, "error");
+  }catch(error){
+    showMessage("alertsMessage",error.message,"error");
   }
 }
 
-/* =========================================================
-   ADMIN DASHBOARD
-========================================================= */
+/* ADMIN DASHBOARD */
 
-async function refreshDashboard() {
-  if (!isPrivileged()) return;
+async function refreshDashboard(){
+  if(!isPrivileged())return;
 
-  showMessage("dashboardMessage", "Loading dashboard...", "info");
+  showMessage("dashboardMessage","Loading dashboard...","info");
 
-  try {
-    const result = await transferApi("/api/dashboard");
-    const data = result.data || {};
+  try{
+    const result=await transferApi("/api/dashboard");
+    const data=result.data||{};
 
-    const stats = [
-      ["Total Products", data.total_products],
-      ["Total Inventory Units", data.total_inventory_units],
-      ["Available Units", data.available_units],
-      ["Sold Units", data.sold_units],
-      ["In Transit", data.in_transit_units],
-      ["Pending Transfers", data.pending_transfers],
-      ["Open Alerts", data.open_alerts]
+    const stats=[
+      ["Total Products",data.total_products],
+      ["Total Inventory Units",data.total_inventory_units],
+      ["Available Units",data.available_units],
+      ["Sold Units",data.sold_units],
+      ["In Transit",data.in_transit_units],
+      ["Pending Transfers",data.pending_transfers],
+      ["Open Alerts",data.open_alerts]
     ];
 
-    const container = $("dashboardStats");
-
-    if (container) {
-      container.innerHTML = stats.map(([label, value]) => `
+    const container=$("dashboardStats");
+    if(container){
+      container.innerHTML=stats.map(([label,value])=>`
         <div class="stat">
           <span>${escapeHTML(label)}</span>
-          <strong>${Number(value || 0)}</strong>
+          <strong>${Number(value||0)}</strong>
         </div>
       `).join("");
     }
 
     await loadWarehouseDataFromDashboard(data);
-
-    showMessage("dashboardMessage", "Dashboard updated.", "success");
-
-  } catch (error) {
-    showMessage("dashboardMessage", error.message, "error");
+    showMessage("dashboardMessage","Dashboard updated.","success");
+  }catch(error){
+    showMessage("dashboardMessage",error.message,"error");
   }
 }
 
-/* =========================================================
-   REPORTS AND CSV EXPORT
-========================================================= */
+/* REPORTS AND CSV EXPORT */
 
-async function loadSmartStockReport() {
-  if (!isPrivileged()) return;
+async function loadSmartStockReport(){
+  if(!isPrivileged())return;
 
-  showMessage("reportsMessage", "Loading report...", "info");
+  showMessage("reportsMessage","Loading report...","info");
 
-  try {
-    const result = await transferApi("/api/reports");
-    const data = result.data || {};
-    const type = $("reportType")?.value || "inventory";
+  try{
+    const result=await transferApi("/api/reports");
+    const data=result.data||{};
+    const type=$("reportType")?.value||"inventory";
 
-    const possibleRows = {
-      inventory: data.inventory || [],
-      transfers: data.transfers || [],
-      sales: data.sales || [],
-      stock_counts: data.stock_counts || data.stockCounts || [],
-      "stock-counts": data.stock_counts || data.stockCounts || [],
-      movements: data.movements || data.movement_log || data.Movement_Log || [],
-      movement: data.movements || data.movement_log || data.Movement_Log || [],
-      activity: data.activities || data.activity_log || data.Activity_Log || []
+    const possibleRows={
+      inventory:data.inventory||[],
+      transfers:data.transfers||[],
+      sales:data.sales||[],
+      stock_counts:data.stock_counts||data.stockCounts||[],
+      "stock-counts":data.stock_counts||data.stockCounts||[],
+      movements:data.movements||data.movement_log||data.Movement_Log||[],
+      movement:data.movements||data.movement_log||data.Movement_Log||[],
+      activity:data.activities||data.activity_log||data.Activity_Log||[]
     };
 
-    let rows = possibleRows[type];
+    let rows=possibleRows[type];
+    if(!Array.isArray(rows))rows=[];
 
-    if (!Array.isArray(rows)) rows = [];
+    const from=$("reportFromDate")?.value||"";
+    const to=$("reportToDate")?.value||"";
 
-    const from = firstElement("reportFromDate", "reportFrom")?.value || "";
-    const to = firstElement("reportToDate", "reportTo")?.value || "";
+    rows=rows.filter(row=>{
+      const dateValue=getReportDate(row,type);
+      if(!dateValue)return true;
 
-    rows = rows.filter(row => {
-      const dateValue = getReportDate(row, type);
-
-      if (!dateValue) return true;
-
-      const date = new Date(dateValue);
-      if (Number.isNaN(date.getTime())) return true;
-
-      if (from && date < new Date(from + "T00:00:00")) return false;
-      if (to && date > new Date(to + "T23:59:59")) return false;
-
+      const date=new Date(dateValue);
+      if(Number.isNaN(date.getTime()))return true;
+      if(from&&date<new Date(from+"T00:00:00"))return false;
+      if(to&&date>new Date(to+"T23:59:59"))return false;
       return true;
     });
 
-    reportRows = rows;
+    reportRows=rows;
 
-    const head = firstElement("reportTableHead", "reportHead");
-    const body = firstElement("reportTableBody", "reportBody");
+    const head=$("reportTableHead");
+    const body=$("reportTableBody");
 
-    if (!rows.length) {
-      reportHeaders = [];
-
-      if (head) head.innerHTML = "";
-      if (body) body.innerHTML = '<tr><td>No matching report records found.</td></tr>';
-
-      showMessage("reportsMessage", "No matching records found.", "info");
+    if(!rows.length){
+      reportHeaders=[];
+      if(head)head.innerHTML="";
+      if(body)body.innerHTML='<tr><td class="empty-state">No matching report records found.</td></tr>';
+      showMessage("reportsMessage","No matching records found.","info");
       return;
     }
 
-    reportHeaders = Object.keys(rows[0]);
+    reportHeaders=Object.keys(rows[0]);
 
-    if (head) {
-      head.innerHTML = `
-        <tr>${reportHeaders.map(key => `<th>${escapeHTML(key)}</th>`).join("")}</tr>
-      `;
+    if(head){
+      head.innerHTML=`<tr>${reportHeaders.map(key=>`<th>${escapeHTML(key)}</th>`).join("")}</tr>`;
     }
 
-    if (body) {
-      body.innerHTML = rows.map(row => `
-        <tr>
-          ${reportHeaders.map(key => `
-            <td>${escapeHTML(
-              typeof row[key] === "object" && row[key] !== null
-                ? JSON.stringify(row[key])
-                : row[key]
-            )}</td>
-          `).join("")}
-        </tr>
+    if(body){
+      body.innerHTML=rows.map(row=>`
+        <tr>${reportHeaders.map(key=>`
+          <td>${escapeHTML(
+            typeof row[key]==="object"&&row[key]!==null
+              ?JSON.stringify(row[key]):row[key]
+          )}</td>
+        `).join("")}</tr>
       `).join("");
     }
 
-    showMessage("reportsMessage", rows.length + " report record(s) loaded.", "success");
-
-  } catch (error) {
-    showMessage("reportsMessage", error.message, "error");
+    showMessage("reportsMessage",rows.length+" report record(s) loaded.","success");
+  }catch(error){
+    showMessage("reportsMessage",error.message,"error");
   }
 }
 
-function getReportDate(row, type) {
-  if (type === "inventory") {
-    return row.created_at || row.registered_at;
-  }
-
-  if (type === "transfers") {
-    return row.requested_at || row.created_at;
-  }
-
-  if (type === "sales") {
-    return row.sold_at;
-  }
-
-  if (type === "stock_counts" || type === "stock-counts") {
-    return row.counted_at || row.created_at;
-  }
-
-  if (type === "movements" || type === "movement") {
-    return row.timestamp || row.moved_at;
-  }
-
-  return row.timestamp || row.created_at;
+function getReportDate(row,type){
+  if(type==="inventory")return row.created_at||row.registered_at;
+  if(type==="transfers")return row.requested_at||row.created_at;
+  if(type==="sales")return row.sold_at;
+  if(type==="stock_counts"||type==="stock-counts")return row.counted_at||row.created_at;
+  if(type==="movements"||type==="movement")return row.timestamp||row.moved_at;
+  return row.timestamp||row.created_at;
 }
 
-function exportSmartStockReport() {
-  if (!reportRows.length || !reportHeaders.length) {
-    showMessage("reportsMessage", "Generate a report before exporting.", "error");
+function exportSmartStockReport(){
+  if(!reportRows.length||!reportHeaders.length){
+    showMessage("reportsMessage","Generate a report before exporting.","error");
     return;
   }
 
-  const csvCell = value => {
-    let text = String(value ?? "");
-
-    if (/^[=+\-@\t\r]/.test(text)) {
-      text = "'" + text;
-    }
-
-    return '"' + text.replace(/"/g, '""') + '"';
+  const csvCell=value=>{
+    let text=String(value??"");
+    if(/^[=+\-@\t\r]/.test(text))text="'"+text;
+    return '"'+text.replace(/"/g,'""')+'"';
   };
 
-  const lines = [
+  const lines=[
     reportHeaders.map(csvCell).join(","),
-    ...reportRows.map(row =>
-      reportHeaders.map(key => csvCell(
-        typeof row[key] === "object" && row[key] !== null
-          ? JSON.stringify(row[key])
-          : row[key]
-      )).join(",")
-    )
+    ...reportRows.map(row=>reportHeaders.map(key=>csvCell(
+      typeof row[key]==="object"&&row[key]!==null
+        ?JSON.stringify(row[key]):row[key]
+    )).join(","))
   ];
 
-  const blob = new Blob(
-    ["\uFEFF" + lines.join("\r\n")],
-    { type: "text/csv;charset=utf-8;" }
-  );
+  const blob=new Blob(["\uFEFF"+lines.join("\r\n")],{
+    type:"text/csv;charset=utf-8;"
+  });
 
-  const url = URL.createObjectURL(blob);
-  const link = document.createElement("a");
-
-  link.href = url;
-  link.download = "SmartStock_" + ($("reportType")?.value || "Report") + ".csv";
-
+  const url=URL.createObjectURL(blob);
+  const link=document.createElement("a");
+  link.href=url;
+  link.download="SmartStock_"+($("reportType")?.value||"Report")+".csv";
   document.body.appendChild(link);
   link.click();
   link.remove();
-
   URL.revokeObjectURL(url);
 }
 
-/* =========================================================
-   EMPLOYEE MANAGEMENT
-========================================================= */
+/* EMPLOYEE MANAGEMENT */
 
-async function loadEmployees() {
-  if (!isPrivileged()) return;
+async function loadEmployees(){
+  if(!isPrivileged())return;
 
-  showMessage("employeesMessage", "Loading employees...", "info");
+  showMessage("employeesMessage","Loading employees...","info");
 
-  try {
-    const result = await transferApi("/api/employees");
-    const employees = Array.isArray(result.data) ? result.data : [];
-    const body = $("employeesBody");
+  try{
+    const result=await transferApi("/api/employees");
+    const employees=Array.isArray(result.data)?result.data:[];
+    const body=$("employeesBody");
+    if(!body)return;
 
-    if (!body) return;
-
-    if (!employees.length) {
-      body.innerHTML = '<tr><td colspan="7">No employees found.</td></tr>';
-      showMessage("employeesMessage", "No employee records found.", "info");
+    if(!employees.length){
+      body.innerHTML='<tr><td colspan="7" class="empty-state">No employees found.</td></tr>';
+      showMessage("employeesMessage","No employee records found.","info");
       return;
     }
 
-    body.innerHTML = employees.map(employee => {
-      const id = employee.employee_id;
-      const active = employee.is_active === true ||
-        String(employee.is_active).toLowerCase() === "true";
+    body.innerHTML=employees.map(employee=>{
+      const id=employee.employee_id;
+      const active=employee.is_active===true||
+        String(employee.is_active).toLowerCase()==="true";
 
-      return `
-        <tr>
-          <td>${escapeHTML(id)}</td>
-          <td>${escapeHTML(employee.employee_name)}</td>
-          <td>${escapeHTML(employee.email)}</td>
-          <td>${escapeHTML(employee.role)}</td>
-          <td>${escapeHTML(employee.assigned_warehouse_id)}</td>
-          <td>${active ? "Active" : "Inactive"}</td>
-          <td>
-            <button type="button" class="secondary"
-              onclick="changeEmployeeStatus('${escapeHTML(id)}', ${!active})">
-              ${active ? "Deactivate" : "Activate"}
-            </button>
-            <button type="button" class="warning"
-              onclick="resetEmployeePin('${escapeHTML(id)}')">
-              Set / Reset PIN
-            </button>
-          </td>
-        </tr>
-      `;
+      return `<tr>
+        <td>${escapeHTML(id)}</td>
+        <td>${escapeHTML(employee.employee_name)}</td>
+        <td>${escapeHTML(employee.email)}</td>
+        <td>${escapeHTML(employee.role)}</td>
+        <td>${escapeHTML(employee.assigned_warehouse_id)}</td>
+        <td>${active?"Active":"Inactive"}</td>
+        <td>
+          <button type="button" class="secondary" onclick="changeEmployeeStatus('${escapeHTML(id)}',${!active})">
+            ${active?"Deactivate":"Activate"}
+          </button>
+          <button type="button" class="warning" onclick="resetEmployeePin('${escapeHTML(id)}')">
+            Set / Reset PIN
+          </button>
+        </td>
+      </tr>`;
     }).join("");
 
-    showMessage("employeesMessage", employees.length + " employee record(s) loaded.", "success");
-
-  } catch (error) {
-    showMessage("employeesMessage", error.message, "error");
+    showMessage("employeesMessage",employees.length+" employee record(s) loaded.","success");
+  }catch(error){
+    showMessage("employeesMessage",error.message,"error");
   }
 }
 
-async function createEmployee(event) {
-  if (event) event.preventDefault();
+async function createEmployee(event){
+  if(event)event.preventDefault();
+  if(!isPrivileged())return;
 
-  if (!isPrivileged()) return;
-
-  const payload = {
-    employee_name: firstElement("employeeName", "newEmployeeName")?.value.trim() || "",
-    email: firstElement("employeeEmail")?.value.trim() || "",
-    role: firstElement("employeeRole", "newEmployeeRole")?.value || "EMPLOYEE",
-    assigned_warehouse_id: firstElement("employeeWarehouse", "newEmployeeWarehouse")?.value || ""
+  const payload={
+    employee_name:$("employeeName")?.value.trim()||"",
+    email:$("employeeEmail")?.value.trim()||"",
+    role:$("employeeRole")?.value||"EMPLOYEE",
+    assigned_warehouse_id:$("employeeWarehouse")?.value||""
   };
 
-  if (!payload.employee_name || !payload.email || !payload.assigned_warehouse_id) {
-    showMessage("employeeCreateMessage", "Enter the employee name, valid email and assigned warehouse.", "error");
+  if(!payload.employee_name||!payload.email||!payload.assigned_warehouse_id){
+    showMessage("employeeCreateMessage","Enter the employee name, valid email and assigned warehouse.","error");
     return;
   }
 
-  showMessage("employeeCreateMessage", "Creating employee account...", "info");
+  showMessage("employeeCreateMessage","Creating employee account...","info");
 
-  try {
-    const result = await transferApi("/api/create-employee", {
-      data: payload
-    });
+  try{
+    const result=await transferApi("/api/create-employee",{data:payload});
+    const employeeId=result.employee_id;
 
-    const employeeId = result.employee_id;
+    let message=result.message||"Employee account created.";
 
-    let message = result.message || "Employee account created.";
-
-    // PIN is configured separately by the privileged user.
-    const newPin = prompt(
-      "Employee account created.\nEmployee ID: " + employeeId +
+    const newPin=prompt(
+      "Employee account created.\nEmployee ID: "+employeeId+
       "\n\nEnter a six-digit PIN for this employee.\nLeave blank to set it later."
     );
 
-    if (newPin !== null && newPin.trim() !== "") {
-      if (!/^\d{6}$/.test(newPin.trim())) {
-        message += "\nPIN was not set because it must contain exactly six digits. Use Set / Reset PIN in the employee list.";
-      } else {
-        await transferApi("/api/set-employee-pin", {
-          employee_id: employeeId,
-          pin: newPin.trim()
+    if(newPin!==null&&newPin.trim()!==""){
+      if(!/^\d{6}$/.test(newPin.trim())){
+        message+="\nPIN was not set because it must contain exactly six digits. Use Set / Reset PIN in the employee list.";
+      }else{
+        await transferApi("/api/set-employee-pin",{
+          employee_id:employeeId,pin:newPin.trim()
         });
-
-        message += "\nEmployee PIN configured successfully.";
+        message+="\nEmployee PIN configured successfully.";
       }
-    } else {
-      message += "\nSet the employee PIN using the employee list before the employee logs in.";
+    }else{
+      message+="\nSet the employee PIN using the employee list before the employee logs in.";
     }
 
-    showMessage("employeeCreateMessage", message, "success");
-
-    const form = firstElement("createEmployeeForm", "employeeForm");
-    if (form) form.reset();
-
+    showMessage("employeeCreateMessage",message,"success");
+    $("createEmployeeForm")?.reset();
     await loadEmployees();
-
-  } catch (error) {
-    showMessage("employeeCreateMessage", error.message, "error");
+  }catch(error){
+    showMessage("employeeCreateMessage",error.message,"error");
   }
 }
 
-async function changeEmployeeStatus(employeeId, isActive) {
-  const action = isActive ? "activate" : "deactivate";
+async function changeEmployeeStatus(employeeId,isActive){
+  const action=isActive?"activate":"deactivate";
+  if(!confirm("Are you sure you want to "+action+" "+employeeId+"?"))return;
 
-  if (!confirm("Are you sure you want to " + action + " " + employeeId + "?")) {
-    return;
-  }
-
-  try {
-    await transferApi("/api/set-employee-status", {
-      data: {
-        employee_id: employeeId,
-        is_active: isActive
-      }
+  try{
+    await transferApi("/api/set-employee-status",{
+      data:{employee_id:employeeId,is_active:isActive}
     });
-
-    showMessage("employeesMessage", "Employee status updated.", "success");
+    showMessage("employeesMessage","Employee status updated.","success");
     await loadEmployees();
-
-  } catch (error) {
-    showMessage("employeesMessage", error.message, "error");
+  }catch(error){
+    showMessage("employeesMessage",error.message,"error");
   }
 }
 
-async function resetEmployeePin(employeeId) {
-  const newPin = prompt("Enter a new six-digit PIN for " + employeeId + ":");
+async function resetEmployeePin(employeeId){
+  const newPin=prompt("Enter a new six-digit PIN for "+employeeId+":");
+  if(newPin===null)return;
 
-  if (newPin === null) return;
-
-  if (!/^\d{6}$/.test(newPin.trim())) {
-    showMessage("employeesMessage", "PIN must contain exactly six digits.", "error");
+  if(!/^\d{6}$/.test(newPin.trim())){
+    showMessage("employeesMessage","PIN must contain exactly six digits.","error");
     return;
   }
 
-  try {
-    await transferApi("/api/set-employee-pin", {
-      employee_id: employeeId,
-      pin: newPin.trim()
+  try{
+    await transferApi("/api/set-employee-pin",{
+      employee_id:employeeId,pin:newPin.trim()
     });
-
-    showMessage("employeesMessage", "Employee PIN configured successfully.", "success");
-
-  } catch (error) {
-    showMessage("employeesMessage", error.message, "error");
+    showMessage("employeesMessage","Employee PIN configured successfully.","success");
+  }catch(error){
+    showMessage("employeesMessage",error.message,"error");
   }
 }
-/* =========================================================
-   STAGE 2 — DASHBOARD NAVIGATION
-========================================================= */
 
-function showModule(moduleName) {
+/* EVENT LISTENERS */
 
-  if (!sessionToken || !currentEmployee) return;
+document.addEventListener("DOMContentLoaded",function(){
 
-  const privileged = isPrivileged();
-// Restrict admin-only navigation items.
-document.querySelectorAll(".sidebar-link").forEach(button => {
-  const moduleName = button.dataset.module;
+  $("registerForm")?.addEventListener("submit",registerProduct);
+  $("createEmployeeForm")?.addEventListener("submit",createEmployee);
+  $("saleForm")?.addEventListener("submit",submitSale);
 
-  const adminOnly = [
-    "register",
-    "sales",
-    "reports",
-    "employees"
-  ];
+  $("generateReportBtn")?.addEventListener("click",loadSmartStockReport);
+  $("exportReportBtn")?.addEventListener("click",exportSmartStockReport);
 
-  if (adminOnly.includes(moduleName)) {
-    button.classList.toggle("hidden", !privileged);
-  }
-});
-  const privilegedModules = [
-    "register",
-    "sales",
-    "reports",
-    "employees"
-  ];
+  $("refreshTransfersBtn")?.addEventListener("click",refreshTransfers);
+  $("refreshAlertsBtn")?.addEventListener("click",refreshAlerts);
+  $("refreshDashboardBtn")?.addEventListener("click",refreshDashboard);
+  $("refreshSalesBtn")?.addEventListener("click",loadSalesHistory);
+  $("refreshEmployeesBtn")?.addEventListener("click",loadEmployees);
 
-  if (privilegedModules.includes(moduleName) && !privileged) {
-    return;
-  }
-
-  // Hide all dashboard sections first.
-  const allSections = [
-    "welcomeSection",
-    "stockSummaryCard",
-    "scannerSection",
-    "resultCard",
-    "registerSection",
-    "transferManagementSection",
-    "alertsSection",
-    "adminDashboardSection",
-    "salesHistorySection",
-    "reportsSection",
-    "employeeManagementSection"
-  ];
-
-  allSections.forEach(id => {
-    const element = $(id);
-    if (element) element.classList.add("hidden");
+  $("employeePin")?.addEventListener("keydown",event=>{
+    if(event.key==="Enter")login();
   });
 
-  // Display the selected module.
-  switch (moduleName) {
-
-    case "overview":
-      $("welcomeSection")?.classList.remove("hidden");
-      $("stockSummaryCard")?.classList.remove("hidden");
-
-      if (privileged) {
-        $("adminDashboardSection")?.classList.remove("hidden");
-      }
-      break;
-
-    case "scanner":
-      $("scannerSection")?.classList.remove("hidden");
-
-      if (currentInventory) {
-        $("resultCard")?.classList.remove("hidden");
-      }
-      break;
-
-    case "register":
-      if (privileged) {
-        $("registerSection")?.classList.remove("hidden");
-      }
-      break;
-
-    case "sales":
-      if (privileged) {
-        $("salesHistorySection")?.classList.remove("hidden");
-        loadSalesHistory();
-      }
-      break;
-
-    case "transfers":
-      $("transferManagementSection")?.classList.remove("hidden");
-      refreshTransfers();
-      break;
-
-    case "alerts":
-      $("alertsSection")?.classList.remove("hidden");
-      refreshAlerts();
-      break;
-
-    case "reports":
-      if (privileged) {
-        $("reportsSection")?.classList.remove("hidden");
-      }
-      break;
-
-    case "employees":
-      if (privileged) {
-        $("employeeManagementSection")?.classList.remove("hidden");
-        loadEmployees();
-      }
-      break;
-
-    default:
-      $("welcomeSection")?.classList.remove("hidden");
-      $("stockSummaryCard")?.classList.remove("hidden");
-
-      if (privileged) {
-        $("adminDashboardSection")?.classList.remove("hidden");
-      }
-  }
-
-  // Update active sidebar item.
-  document.querySelectorAll(".sidebar-link").forEach(button => {
-    button.classList.toggle(
-      "active",
-      button.dataset.module === moduleName
-    );
+  $("employeeId")?.addEventListener("keydown",event=>{
+    if(event.key==="Enter")$("employeePin")?.focus();
   });
-
-  // Return the content area to the top.
-  window.scrollTo({
-    top: 0,
-    behavior: "smooth"
-  });
-}
-/* =========================================================
-   EVENT LISTENERS
-========================================================= */
-
-document.addEventListener("DOMContentLoaded", function() {
-  // Support form submission without requiring inline HTML handlers.
-  const registerForm = $("registerForm");
-  if (registerForm) {
-    registerForm.addEventListener("submit", registerProduct);
-  }
-
-  const createEmployeeForm = firstElement("createEmployeeForm", "employeeForm");
-  if (createEmployeeForm) {
-    createEmployeeForm.addEventListener("submit", createEmployee);
-  }
-
-  const saleForm = $("saleForm");
-  if (saleForm) {
-    saleForm.addEventListener("submit", submitSale);
-  }
-
-  const generateReportButton = $("generateReportBtn");
-  if (generateReportButton) {
-    generateReportButton.addEventListener("click", loadSmartStockReport);
-  }
-
-  const exportReportButton = $("exportReportBtn");
-  if (exportReportButton) {
-    exportReportButton.addEventListener("click", exportSmartStockReport);
-  }
-
-  const refreshTransfersButton = $("refreshTransfersBtn");
-  if (refreshTransfersButton) {
-    refreshTransfersButton.addEventListener("click", refreshTransfers);
-  }
-
-  const refreshAlertsButton = $("refreshAlertsBtn");
-  if (refreshAlertsButton) {
-    refreshAlertsButton.addEventListener("click", refreshAlerts);
-  }
-
-  const refreshDashboardButton = $("refreshDashboardBtn");
-  if (refreshDashboardButton) {
-    refreshDashboardButton.addEventListener("click", refreshDashboard);
-  }
-
-  const refreshSalesButton = $("refreshSalesBtn");
-  if (refreshSalesButton) {
-    refreshSalesButton.addEventListener("click", loadSalesHistory);
-  }
-
-  const refreshEmployeesButton = $("refreshEmployeesBtn");
-  if (refreshEmployeesButton) {
-    refreshEmployeesButton.addEventListener("click", loadEmployees);
-  }
 
   restoreSession();
 });
