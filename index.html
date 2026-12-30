@@ -1065,9 +1065,74 @@ footer small {
 
 <!-- AUTHENTICATED APPLICATION -->
 <div id="appScreen" class="hidden">
+<div class="app-layout">
 
+  <!-- SIDEBAR NAVIGATION -->
+  <aside class="app-sidebar">
+
+    <div class="sidebar-brand">
+      <strong>SmartStock</strong>
+      <span>Inventory Management</span>
+    </div>
+
+    <div class="sidebar-label">Workspace</div>
+
+    <nav class="sidebar-nav">
+
+      <button type="button" class="sidebar-link active"
+              data-module="overview" onclick="showModule('overview')">
+        <span class="nav-icon">▦</span> Overview
+      </button>
+
+      <button type="button" class="sidebar-link"
+              data-module="scanner" onclick="showModule('scanner')">
+        <span class="nav-icon">▣</span> Inventory Scanner
+      </button>
+
+      <button type="button" class="sidebar-link"
+              data-module="register" onclick="showModule('register')">
+        <span class="nav-icon">＋</span> Register Stock
+      </button>
+
+      <button type="button" class="sidebar-link"
+              data-module="sales" onclick="showModule('sales')">
+        <span class="nav-icon">₹</span> Sales History
+      </button>
+
+      <button type="button" class="sidebar-link"
+              data-module="transfers" onclick="showModule('transfers')">
+        <span class="nav-icon">⇄</span> Transfers
+      </button>
+
+      <button type="button" class="sidebar-link"
+              data-module="alerts" onclick="showModule('alerts')">
+        <span class="nav-icon">⚑</span> Alerts
+      </button>
+
+    </nav>
+
+    <div class="sidebar-label">Management</div>
+
+    <nav class="sidebar-nav">
+
+      <button type="button" class="sidebar-link"
+              data-module="reports" onclick="showModule('reports')">
+        <span class="nav-icon">▤</span> Reports
+      </button>
+
+      <button type="button" class="sidebar-link"
+              data-module="employees" onclick="showModule('employees')">
+        <span class="nav-icon">♙</span> Employees
+      </button>
+
+    </nav>
+
+  </aside>
+
+  <!-- MAIN DASHBOARD CONTENT -->
+  <div class="app-content" id="appContent">
   <!-- WELCOME -->
-  <section class="card">
+  <section class="card" id="welcomeSection">
     <div class="section-actions">
       <div>
         <strong id="welcomeName">Welcome</strong>
@@ -1119,7 +1184,7 @@ footer small {
   </section>
 
   <!-- QR SCANNER -->
-  <section class="card">
+  <section class="card" id="welcomeSection">
     <h2>Inventory Scanner</h2>
     <p class="muted">
       Scan an inventory QR code to view its details and available actions.
@@ -1599,7 +1664,14 @@ footer small {
   <p>SmartStock Inventory Management System</p>
   <small>Inventory tracking • Warehouse management • Sales monitoring</small>
 </footer>
+
+  </div>
+  <!-- END MAIN DASHBOARD CONTENT -->
+
 </div>
+<!-- END APP LAYOUT -->
+</div>
+<!-- END APP SCREEN -->
 
 <script>
 /* =========================================================
@@ -1826,7 +1898,7 @@ function showAuthenticatedScreen(employee) {
     if (element) element.classList.toggle("hidden", !privileged);
   });
 
-  refreshAll();
+  refreshAll(); showModule("overview");
 }
 
 async function restoreSession() {
@@ -3109,7 +3181,140 @@ async function resetEmployeePin(employeeId) {
     showMessage("employeesMessage", error.message, "error");
   }
 }
+/* =========================================================
+   STAGE 2 — DASHBOARD NAVIGATION
+========================================================= */
 
+function showModule(moduleName) {
+
+  if (!sessionToken || !currentEmployee) return;
+
+  const privileged = isPrivileged();
+// Restrict admin-only navigation items.
+document.querySelectorAll(".sidebar-link").forEach(button => {
+  const moduleName = button.dataset.module;
+
+  const adminOnly = [
+    "register",
+    "sales",
+    "reports",
+    "employees"
+  ];
+
+  if (adminOnly.includes(moduleName)) {
+    button.classList.toggle("hidden", !privileged);
+  }
+});
+  const privilegedModules = [
+    "register",
+    "sales",
+    "reports",
+    "employees"
+  ];
+
+  if (privilegedModules.includes(moduleName) && !privileged) {
+    return;
+  }
+
+  // Hide all dashboard sections first.
+  const allSections = [
+    "welcomeSection",
+    "stockSummaryCard",
+    "scannerSection",
+    "resultCard",
+    "registerSection",
+    "transferManagementSection",
+    "alertsSection",
+    "adminDashboardSection",
+    "salesHistorySection",
+    "reportsSection",
+    "employeeManagementSection"
+  ];
+
+  allSections.forEach(id => {
+    const element = $(id);
+    if (element) element.classList.add("hidden");
+  });
+
+  // Display the selected module.
+  switch (moduleName) {
+
+    case "overview":
+      $("welcomeSection")?.classList.remove("hidden");
+      $("stockSummaryCard")?.classList.remove("hidden");
+
+      if (privileged) {
+        $("adminDashboardSection")?.classList.remove("hidden");
+      }
+      break;
+
+    case "scanner":
+      $("scannerSection")?.classList.remove("hidden");
+
+      if (currentInventory) {
+        $("resultCard")?.classList.remove("hidden");
+      }
+      break;
+
+    case "register":
+      if (privileged) {
+        $("registerSection")?.classList.remove("hidden");
+      }
+      break;
+
+    case "sales":
+      if (privileged) {
+        $("salesHistorySection")?.classList.remove("hidden");
+        loadSalesHistory();
+      }
+      break;
+
+    case "transfers":
+      $("transferManagementSection")?.classList.remove("hidden");
+      refreshTransfers();
+      break;
+
+    case "alerts":
+      $("alertsSection")?.classList.remove("hidden");
+      refreshAlerts();
+      break;
+
+    case "reports":
+      if (privileged) {
+        $("reportsSection")?.classList.remove("hidden");
+      }
+      break;
+
+    case "employees":
+      if (privileged) {
+        $("employeeManagementSection")?.classList.remove("hidden");
+        loadEmployees();
+      }
+      break;
+
+    default:
+      $("welcomeSection")?.classList.remove("hidden");
+      $("stockSummaryCard")?.classList.remove("hidden");
+
+      if (privileged) {
+        $("adminDashboardSection")?.classList.remove("hidden");
+      }
+  }
+
+  // Update active sidebar item.
+  document.querySelectorAll(".sidebar-link").forEach(button => {
+    button.classList.toggle(
+      "active",
+      button.dataset.module === moduleName
+    );
+  });
+
+  // Return the content area to the top.
+  window.scrollTo({
+    top: 0,
+    behavior: "smooth"
+  });
+}
 /* =========================================================
    EVENT LISTENERS
 ========================================================= */
