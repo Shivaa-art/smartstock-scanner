@@ -1470,6 +1470,7 @@ async function loadStockSummary(){
 
 /* REGISTER INVENTORY */
 
+
 async function registerProduct(event){
   if(event)event.preventDefault();
 
@@ -1507,14 +1508,21 @@ async function registerProduct(event){
   }
 
   if(serialNumbers.length&&serialNumbers.length!==quantity){
-    showMessage("registerMessage","If you enter serial numbers, provide exactly one for each inventory unit.","error");
+    showMessage("registerMessage","Enter exactly one serial number for each inventory unit.","error");
     return;
   }
 
   const button=$("registerSubmitBtn");
-  if(button){button.disabled=true;button.textContent="Registering..."}
+  if(button){
+    button.disabled=true;
+    button.textContent="Registering...";
+  }
 
   showMessage("registerMessage","Registering product and inventory units...","info");
+
+  if($("qrLabelsContainer")){
+    $("qrLabelsContainer").innerHTML="";
+  }
 
   try{
     const result=await transferApi("/api/register-product",{data:payload});
@@ -1527,67 +1535,74 @@ async function registerProduct(event){
 
     showMessage("registerMessage",details,"success");
 
-    const qrContainer = $("qrLabelsContainer");
+    const qrContainer=$("qrLabelsContainer");
 
-if (qrContainer) {
-  const qrLabels = result.qr_labels || null;
-  const units = result.inventory_units || [];
+    if(qrContainer){
+      const qrLabels=result.qr_labels||null;
+      const units=result.inventory_units||[];
+      let qrHTML="";
 
-  let qrHTML = "";
+      if(units.length){
+        qrHTML+=`
+          <h3>Registered Inventory Units</h3>
+          <div class="table-wrapper">
+            <table>
+              <thead>
+                <tr><th>Inventory ID</th><th>QR Code ID</th></tr>
+              </thead>
+              <tbody>
+                ${units.map(unit=>`
+                  <tr>
+                    <td>${escapeHTML(unit.inventory_id||"")}</td>
+                    <td>${escapeHTML(unit.qr_code_id||unit.inventory_id||"")}</td>
+                  </tr>
+                `).join("")}
+              </tbody>
+            </table>
+          </div>
+        `;
+      }
 
-  if (units.length) {
-    qrHTML += `
-      <h3>Registered Inventory Units</h3>
-      <div class="table-wrapper">
-        <table>
-          <thead>
-            <tr>
-              <th>Inventory ID</th>
-              <th>QR Code ID</th>
-            </tr>
-          </thead>
-          <tbody>
-            ${units.map(unit => `
-              <tr>
-                <td>${escapeHTML(unit.inventory_id || "")}</td>
-                <td>${escapeHTML(unit.qr_code_id || unit.inventory_id || "")}</td>
-              </tr>
-            `).join("")}
-          </tbody>
-        </table>
-      </div>
-    `;
+      if(qrLabels?.document_url){
+        qrHTML+=`
+          <div class="message success">
+            <strong>QR Labels Generated Successfully!</strong>
+            <p>Your printable QR labels are ready.</p>
+            <a href="${escapeHTML(qrLabels.document_url)}"
+               target="_blank" rel="noopener noreferrer">
+              Open / Print QR Labels
+            </a>
+          </div>
+        `;
+      }else if(result.qr_label_error){
+        qrHTML+=`
+          <div class="message error">
+            <strong>QR Generation Failed</strong>
+            <p>${escapeHTML(result.qr_label_error)}</p>
+          </div>
+        `;
+      }else{
+        qrHTML+=`
+          <div class="message info">
+            Inventory registered, but no QR document link was returned.
+            We need to check the server response.
+          </div>
+        `;
+      }
+
+      qrContainer.innerHTML=qrHTML;
+    }
+
+    await loadStockSummary();
+
+  }catch(error){
+    showMessage("registerMessage",error.message,"error");
+  }finally{
+    if(button){
+      button.disabled=false;
+      button.textContent="Register Inventory";
+    }
   }
-
-  if (qrLabels && qrLabels.document_url) {
-    qrHTML += `
-      <div class="success" style="margin-top:16px;padding:16px;">
-        <h3>QR Labels Generated Successfully!</h3>
-        <p>Your printable QR labels are ready.</p>
-        <a href="${escapeHTML(qrLabels.document_url)}"
-           target="_blank"
-           rel="noopener noreferrer">
-          Open / Print QR Labels
-        </a>
-      </div>
-    `;
-  } else if (result.qr_label_error) {
-    qrHTML += `
-      <div class="error" style="margin-top:16px;padding:16px;">
-        <strong>QR Generation Failed</strong>
-        <p>${escapeHTML(result.qr_label_error)}</p>
-      </div>
-    `;
-  } else {
-    qrHTML += `
-      <div class="error" style="margin-top:16px;padding:16px;">
-        Inventory registered, but no QR document link was returned.
-        We need to check the server response.
-      </div>
-    `;
-  }
-
-  qrContainer.innerHTML = qrHTML;
 }
 
 /* TRANSFER REQUEST */
