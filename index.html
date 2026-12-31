@@ -1170,6 +1170,7 @@ async function refreshAll(){
 /* QR SCANNER */
 
 
+
 async function startScanner() {
   if (!sessionToken) {
     clearSession();
@@ -1179,128 +1180,115 @@ async function startScanner() {
   if (scanning || lookupInProgress) return;
 
   if (typeof Html5Qrcode === "undefined") {
-    setStatus("Scanner library failed to load.");
+    setStatus("Scanner library failed to load. Refresh the page.");
+    return;
+  }
+
+  const reader = document.getElementById("reader");
+
+  if (!reader) {
+    setStatus("Scanner area not found.");
     return;
   }
 
   const cameraConfig = {
     fps: 10,
-    qrbox: { width: 240, height: 240 }
+    qrbox: function(viewWidth, viewHeight) {
+      const size = Math.min(viewWidth, viewHeight, 250);
+      return {
+        width: size,
+        height: size
+      };
+    },
+    aspectRatio: 1
   };
 
   try {
-    setStatus("Opening rear camera...");
+    setStatus("Requesting camera permission...");
 
-    scanner = new Html5Qrcode("reader");
+    // Create the scanner only once.
+    if (!scanner) {
+      scanner = new Html5Qrcode("reader");
+    }
+
+    let cameras = [];
 
     try {
-      // Strictly request the BACK camera.
-      await scanner.start(
-        { facingMode: { exact: "environment" } },
-        cameraConfig,
-        onScanSuccess,
-        function() {}
-      );
-
-    } catch (firstError) {
-      // Fallback: find a camera identified as rear/back.
-      try {
-        await scanner.clear();
-      } catch (clearError) {}
-
-      const cameras = await Html5Qrcode.getCameras();
-
-      const backCamera = cameras.find(camera =>
-        /(back|rear|environment|world)/i.test(camera.label)
-      );
-
-      if (!backCamera) {
-        throw new Error(
-          "Back camera not found. Please check camera permissions."
-        );
-      }
-
-      scanner = new Html5Qrcode("reader");
-
-      await scanner.start(
-        backCamera.id,
-        cameraConfig,
-        onScanSuccess,
-        function() {}
+      cameras = await Html5Qrcode.getCameras();
+    } catch (cameraError) {
+      throw new Error(
+        "Unable to access cameras. Allow camera permission in Chrome settings."
       );
     }
+
+    if (!cameras || cameras.length === 0) {
+      throw new Error("No camera found on this device.");
+    }
+
+    // Prefer the rear camera.
+    const backCamera = cameras.find(camera =>
+      /(back|rear|environment|world)/i.test(camera.label)
+    );
+
+    const selectedCamera = backCamera || cameras[cameras.length - 1];
+
+    setStatus("Opening camera...");
+
+    await scanner.start(
+      selectedCamera.id,
+      cameraConfig,
+      onScanSuccess,
+      function() {}
+    );
 
     scanning = true;
 
-    document.getElementById("startButton").classList.add("hidden");
-    document.getElementById("stopButton").classList.remove("hidden");
+    document.getElementById("startButton")?.classList.add("hidden");
+    document.getElementById("stopButton")?.classList.remove("hidden");
 
-    setStatus("Rear camera active. Point it at an inventory QR code.");
+    setStatus("Camera active. Point it at an inventory QR code.");
 
   } catch (error) {
     scanning = false;
-    setStatus("Camera error: " + (error.message || error));
-  }
-}
 
+    console.error("SmartStock camera error:", error);
 
-async function stopScanner(){
-  if(!html5QrCode)return;
+    setStatus(
+      "Camera error: " +
+      (error.message || "Unable to open camera. Check permissions.")
+    );
 
-  try{
-    if(html5QrCode.isScanning){
-      await html5QrCode.stop();
+    if (scanner) {
+      try {
+        if (scanner.isScanning) {
+          await scanner.stop();
+        }
+      } catch (stopError) {
+        console.warn("Camera cleanup:", stopError);
+      }
     }
-  }catch(error){
-    console.warn("Scanner stop:",error.message);
   }
 }
 
-async function lookupManual(){
-  const value=$("manualQr")?.value.trim();
 
-  if(!value){
-    showMessage("scannerMessage","Enter an inventory QR code or serial number.","error");
-    return;
-  }
-  await lookupInventory(value);
-}
+async function stopScanner() {
+  if (!scanner) return;
 
-async function lookupInventory(qrValue){
-  showMessage("scannerMessage","Searching inventory...","info");
+  try {
+    if (scanner.isScanning) {
+      await scanner.stop();
+    }
 
-  try{
-    const result=await transferApi("/api/lookup",{qr:qrValue});
+    scanning = false;
 
-    const inventory=result.inventory||{};
-    const product=result.product||{};
-    const warehouse=result.warehouse||{};
-    const location=result.location||{};
+    document.getElementById("startButton")?.classList.remove("hidden");
+    document.getElementById("stopButton")?.classList.add("hidden");
 
-    const combined={
-      inventory_id:inventory.inventory_id||"",
-      product_id:product.product_id||"",
-      category:product.category||"",
-      brand:product.brand||"",
-      model:product.model||"",
-      model_number:product.model_number||"",
-      description:product.description||"",
-      serial_number:inventory.serial_number||"",
-      warehouse_id:warehouse.warehouse_id||"",
-      warehouse_name:warehouse.warehouse_name||"",
-      location_id:location?.location_id||"",
-      rack_code:location?.rack_code||"",
-      shelf_code:location?.shelf_code||"",
-      status:inventory.status||"",
-      condition:inventory.condition||""
-    };
+    setStatus("Scanner stopped.");
 
-    displayInventory(combined);
-    showMessage("scannerMessage","Inventory found successfully.","success");
-  }catch(error){
-    currentInventory=null;
-    $("resultCard")?.classList.add("hidden");
-    showMessage("scannerMessage",error.message,"error");
+  } catch (error) {
+    console.error("Scanner stop error:", error);
+    setStatus("Unable to stop scanner: " + error.message);
   }
 }
 
