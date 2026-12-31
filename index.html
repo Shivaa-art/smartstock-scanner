@@ -1169,31 +1169,80 @@ async function refreshAll(){
 
 /* QR SCANNER */
 
-async function startScanner(){
-  try{
-    if(!window.Html5Qrcode)throw new Error("QR scanner library could not be loaded.");
 
-    if(!html5QrCode)html5QrCode=new Html5Qrcode("reader");
+async function startScanner() {
+  if (!sessionToken) {
+    clearSession();
+    return;
+  }
 
-    const cameras=await Html5Qrcode.getCameras();
-    if(!cameras||!cameras.length)throw new Error("No camera was found.");
+  if (scanning || lookupInProgress) return;
 
-    await html5QrCode.start(
-      cameras[0].id,
-      {fps:10,qrbox:{width:250,height:250}},
-      async decodedText=>{
-        await stopScanner();
-        if($("manualQr"))$("manualQr").value=decodedText;
-        await lookupInventory(decodedText);
-      },
-      ()=>{}
-    );
+  if (typeof Html5Qrcode === "undefined") {
+    setStatus("Scanner library failed to load.");
+    return;
+  }
 
-    showMessage("scannerMessage","Scanner started.","success");
-  }catch(error){
-    showMessage("scannerMessage",error.message,"error");
+  const cameraConfig = {
+    fps: 10,
+    qrbox: { width: 240, height: 240 }
+  };
+
+  try {
+    setStatus("Opening rear camera...");
+
+    scanner = new Html5Qrcode("reader");
+
+    try {
+      // Strictly request the BACK camera.
+      await scanner.start(
+        { facingMode: { exact: "environment" } },
+        cameraConfig,
+        onScanSuccess,
+        function() {}
+      );
+
+    } catch (firstError) {
+      // Fallback: find a camera identified as rear/back.
+      try {
+        await scanner.clear();
+      } catch (clearError) {}
+
+      const cameras = await Html5Qrcode.getCameras();
+
+      const backCamera = cameras.find(camera =>
+        /(back|rear|environment|world)/i.test(camera.label)
+      );
+
+      if (!backCamera) {
+        throw new Error(
+          "Back camera not found. Please check camera permissions."
+        );
+      }
+
+      scanner = new Html5Qrcode("reader");
+
+      await scanner.start(
+        backCamera.id,
+        cameraConfig,
+        onScanSuccess,
+        function() {}
+      );
+    }
+
+    scanning = true;
+
+    document.getElementById("startButton").classList.add("hidden");
+    document.getElementById("stopButton").classList.remove("hidden");
+
+    setStatus("Rear camera active. Point it at an inventory QR code.");
+
+  } catch (error) {
+    scanning = false;
+    setStatus("Camera error: " + (error.message || error));
   }
 }
+
 
 async function stopScanner(){
   if(!html5QrCode)return;
