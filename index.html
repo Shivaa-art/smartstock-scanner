@@ -1175,28 +1175,30 @@ async function lookupInventory(qrValue){
   $("resultCard")?.classList.add("hidden");
 
   try{
-    /*
-      The same scanned value is supplied under the common lookup
-      field names so the existing Apps Script lookup action can
-      identify either an inventory ID or QR code.
-    */
     const result=await transferApi("/api/lookup",{
+      qr:qrValue,
       qr_code:qrValue,
       qr_code_id:qrValue,
       inventory_id:qrValue,
       search:qrValue
     });
 
-    const inventory=result.inventory||
-      result.data?.inventory||
-      result.data||
-      result;
+    const data=result.data&&typeof result.data==="object"
+      ?result.data
+      :result;
+
+    const inventory=data.inventory||data;
 
     if(!inventory||!inventory.inventory_id){
-      throw new Error(result.message||"Inventory item was not found. Check the QR code or inventory ID.");
+      throw new Error(
+        result.message||
+        "Inventory item was not found. Check the QR code or inventory ID."
+      );
     }
 
-    displayInventory(inventory);
+    // Pass the COMPLETE server response, not just inventory.
+    displayInventory(data);
+
     setStatus("Inventory item found successfully.","success");
 
   }catch(error){
@@ -1210,27 +1212,60 @@ async function lookupInventory(qrValue){
 
 /* INVENTORY DETAILS */
 
-function displayInventory(inventory){
-  currentInventory=inventory;
+function displayInventory(response){
+
+  // Extract the four separate objects returned by Apps Script.
+  const inventory=response.inventory||response;
+  const product=response.product||{};
+  const warehouse=response.warehouse||{};
+  const location=response.location||{};
+
+  // Combine the information into one object.
+  // Other features such as Sales and Transfers use currentInventory.
+  currentInventory={
+    ...inventory,
+
+    product_id:product.product_id||inventory.product_id||"",
+    category:product.category||"",
+    brand:product.brand||"",
+    model:product.model||"",
+    model_number:product.model_number||"",
+    description:product.description||"",
+
+    warehouse_id:warehouse.warehouse_id||inventory.warehouse_id||"",
+    warehouse_name:warehouse.warehouse_name||"",
+
+    location_id:location.location_id||inventory.location_id||"",
+    rack_code:location.rack_code||"",
+    shelf_code:location.shelf_code||"",
+    location_description:location.description||""
+  };
+
+  const item=currentInventory;
+
   $("resultCard")?.classList.remove("hidden");
 
   const details=$("inventoryDetails");
 
   if(details){
+
     const fields=[
-      ["Inventory ID",inventory.inventory_id],
-      ["Product ID",inventory.product_id],
-      ["Category",inventory.category],
-      ["Company / Brand",inventory.brand],
-      ["Model",inventory.model],
-      ["Model Number",inventory.model_number],
-      ["Serial Number",inventory.serial_number],
-      ["Warehouse",inventory.warehouse_name||inventory.warehouse_id],
-      ["Location",inventory.location_id],
-      ["Rack",inventory.rack_code],
-      ["Shelf",inventory.shelf_code],
-      ["Condition",inventory.condition],
-      ["Status",inventory.status]
+      ["Inventory ID",item.inventory_id],
+      ["Product ID",item.product_id],
+      ["Category",item.category],
+      ["Company / Brand",item.brand],
+      ["Model",item.model],
+      ["Model Number",item.model_number],
+      ["Description",item.description],
+      ["Serial Number",item.serial_number],
+      ["Warehouse",item.warehouse_name||item.warehouse_id],
+      ["Warehouse ID",item.warehouse_id],
+      ["Location ID",item.location_id],
+      ["Rack",item.rack_code],
+      ["Shelf",item.shelf_code],
+      ["Location Description",item.location_description],
+      ["Condition",item.condition],
+      ["Status",item.status]
     ];
 
     details.innerHTML=fields.map(([label,value])=>`
@@ -1241,12 +1276,14 @@ function displayInventory(inventory){
     `).join("");
   }
 
-  const available=String(inventory.status||"").toUpperCase()==="AVAILABLE";
+  const available=
+    String(item.status||"").toUpperCase()==="AVAILABLE";
 
   $("sellItemPanel")?.classList.toggle("hidden",!available);
   $("requestTransferPanel")?.classList.toggle("hidden",!available);
 
   $("saleForm")?.reset();
+
   showMessage("saleMessage","");
   showMessage("inventoryMessage","");
   showMessage("transferRequestMessage","");
