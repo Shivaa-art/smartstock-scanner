@@ -1182,6 +1182,7 @@ async function lookupInventory(qrValue){
       inventory_id:qrValue,
       search:qrValue
     });
+    console.log("SMARTSTOCK LOOKUP RESPONSE:", JSON.stringify(result, null, 2));
 
     const data=result.data&&typeof result.data==="object"
       ?result.data
